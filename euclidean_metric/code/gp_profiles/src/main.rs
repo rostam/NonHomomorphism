@@ -448,8 +448,163 @@ fn list_main(tests: &[(String, G)], limit: Duration, file: &str) {
     }
 }
 
+// ── weighted targets: phi_T(W) = 1 - max_f sum_{uv in E(T)} W(f(u), f(v)) / e(T) ────────────
+// W is a symmetric weight matrix with zero diagonal; a 0/1 matrix gives the ordinary profile.
+struct WT {
+    n: usize,
+    w: Vec<f64>,
+}
+
+/// Min-conflicts local search for the lost weight: an upper bound and a starting incumbent.
+fn wlocal(t: &G, h: &WT, restarts: usize, seed: u64) -> f64 {
+    let mut rng = Rng(seed | 1);
+    let (tn, hn) = (t.n, h.n);
+    let nbrs: Vec<Vec<usize>> = (0..tn).map(|u| (0..tn).filter(|&v| t.has(u, v)).collect()).collect();
+    let mut best = f64::INFINITY;
+    for _ in 0..restarts {
+        let mut f: Vec<usize> = (0..tn).map(|_| rng.below(hn)).collect();
+        loop {
+            let mut improved = false;
+            for u in 0..tn {
+                let cost = |x: usize, f: &Vec<usize>| nbrs[u].iter().map(|&v| 1.0 - h.w[x * hn + f[v]]).sum::<f64>();
+                let (mut bx, mut bc) = (f[u], cost(f[u], &f));
+                for x in 0..hn {
+                    let c = cost(x, &f);
+                    if c < bc - 1e-12 {
+                        bc = c;
+                        bx = x;
+                    }
+                }
+                if bx != f[u] {
+                    f[u] = bx;
+                    improved = true;
+                }
+            }
+            if !improved {
+                break;
+            }
+        }
+        let lost: f64 = (0..tn).flat_map(|u| nbrs[u].iter().filter(move |&&v| u < v).map(move |&v| (u, v)))
+            .map(|(u, v)| 1.0 - h.w[f[u] * hn + f[v]]).sum();
+        best = best.min(lost);
+    }
+    best
+}
+
+/// Exact minimum lost weight by branch and bound (falls back to the incumbent on timeout).
+fn walpha(t: &G, h: &WT, limit: Duration) -> (f64, bool) {
+    let (tn, hn) = (t.n, h.n);
+    if t.m() == 0 {
+        return (0.0, true);
+    }
+    let mut order = Vec::new();
+    let mut used = vec![false; tn];
+    for _ in 0..tn {
+        let v = (0..tn)
+            .filter(|&v| !used[v])
+            .max_by_key(|&v| (order.iter().filter(|&&w| t.has(v, w)).count(), t.deg(v)))
+            .unwrap();
+        used[v] = true;
+        order.push(v);
+    }
+    let later: Vec<Vec<usize>> = (0..tn).map(|d| (d + 1..tn).filter(|&i| t.has(order[d], order[i])).collect()).collect();
+    struct S<'a> {
+        tn: usize,
+        hn: usize,
+        h: &'a WT,
+        later: Vec<Vec<usize>>,
+        inc: Vec<f64>, // inc[pos*hn + x]: weight lost by putting pos at x, given its assigned neighbours
+        best: f64,
+        deadline: Instant,
+        timed_out: bool,
+        nodes: u64,
+    }
+    fn rec(s: &mut S, d: usize, cost: f64) {
+        s.nodes += 1;
+        if s.nodes & 0xFFF == 0 && Instant::now() > s.deadline {
+            s.timed_out = true;
+        }
+        if s.timed_out {
+            return;
+        }
+        if d == s.tn {
+            s.best = s.best.min(cost);
+            return;
+        }
+        let hn = s.hn;
+        let mut lb = cost; // every remaining position pays at least its cheapest increment
+        for p in d..s.tn {
+            lb += (0..hn).map(|x| s.inc[p * hn + x]).fold(f64::INFINITY, f64::min);
+        }
+        if lb >= s.best - 1e-9 {
+            return;
+        }
+        let mut xs: Vec<usize> = (0..hn).collect();
+        xs.sort_by(|&a, &b| s.inc[d * hn + a].partial_cmp(&s.inc[d * hn + b]).unwrap());
+        for x in xs {
+            let c = cost + s.inc[d * hn + x];
+            if c >= s.best - 1e-9 {
+                break;
+            }
+            for k in 0..s.later[d].len() {
+                let i = s.later[d][k];
+                for y in 0..hn {
+                    s.inc[i * hn + y] += 1.0 - s.h.w[x * hn + y];
+                }
+            }
+            rec(s, d + 1, c);
+            for k in 0..s.later[d].len() {
+                let i = s.later[d][k];
+                for y in 0..hn {
+                    s.inc[i * hn + y] -= 1.0 - s.h.w[x * hn + y];
+                }
+            }
+            if s.timed_out {
+                return;
+            }
+        }
+    }
+    let mut s = S { tn, hn, h, later, inc: vec![0.0; tn * hn], best: wlocal(t, h, 60, 0x9e37_79b9) + 1e-7,
+                    deadline: Instant::now() + limit, timed_out: false, nodes: 0 };
+    rec(&mut s, 0, 0.0);
+    (s.best.max(0.0), !s.timed_out)
+}
+
+/// Weighted targets given as lines `path|t|n|u-v:w,...`; prints lost weight per test.
+fn weighted_main(tests: &[(String, G)], limit: Duration, file: &str) {
+    println!("path,t,n,{},exact_all", tests.iter().map(|t| t.0.clone()).collect::<Vec<_>>().join(","));
+    for line in std::fs::read_to_string(file).unwrap().lines().filter(|l| !l.trim().is_empty()) {
+        let f: Vec<&str> = line.split('|').collect();
+        let n: usize = f[2].parse().unwrap();
+        let mut h = WT { n, w: vec![0.0; n * n] };
+        for e in f[3].split(',') {
+            let (uv, w) = e.split_once(':').unwrap();
+            let (u, v) = uv.split_once('-').unwrap();
+            let (u, v, w): (usize, usize, f64) = (u.parse().unwrap(), v.parse().unwrap(), w.parse().unwrap());
+            h.w[u * n + v] = w;
+            h.w[v * n + u] = w;
+        }
+        let res: Vec<(f64, bool)> = tests.par_iter().map(|(_, t)| walpha(t, &h, limit)).collect();
+        let all = res.iter().all(|r| r.1);
+        for ((tn, _), r) in tests.iter().zip(&res) {
+            if !r.1 {
+                eprintln!("{} t={} <- {tn}: timeout, UB {:.4}", f[0], f[1], r.0);
+            }
+        }
+        let vals: Vec<String> = res.iter().map(|(v, ex)| if *ex { format!("{v:.6}") } else { format!("<={v:.6}") }).collect();
+        eprintln!("{} t={} done (exact: {all})", f[0], f[1]);
+        println!("\"{}\",{},{n},{},{}", f[0], f[1], vals.join(","), all);
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(|s| s.as_str()) == Some("weighted") {
+        let tests = read_tests(&args[2]);
+        let limit = Duration::from_secs(args.get(4).map(|s| s.parse().unwrap()).unwrap_or(10));
+        weighted_main(&tests, limit, &args[3]);
+        return;
+    }
     if args.get(1).map(|s| s.as_str()) == Some("list") {
         let tests = read_tests(&args[2]);
         let limit = Duration::from_secs(args.get(4).map(|s| s.parse().unwrap()).unwrap_or(10));

@@ -68,6 +68,7 @@ Finite checks use `decide +kernel`, which is verified by the Lean kernel.
 | Triangular graphs, odd `n`, `r ∣ n-1`: exact value with and without the `r/2` excess (explicit centre-class colouring, replaces Walecki) | `nhf_triangular_odd_div_even`, `nhf_triangular_odd_div_odd` | TriOddDiv |
 | Triangular graphs, `r ∤ n-1`, any `n`: exact for every target of clique number `r` (explicit equitable colouring, replaces Hilton–de Werra) | `nhf_triangular_equitable` | TriEquitable |
 | Triangular graphs, `r ≥ 3`: some target of clique number `r` reaches the Turán value for every `n` (parity excess is specific to `K_r`) | `nhf_triangular_general_target`, `nhf_triangular_general_target_edges` | TriGeneral |
+| Hedetniemi bound attained when `H` is arc-transitive and `G → H`: `|G×H,K| = 2|E(H)|·|G,K|`; `|K_n×K_b,H| = b(b-1)(C(n,2)-t(n,k))` for `n ≤ b` | `nhf_tensor_arcTransitive`, `nhf_tensor_top_top` | TensorTight |
 | Spectral (Mohar–Poljak) bound in certificate form; `2n-2` and `dq` optimal; tight iff `n ≡ 1 mod 4` (J(n,2)), iff `k ∣ q` (Hamming) | `cutSize_le_of_lapForm_le`, `isLeast_triangular`, `exists_cutSize_triangular_eq_iff`, `isLeast_ham`, `exists_cutSize_ham_eq_iff` | Spectral |
 | Triangular graphs `|L(K_n),K₂| = n⌊(n-2)²/4⌋ + [n ≡ 3 (mod 4)]` | `nhf_triangular` | Triangular |
 
@@ -93,3 +94,35 @@ Finite checks use `decide +kernel`, which is verified by the Lean kernel.
 * Sage result 2, upper bound: existence of the balanced colouring (Petersen's 2-factor theorem,
   König's theorem, Petersen's perfect-matching theorem) is assumed as a hypothesis.
 * All statements labelled Conjecture.
+
+## Generalizations (2026-11-10)
+
+Write-up: `open_problems/generalizations/README.md`; in the paper as `thm:packing`,
+`thm:cartesian`, `thm:blowup`, `thm:line_general`.
+
+| Statement | Lean | File |
+|---|---|---|
+| Weighted transfer bound (`thm:packing`) | `packing_sum`, `packing_bound_set`, `packing_bound` | Packing |
+| Cartesian products, lower bound for every target | `nhf_boxProd_lower` | Cartesian |
+| Cartesian products, equality for `K □ K → K` (`thm:cartesian`) | `nhf_boxProd` | Cartesian |
+| Complete graphs and circulants are hom-idempotent | `topHomIdem`, `circulantHomIdem` | Cartesian |
+| Targets `K_r`, circulants, cycles | `nhf_boxProd_top`, `nhf_boxProd_circulant`, `nhf_boxProd_cycle` | Cartesian |
+| Mixed rook's graphs `K_a □ K_b`, every target of clique number `r` | `nhf_rook_mixed` | Cartesian |
+| Clique-packing lower bound | `clique_packing_lower`, `le_nhf_top_cliqueFree` | CliquePartition |
+| Line graphs of arbitrary graphs, lower bound (`thm:line_general` (1)) | `line_lower_irregular` | CliquePartition |
+| Equality from an equitable `r`-edge-colouring (`thm:line_general` (2)) | `nhf_line_equitable` | CliquePartition |
+| Blow-ups `|G[T],K| = |T|²·|G,K|` (`thm:blowup`) | `nhf_blow_lower`, `nhf_blow_upper`, `nhf_blow` | Blowup |
+| Complete multipartite graphs `K_{n×t}` | `nhf_multipartite` | Blowup |
+| Weighted factor `|G,H|_w` and transfer bound with real weights (`thm:wpacking`) | `wnhf`, `wpacking_bound` | Soft |
+| Vertex equations `Σ_{e∋a} L_e = D_a`, vertex pigeonhole `D_a ≤ deg_H(a)·μ(f)`, loads with equal class degree sums differ by an element of `ker B_H` (`thm:vertex_eq`) | `degsum_eq_sum_load`, `degsum_le_degree_mul_mu`, `regular_card_le_degree_mul_mu`, `InLoadKernel`, `load_sub_inLoadKernel`, `load_eq_of_kernel_trivial`, `inLoadKernel_K3_trivial` | LoadLattice |
+| Kept fraction `s(G,H) = 1 − ρ(G,H)`: `s = 1 ⟺ G → H`, `s(G,H)·s(H,K) ≤ s(G,K)`, `s(G,H)·e(G) + |G,H| ≤ e(G)` (`thm:ratio` (1)–(3)) | `Keeps`, `Keeps.comp`, `sep`, `keeps_sep`, `sep_eq_one_iff`, `sep_mul_le`, `sep_mul_card_add_nhf_le` | RatioMetric |
+| Ratio metric `d = 1 − s(G,H)·s(H,G)`: symmetric, zero iff `G ↔ H`, triangle inequality (`thm:ratio_metric`) | `rdist`, `rdist_comm`, `rdist_eq_zero_iff`, `rdist_self`, `rdist_triangle` | RatioMetric |
+| Soft concentration `γ_k` (`def:soft`) and `|G,K| ≤ k + γ_k(G,H)·|H,K|` (`prop:soft` (2)) | `softGamma`, `softGamma_anti`, `nhf_le_card_add_nhf_deleteEdges`, `nhf_le_card_add_mu_mul`, `nhf_le_add_softGamma_mul` | Soft |
+
+Not formalized: the Euler-tour formula for `|L(G),K_2|` (`thm:line_general` (3), Guruswami),
+the existence of equitable edge colourings (de Werra; Hilton–de Werra), `prop:balanced`,
+the `d`-factor induction in `cor:cartesian`, and `|P □ K_2, P| = 4`.
+In `thm:vertex_eq` the rank of the lattice and the converse (every kernel vector occurs) are not
+formalized. Of Section `sec:weighted` only the rows above are formalized; in `thm:ratio` the edge-transitive
+equality, part (4), the logarithmic form and the examples are not; `cor:wcarry`, `thm:wblowup`,
+`prop:signed` and parts (1), (3)–(5) of `prop:soft` are not.

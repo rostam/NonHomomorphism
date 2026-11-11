@@ -1,0 +1,9 @@
+[package]
+name = "explore"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+nonhom_param = { path = "../../parameter_fast_check" }
+rayon = "1.10"
+[profile.release]
+opt-level = 3

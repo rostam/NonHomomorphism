@@ -1,0 +1,13 @@
+[package]
+name = "nonhom_gui"
+version = "0.1.0"
+edition = "2024"
+description = "Desktop explorer for the non-homomorphism parameter |G,H|_0"
+
+[dependencies]
+eframe = "0.32"
+egui = "0.32"
+nonhom_param = { path = "../parameter_fast_check" }
+
+[profile.release]
+opt-level = 3

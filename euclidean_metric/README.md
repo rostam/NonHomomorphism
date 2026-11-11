@@ -36,6 +36,11 @@ homomorphism order.  The earlier discussion of `dist` itself is in
   graph lands exactly on a lower circular clique with a small numerator.
   Example: K10/3 (χ = 4) has the profile of K3. The reason: χ_c of a graph
   on ≤ m vertices has numerator ≤ m.
+- **Continuous space.** Weighted targets (edge weights in [0,1]) extend the profile, and E with it,
+  continuously: phi_T(W) = 1 - max_f sum W(f(u),f(v)) / e(T). Eight exact paths
+  (K2 -> C7 -> C5 -> K3 -> K4 -> K5 -> K6, C5 -> Petersen, C5 -> Grotzsch; `code/continuous_paths.py`,
+  `data/continuous_paths.csv`) are drawn on the 3D pages. They are nearly straight, and a path
+  typically does not move until its new edges are worth using (K3 -> K4 starts at t = 2/3).
 - **Source-side profile** ψ_T(G) = 1 − s(T,G) (FJT separation) reads χ.
 - **New compared with the literature:**
   - the ω-version of the clique lower bound, `|G,H| ≥ e(G) − t(|V(G)|, ω(H))`,
@@ -64,6 +69,7 @@ python profile_axes.py       # html/profile_axes_3d.html
 python zoo_graphs.py         # data/zoo_graphs.txt, data/zoo_meta.csv (graphs + exact shortcuts)
 python zoo_view.py           # html/graph_zoo_3d.html (needs data/zoo_profiles_computed.csv)
 python graph_matrix.py       # html/graph_matrix.html
+python continuous_paths.py   # data/continuous_paths.csv (needs the Rust tool built: cargo build --release)
 python build_review.py       # html/euclidean_metric_review.html
 cd gp_profiles && cargo run --release -- ../../data/cores_meta.csv 20 12 > ../../data/gp_profiles.csv
 cargo run --release -- circular ../../data/cores_meta.csv 20 13 8 > ../../data/circular_profiles.csv

@@ -53,6 +53,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   <button id="bs" aria-pressed="true">Spread</button>
   <button id="bk" aria-pressed="true">Test cores</button>
   <button id="bl" aria-pressed="true">Labels</button>
+  <button id="bp" aria-pressed="true">Continuous paths</button>
   <button id="bm" aria-pressed="false">Measure distance</button>
   <button id="bz">Reset zoom</button>
   <button id="bt">Theme</button>
@@ -145,6 +146,8 @@ const MT = {labels: D.tests.map(t => t.label), w: D.w, m: D.tests.map(t => t.m)}
 const VIEWNOTE = () => (view === 'pca' ? 'projection onto the first three principal axes' : 'uses only the three chosen test graphs') + (spread ? ', plus spread offsets' : '');
 // ── distance measuring: click two points; the numbers come from the full 85-test profiles ──
 let measure = false, picks = [], lastTraces = [];
+let showPaths = true;
+const PATHXYZ = (pa, k) => view === 'pca' ? pa.pc[k] : [pa.P[k][sel[0]], pa.P[k][sel[1]], pa.P[k][sel[2]]];
 function measureTrace(){
   if (!picks.length) return null;
   return {type:'scatter3d', mode:'lines+markers', name:'measured', showlegend:false, hoverinfo:'skip',
@@ -220,6 +223,19 @@ function draw(){
   });
   const axt = i => view === 'pca' ? `PC${i+1} (${(D.var[i]*100).toFixed(0)}%)` : `${'XYZ'[i]}: φ_${D.tests[sel[i]].label}(G)`;
   const ax = i => ({title: axt(i), color:css('--muted'), gridcolor:css('--line'), zerolinecolor:css('--line'), backgroundcolor:css('--panel'), ...zoomRange(i)});
+  if (showPaths) {
+    const ramp = isDark() ? [[0,'#184f95'],[0.5,'#3987e5'],[1,'#e8f1fd']] : [[0,'#9ec5f4'],[0.5,'#2a78d6'],[1,'#0d366b']];
+    (D.paths || []).forEach(pa => {
+      const xyz = pa.t.map((t, k) => PATHXYZ(pa, k));
+      traces.push({type:'scatter3d', mode:'lines+markers', name:'path ' + pa.name, legendgroup:'paths',
+        x: xyz.map(c=>c[0]), y: xyz.map(c=>c[1]), z: xyz.map(c=>c[2]),
+        line:{color: pa.t, colorscale: ramp, cmin:0, cmax:1, width:7},
+        marker:{size:2.5, color: pa.t, colorscale: ramp, cmin:0, cmax:1},
+        customdata: pa.t.map(t => [pa.name, t.toFixed(2)]),
+        hovertemplate:'<b>%{customdata[0]}</b><br>t = %{customdata[1]} (weight of the moving edges)<extra></extra>',
+        _rec: pa.t.map((t, k) => ({name: `${pa.name} at t=${t.toFixed(2)}`, P: pa.P[k]}))});
+    });
+  }
   const mt = measureTrace(); if (mt) traces.push(mt);
   lastTraces = traces;
   Plotly.react('plot', traces, {uirevision:'keep', paper_bgcolor:css('--panel'), font:{color:ink}, margin:{l:0,r:0,t:10,b:0}, legend:{x:0.01,y:0.98},
@@ -247,6 +263,7 @@ tog('bs', () => (spread = !spread)); tog('bk', () => (showCores = !showCores)); 
 document.getElementById('bt').onclick = () => { const r=document.documentElement; r.dataset.theme = isDark() ? 'light' : 'dark'; buildAxes(); draw(); };
 document.getElementById('bz').onclick = resetZoom;
 document.getElementById('bm').onclick = toggleMeasure;
+document.getElementById('bp').onclick = () => { showPaths = !showPaths; document.getElementById('bp').setAttribute('aria-pressed', String(showPaths)); draw(); };
 buildAxes();
 if (window.Plotly) draw(); else document.getElementById('plot').textContent = 'Plotly could not load (offline?).';
 </script>

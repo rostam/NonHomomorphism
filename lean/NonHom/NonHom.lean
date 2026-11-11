@@ -31,3 +31,11 @@ import NonHom.TriOddDiv
 import NonHom.TriEquitable
 import NonHom.Spectral
 import NonHom.TriGeneral
+import NonHom.TensorTight
+import NonHom.Packing
+import NonHom.Cartesian
+import NonHom.CliquePartition
+import NonHom.Blowup
+import NonHom.Soft
+import NonHom.RatioMetric
+import NonHom.LoadLattice

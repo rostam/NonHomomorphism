@@ -2,6 +2,9 @@
 name = "nonhom_param"
 version = "0.1.0"
 edition = "2024"
+# Two binaries live here (the experiment runner and the table generator), so
+# name the one plain `cargo run` should pick.
+default-run = "nonhom_param"
 
 [dependencies]
 rayon = "1.10"

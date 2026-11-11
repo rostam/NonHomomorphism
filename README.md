@@ -141,23 +141,35 @@ These hold for **every** target $H$ of the stated clique number $r$, not only fo
 
 **Spectral gaps.** The Mohar–Poljak eigenvalue bound on max-cut of $J(n,2)$ is attained exactly when $n\equiv1\pmod4$, and misses by exactly one edge when $n\equiv3\pmod4$. For the Hamming graph $H(d,q)$ the max-$k$-cut eigenvalue bound is attained exactly when $k\mid q$. Both are proved in Lean without eigenvalues, by explicit quadratic-form certificates.
 
-**Other results.** A quantitative Hedetniemi bound $|G\times H,K|\le\min(2|E(H)|\,|G,K|,\,2|E(G)|\,|H,K|)$, and a Jaeger-type bound $|L(G),L(P)|\ge$ number of leaf blocks for cubic $G$. See the paper for applications as certified solver benchmarks, frustrated magnets and network placement.
+**Tensor products.** The quantitative Hedetniemi bound $|G\times H,K|\le\min(2|E(H)|\,|G,K|,\,2|E(G)|\,|H,K|)$ is attained whenever $H$ is arc-transitive and $G\to H$: then $|G\times H,K|=2|E(H)|\,|G,K|$ for every $K$. For example $|K_n\times K_b,H|=b(b-1)\bigl(\binom n2-t(n,k)\bigr)$ for $n\le b$ and $\omega(H)=k$. The symmetry is needed: for the paw $T$ (a triangle with a pendant edge), $|T\times T,K_2|=7<8$.
+
+**Vertex equations.** For every $f\colon G\to H$ the loads satisfy $B_HL=D$, where $B_H$ is the unsigned incidence matrix of $H$ and $D$ the class degree sums (proved in Lean). So $D_a\le\deg_H(a)\,\mu(f)$, and loads with the same $D$ differ by an element of the lattice $\ker B_H$, of rank $|E(H)|-|V(H)|+b(H)$ with $b$ the number of bipartite components. All parity excesses of $\gamma$ come from integrality of this system.
+
+**Degree identities.** The loads of $f\colon G\to H$ are determined by the class degree sums for every $G$ exactly when each component of $H$ is a tree or an odd unicyclic graph. This generalises the $K_3$ and odd-cycle identities.
+
+**Other results.** A Jaeger-type bound $|L(G),L(P)|\ge$ number of leaf blocks for cubic $G$. See the paper for applications as certified solver benchmarks, frustrated magnets and network placement.
+
+**Weighted, signed and soft versions.** The transfer bound holds with real edge weights (proved in Lean). A blow-up with vertex multiplicities $t(v)$ is the weighted instance with $w(uv)=t(u)t(v)$. The frustration index of a signed graph is $|G_\sigma,K_2|$, where $G_\sigma$ subdivides the positive edges, so every $K_2$ formula is the exact ground-state energy of a whole switching class of $\pm J$ instances. The soft parameter $\gamma_k(G,H)=\min_{|S|\le k}\gamma(G-S,H)$ is finite whenever $k\ge|G,H|$, and $|G,K|\le|G,H|+\gamma^*(G,H)\,|H,K|$ with $\gamma^*=\gamma_{|G,H|}$ (proved in Lean). See [`open_problems/weighted_soft`](open_problems/weighted_soft).
+
+**A metric on homomorphism classes.** $m(G,H)=\max(|G,H|,|H,G|)$ is not a metric, but the normalised weighted ratio is. With $\rho(G,H)=\max_w|G,H|_w/w(E(G))$ and $s=1-\rho$, we have $s(G,H)\,s(H,K)\le s(G,K)$, so $d(G,H)=1-s(G,H)\,s(H,G)$ is a metric on homomorphism classes (proved in Lean). It is the approximability distance of Färnqvist, Jonsson and Thapper. For edge-transitive $G$, $\rho(G,H)=|G,H|/|E(G)|$, so the exact formulas give exact distances: $d(K_n,K_r)=1-t(n,r)/\binom n2$, $d(C_{2k+1},K_2)=1/(2k+1)$. The odd cycles converge to $K_2$, and the complete graphs form a Cauchy sequence with no limit.
+
+**Applications and a solver experiment.** [`open_problems/benchmarks`](open_problems/benchmarks) contains 57 instances with proved optima in Rudy format and a run of HiGHS, a semidefinite relaxation and simulated annealing on them. The optima are easy to find (annealing: 53 of 57 in every run) and hard to certify (branch and bound: 2 of the 23 instances with at least 100 vertices), so the instances serve as ground truth for exact solvers and dual bounds, not as hard tests for heuristics. The line-graph theorem gives the exact optimum for slot or channel assignment on any bipartite network after arbitrary link failures.
 
 ### Formal Verification
 
-Every theorem, lemma, proposition and corollary of the paper is proved in Lean 4 with Mathlib in [`lean/NonHom`](lean/NonHom), with no `sorry` and no `native_decide`. The exceptions are cited classical theorems (Chen–Lih–Wu, König and the balanced-colouring existence results) and the marked computer searches. [`lean/NonHom/README.md`](lean/NonHom/README.md) maps each paper label to its Lean name. Checking the theorems in Lean also found errors in an earlier version of the paper, which have been removed.
+Every theorem, lemma, proposition and corollary of the paper is proved in Lean 4 with Mathlib in [`lean/NonHom`](lean/NonHom), with no `sorry` and no `native_decide`. The exceptions are cited classical theorems (Chen–Lih–Wu, König and the balanced-colouring existence results) and the marked computer searches, and most of the section on weighted, signed and soft versions. [`lean/NonHom/README.md`](lean/NonHom/README.md) maps each paper label to its Lean name. Checking the theorems in Lean also found errors in an earlier version of the paper, which have been removed.
 
 **Kneser graphs:** $K(5,2)$ (the Petersen graph) yields $\gamma(K(5,2),K_3)=6$. $K(6,2)$ has $\chi=4$, giving $|K(6,2),K_3|=3$ and $\gamma(K(6,2),K_4)=9$ (exceeding the pigeonhole bound of 8).
 
 ## Open Questions
 
-1. **General targets.** Is there an analogue of the $K_3$ degree identity for other targets $H$?
+1. **General targets.** Degree identities exist only for trees and odd unicyclic targets. For other $H$ the loads lie in a coset of $\ker B_H$; which points of it are realisable?
 2. **When is the pigeonhole bound attained?** Characterise the pairs $(G,H)$ with $\gamma(G,H)=\lceil|E(G)|/|E(H)|\rceil$.
 3. **Tightness of the edge-transitive bound.** For which edge-transitive $G$ is $|G,K_2|=|E(G)|/\text{odd girth}$?
 4. **Triangular graphs.** Is $|L(K_n),H|=|L(K_n),K_2|$ for every triangle-free $H$ with an edge? Known for $n\not\equiv3\pmod4$, and for $n=7$ and $n=11$ by computer.
-5. **Repairing $m$.** Does an edge-edit variant of $m$ satisfy the triangle inequality?
+5. **Repairing $m$.** Does an edge-edit variant of $m$ satisfy the triangle inequality? The normalised weighted ratio above is a metric; is there a repair with integer values?
 6. **Petersen colourings.** Is $|L(G),L(P)|$ the number of leaf blocks for every cubic $G$? The bridgeless case is Jaeger's conjecture.
-7. **Tightness of the Hedetniemi bound** for $K=K_2$ or $K_3$.
+7. **Tightness of the Hedetniemi bound.** It is attained when one factor is arc-transitive and the other maps to it. Is vertex-transitivity enough?
 
 ## Repository Structure
 
@@ -165,7 +177,7 @@ Every theorem, lemma, proposition and corollary of the paper is proved in Lean 4
 ├── Paper/
 │   ├── paper.tex              # LaTeX source of the paper
 │   └── paper.pdf              # Compiled paper
-├── lean/NonHom/               # Lean 4 + Mathlib formalization of the paper (33 files)
+├── lean/NonHom/               # Lean 4 + Mathlib formalization of the paper (41 files)
 │   ├── NonHom.lean            # Root file importing every module
 │   ├── NonHom/*.lean          # Definitions, Turán, Hamming, triangular, spectral, ...
 │   └── README.md              # Paper label -> Lean theorem name

@@ -50,7 +50,14 @@ odd multiple of $r$, and $J(n,2)$ with $n\equiv3\pmod4$ has semidefinite
 integrality gap exactly one.  For odd $n$ the folded
 cube satisfies $|FQ_n,H|=2^{n-2}$ for every $H$ with an edge into which $C_n$ does
 not map.
-For $r=2$ equality holds when $G$ has a balanced $2$-edge-colouring.  We prove the quantitative Hedetniemi bound
+For $r=2$ equality holds when $G$ has a balanced $2$-edge-colouring.  The
+line-graph results extend to arbitrary graphs: $|L(G),H|\ge\sum_v\bigl(\binom{d_v}2-t(d_v,r)\bigr)$,
+with equality for every $H$ of clique number $r$ when $G$ has an equitable
+$r$-edge-colouring, for instance when $G$ is bipartite.  All of these lower bounds
+are instances of one weighted transfer bound.  It also gives
+$|G\square H,K|=|V(H)|\,|G,K|+|V(G)|\,|H,K|$ for every target with
+$K\square K\to K$, such as complete graphs, odd cycles and circulants, and
+$|G[t],K|=t^2|G,K|$ for blow-ups and every target.  We prove the quantitative Hedetniemi bound
 \[|G\times H,K|\le\min(2|E(H)|\,|G,K|,\,2|E(G)|\,|H,K|)\]
 and the exact value $|C_p\times C_q,H|=2p$ for odd $p\le q$ and every target
 $H$ with an edge into which $C_q$ does not map, for instance every odd cycle $C_m$
@@ -60,7 +67,9 @@ blocks of the bridge-block tree of $G$.
 
 For $\gamma$ we prove multiplicativity, monotonicity, and the transfer bound
 $|G,K|\le\gamma(G,H)\,|H,K|$.  We find an exact identity for the loads of a
-homomorphism to $K_3$ in terms of the degree sums of its colour classes.  From it,
+homomorphism to $K_3$ in terms of the degree sums of its colour classes.  It is a
+case of the vertex equations $B_HL=D$, valid for every target, which confine the
+loads to a coset of the lattice $\ker B_H$ of rank $|E(H)|-|V(H)|+b(H)$.  From it,
 every $d$-regular graph on $n$ vertices with an equitable $3$-colouring has
 $\gamma(G,K_3)=\frac d2\bigl(\lceil n/3\rceil+[n\equiv2\ (3)]\bigr)$.  With the
 Chen--Lih--Wu theorem this gives $\gamma(G,K_3)=3\lceil|V(G)|/6\rceil$ for every
@@ -73,8 +82,21 @@ determine $\gamma(\cdot,K_3)$ for complete bipartite graphs, books, friendship
 graphs, wheels and complete tripartite graphs.  For odd $m$ we determine
 $\gamma(C_n,C_m)$ exactly: it is the least $M\equiv n\pmod 2$ with $mM\ge n$.  We also show that $\max(|G,H|,|H,G|)$ is not a pseudo-metric.
 
-Every result in this paper is formally verified in the Lean~4 proof assistant
-with the Mathlib library.
+Weighted, signed and soft versions extend the definitions to instances with edge
+weights, with ferromagnetic and antiferromagnetic bonds, and with no exact
+homomorphism: the transfer bound holds with real weights, blow-ups with vertex
+multiplicities are weighted instances with product weights, and
+$|G,K|\le|G,H|+\gamma^*(G,H)\,|H,K|$, where $\gamma^*$ is the least maximum load
+among the cheapest repairs of $G$.  The normalised weighted ratio
+$\rho(G,H)=\max_w|G,H|_w/w(E(G))$ gives a metric
+$1-(1-\rho(G,H))(1-\rho(H,G))$ on homomorphism classes, the approximability
+distance of F\"arnqvist, Jonsson and Thapper, in which the odd cycles converge
+to $K_2$ and the complete graphs form a Cauchy sequence without a limit.  An experiment with general-purpose solvers
+on $57$ instances with proved optima shows that the optima are easy to find and
+hard to certify.
+
+The results are formally verified in the Lean~4 proof assistant with the Mathlib
+library, with the exceptions listed in the introduction.
 \end{abstract}
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -113,7 +135,10 @@ Every theorem, lemma, proposition and corollary in this paper has been proved in
 Lean~4~\cite{lean4} using Mathlib~\cite{mathlib}.  The only exceptions are the
 classical results quoted in Remark~\ref{rem:balanced}, the Chen--Lih--Wu
 theorem used in Corollary~\ref{cor:cubic}, K\H{o}nig's theorem in
-Corollary~\ref{cor:lattices}, and the computer searches, which are marked as such.  The development is in
+Corollary~\ref{cor:lattices}, the equitable edge-colouring theorems and the
+Euler-tour argument in Theorem~\ref{thm:line_general},
+Proposition~\ref{prop:balanced}, the rank statement and the converse in
+Theorem~\ref{thm:vertex_eq}, most of Section~\ref{sec:weighted}, and the computer searches, which are marked as such.  The development is in
 the \texttt{lean/NonHom} directory of the repository.
 Section~\ref{sec:formal} describes it and lists the Lean name of each result.
 
@@ -130,7 +155,32 @@ Poljak~\cite{mohar1990}; van Dam and Sotirov~\cite{vandam2016} proved them tight
 for some graphs of the Hamming scheme with $k=q$.  We found no exact max-$k$-cut
 values in the literature for the Cartesian Hamming graphs with $k<q$, for the
 triangular graphs $J(n,2)$, or for tensor products of odd cycles, and no
-treatment of the concentration parameter $\gamma$.
+treatment of the concentration parameter $\gamma$.  Guruswami~\cite{guruswami1999}
+showed that the max-cut of a line graph is found in linear time: a cut that is
+balanced on every clique of an edge-partition into cliques is maximum, and an Euler
+tour produces one.  The case $r=2$, $H=K_2$ of Theorem~\ref{thm:line_general} is
+his result; the statement for all $r$ and all targets is what we add.  Graphs $K$
+with $K\square K\to K$ are the \emph{hom-idempotent} graphs of Larose, Laviolette
+and Tardif~\cite{llt1998}.
+
+On the algorithmic side, the semidefinite relaxations of Goemans and
+Williamson~\cite{gw1995} for max-cut and of Frieze and
+Jerrum~\cite{friezejerrum1997} for max-$k$-cut give the standard approximation
+guarantees, and under the Unique Games Conjecture a generic semidefinite
+relaxation is optimal for every Max CSP~\cite{raghavendra2008}.  Langberg, Rabani
+and Swamy~\cite{lrs2006} studied the approximability of the same objective, with
+$H$ part of the input, as the \emph{maximum graph homomorphism} problem.  The
+number $|G,H|$ is also the edge-deletion distance from $G$ to the monotone
+property of mapping to $H$.  Alon, Shapira and Sudakov~\cite{ass2009} showed that
+such distances can be approximated within an additive error $\varepsilon n^2$ in
+polynomial time, and $k$-colourability and max-cut were among the first
+properties studied in property testing~\cite{ggr1998}.  For $H=K_2$ the quantity is the ground-state
+frustration of an antiferromagnetic Ising model, which Barahona~\cite{barahona1982}
+proved NP-hard in general and polynomial for planar graphs, and it is the
+\emph{bipartite edge frustration} of Do\v{s}li\'c and
+Vuki\v{c}evi\'c~\cite{doslic2007}.  None of these works gives the closed formulas
+proved here; our results are exact values on structured families, not
+algorithms.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Non-Homomorphism Factors}
@@ -468,6 +518,81 @@ triangle and of the ice rule on pyrochlore.  What is new is the exact value for
 every target at once.  In particular the $3$-state Potts antiferromagnet on
 pyrochlore has exactly one unsatisfied bond per tetrahedron.
 
+Regularity is not needed.  An $r$-edge-colouring of $G$ is \emph{equitable} if at
+every vertex $v$, of degree $d_v$, every colour occurs $\lfloor d_v/r\rfloor$ or
+$\lceil d_v/r\rceil$ times.
+
+\begin{theorem}
+\label{thm:line_general}
+Let $G$ be any graph with degrees $d_v$, and let $H$ be $K_{r+1}$-free, $r\ge1$.
+\begin{enumerate}
+\item $|L(G),H|\ge\sum_{v}\Bigl(\binom{d_v}2-t(d_v,r)\Bigr)$.
+\item If $G$ has an equitable $r$-edge-colouring and $H$ contains $K_r$, equality
+holds.  For $H=K_r$ this condition is also necessary.
+\item If $G$ is connected, then
+\[
+  |L(G),K_2|=\sum_v\left\lfloor\frac{(d_v-1)^2}{4}\right\rfloor
+  +\bigl[\,\text{all } d_v \text{ even and } |E(G)| \text{ odd}\,\bigr].
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) and (2) are proved like Theorems~\ref{thm:line} and~\ref{thm:line_exact}: the
+cliques $Q_v$ are edge-disjoint, each loses at least $\binom{d_v}2-t(d_v,r)$
+edges, and a colouring of $Q_v$ with class sizes $n_c$ has
+$\sum_c\binom{n_c}2$ monochromatic pairs, which equals $\binom{d_v}2-t(d_v,r)$
+exactly when the $n_c$ differ by at most one.
+
+(3) Add a new vertex joined to every vertex of odd degree, if there is one.  Take
+an Euler circuit, starting at the new vertex if it exists, and colour its edges
+alternately.  Consecutive edges get different colours, except possibly the last and
+the first when the circuit is odd.  So every vertex of $G$ is balanced, unless
+all degrees are even and $|E(G)|$ is odd; then exactly the starting vertex has
+colour counts $a+1$ and $a-1$, which costs one pair more than $a,a$.  Conversely,
+if all degrees are even and every vertex is balanced, colour $0$ has degree
+$d_v/2$ everywhere, so it has $|E(G)|/2$ edges and $|E(G)|$ is even.
+\end{proof}
+
+Equitable $r$-edge-colourings exist for every $r$ when $G$ is bipartite, by
+de~Werra~\cite{dewerra1971}, and when $r\nmid d_v$ for all $v$, by Hilton and
+de~Werra~\cite{hiltondewerra1994}.  Parts (1) and (2) are formalized; these two
+existence theorems and part (3) are not.  Part (3) is due to
+Guruswami~\cite{guruswami1999}.  It contains Theorem~\ref{thm:triangular}, since
+$K_n$ is Eulerian with an odd number of edges exactly when $n\equiv3\pmod4$.  The
+extra edge in (3) is not shared by all triangle-free targets: for $G=C_7$ we have
+$|L(C_7),K_2|=1$ but $|L(C_7),C_5|=0$.
+
+\begin{corollary}[Diluted lattices]
+\label{cor:diluted}
+Let $G$ be a subgraph of a bipartite graph, for example what remains of a
+honeycomb, square or diamond lattice after removing any set of bonds, with any
+boundary.  For every $H$ with clique number $r$,
+\[
+  |L(G),H|=\sum_v\Bigl(\binom{d_v}2-t(d_v,r)\Bigr).
+\]
+\end{corollary}
+
+Removing a bond of $G$ removes a site of $L(G)$.  So this is the exact
+ground-state energy of the site-diluted kagome, checkerboard and pyrochlore
+antiferromagnets, for every target: a tetrahedron with $4$, $3$ or $2$ remaining
+spins costs $2$, $1$, $0$ unsatisfied bonds for $r=2$ and $1$, $0$, $0$ for $r=3$.
+
+\begin{remark}
+\label{rem:clique_partition}
+The same argument applies to every graph whose edge set is partitioned into
+cliques $Q_1,\dots,Q_N$: $|G,H|\ge\sum_i\bigl(\binom{|Q_i|}2-t(|Q_i|,r)\bigr)$ for
+$K_{r+1}$-free $H$, with equality when some $r$-colouring of $V(G)$ is equitable
+on every $Q_i$ and $K_r\subseteq H$.  The lower bound is formalized.  For example
+the Latin square graph of a Latin square of order $n$ with an orthogonal mate,
+whose cliques are the $3n$ rows, columns and symbol classes, has
+$|G,H|=3n\bigl(\binom n2-t(n,r)\bigr)$: colour each cell by the mate's symbol
+modulo $r$.  Without a mate this can fail.  For the cyclic square of order $4$ a
+computer search gives the bound for $r=2,3$ but $|G,K_4|=4>0$.  For the $9\times9$
+Sudoku graph the rows and columns give $|G,H|\ge162$ when $H$ has clique number
+$3$, and the colouring $(i,j)\mapsto i+\lfloor j/3\rfloor\bmod3$ attains it.
+\end{remark}
+
 \begin{theorem}
 \label{thm:square_cycle}
 Let $C_n^2$ ($n\ge5$) be the circulant graph on $\mathbb Z_n$ with jumps $1$ and
@@ -695,6 +820,67 @@ $a$ and $h$.  So at most one walk uses $e$ at step $i$.  Charging each walk to
 the step at which it meets the deletion set $S$ gives $2pq\le q|S|$.
 \end{proof}
 
+The lower bound in Theorem~\ref{thm:CpCq} is an instance of a general principle:
+the first bound of Theorem~\ref{thm:hedetniemi} is attained whenever the second
+factor is arc-transitive.
+
+\begin{theorem}
+\label{thm:tensor_arc}
+Let $H$ be arc-transitive with at least one edge, and suppose $G\to H$.  Then for
+every graph $K$ with at least one vertex,
+\[
+  |G\times H,K| = 2|E(H)|\cdot|G,K|.
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound is Theorem~\ref{thm:hedetniemi}.  Every homomorphism
+$\varphi\colon G\to H$ gives an embedding $g\mapsto(g,\varphi(g))$ of $G$ into
+$G\times H$; let $E_\varphi$ be the image of $E(G)$.  If $G\times H-S\to K$, then
+$G-\{e: e\text{'s image lies in }S\}\to K$, so $|S\cap E_\varphi|\ge|G,K|$.
+
+The edge $\{(g,h),(g',h')\}$ lies in $E_\varphi$ exactly when $\varphi(g)=h$ and
+$\varphi(g')=h'$.  An automorphism of $H$ taking the arc $(h,h')$ to another arc
+$(k,k')$ gives a bijection $\varphi\mapsto\alpha\circ\varphi$ between the two sets of
+such homomorphisms.  Since every $\varphi$ sends $(g,g')$ to one of the $2|E(H)|$
+arcs, each edge of $G\times H$ lies in exactly $N=|\mathrm{Hom}(G,H)|/(2|E(H)|)$
+of the sets $E_\varphi$.  Summing over $\varphi$ gives
+\[
+  |\mathrm{Hom}(G,H)|\cdot|G,K|\;\le\;\sum_\varphi|S\cap E_\varphi|\;\le\;N|S|,
+\]
+and $N>0$ because $G\to H$.
+\end{proof}
+
+With $G=C_q$ and $H=C_p$ this recovers the lower bound of Theorem~\ref{thm:CpCq}.
+Combined with Theorem~\ref{thm:Kn_clique} it gives exact values for products of
+complete graphs, and answers the tightness question for every target.
+
+\begin{corollary}
+\label{cor:tensor_complete}
+Let $n\le b$ and let $H$ have clique number $k\ge1$.  Then
+\[
+  |K_n\times K_b,H| = b(b-1)\left(\binom n2-t(n,k)\right).
+\]
+For example $|K_4\times K_b,K_3|=b(b-1)$ for every $b\ge4$, and
+$|K_5\times K_5,K_3|=40$.
+\end{corollary}
+
+An exhaustive search confirms the values $12$, $20$, $30$ and $40$ for
+$K_4\times K_4$, $K_4\times K_5$, $K_4\times K_6$ and $K_5\times K_5$ into $K_3$,
+and $|P\times K_3,K_2|=18$ for the Petersen graph.  Arc-transitivity cannot simply
+be dropped.  For the paw $T$, a triangle with a pendant edge, $|T\times T,K_2|=7$
+while both bounds equal $8$.  Among the $210$ pairs of connected non-bipartite
+graphs on at most five vertices, exactly $9$ are not tight for $K=K_2$, and each of
+them misses by $1$ or $2$.
+
+Theorem~\ref{thm:tensor_arc} also propagates tightness of the edge-transitive
+bound.  Suppose $G$ and $H$ are arc-transitive, $G\to H$, and
+$|G,K_2|=|E(G)|/g$, where $g$ is the odd girth of $G$.  Then $G\times H$ is
+arc-transitive with odd girth $g$, because $g$ is at least the odd girth of $H$.
+Its value is $|G\times H,K_2|=2|E(H)|\,|E(G)|/g=|E(G\times H)|/g$.  So the
+Petersen graph gives the tight family $P\times K_3$, $P\times C_5$,
+$P\times P$, \dots.
+
 \subsection{Petersen colourings}
 
 A \emph{Petersen colouring} of a cubic graph $G$ is a map $E(G)\to E(P)$ that
@@ -730,6 +916,145 @@ distinct edges of $G$ share at most one vertex, so these $t$ elements of $S$ are
 distinct.  The vertex sets of the leaf blocks of the bridge-block tree satisfy
 the hypothesis, each being left only by its bridge.
 \end{proof}
+
+\subsection{Packing obstructions: products and blow-ups}
+\label{sec:packing}
+
+For a homomorphism $\varphi\colon F\to G$ and an edge $e$ of $G$, write
+$\mu(\varphi,e)$ for the number of edges of $F$ that $\varphi$ maps onto $e$
+(Definition~\ref{def:gamma}).  Every lower bound of this section is an instance of
+the following inequality.
+
+\begin{theorem}[Weighted transfer bound]
+\label{thm:packing}
+Let $\varphi_i\colon F_i\to G$ be finitely many homomorphisms and let $w_i\ge0$
+and $c>0$ be integers with $\sum_iw_i\,\mu(\varphi_i,e)\le c$ for every edge $e$ of
+$G$.  Then for every graph $H$,
+\[
+  \sum_i w_i\,|F_i,H|\;\le\;c\,|G,H|.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $G-S\to H$ with $|S|=|G,H|$.  The edges of $F_i$ that $\varphi_i$ maps into
+$S$ form a deletion set for $F_i$, so $|F_i,H|\le\sum_{e\in S}\mu(\varphi_i,e)$.
+Multiply by $w_i$ and sum over $i$:
+$\sum_iw_i|F_i,H|\le\sum_{e\in S}\sum_iw_i\mu(\varphi_i,e)\le c\,|S|$.
+\end{proof}
+
+A single map with $w=1$ and $c=\mu(\varphi)$ is Lemma~\ref{lem:nhf_bound}.  The
+edge-disjoint cliques give Theorems~\ref{thm:hamming} and~\ref{thm:line}, the maps
+$\sigma\circ\varphi$ with $\sigma\in\operatorname{Aut}(G)$ give
+Theorem~\ref{thm:edge_transitive}, closed walks give Theorems~\ref{thm:folded}
+and~\ref{thm:CpCq}, and the graphs of the homomorphisms $G\to H$ give
+Theorem~\ref{thm:tensor_arc}.  The best bound of this kind is the optimum of a
+linear program, so a list of weighted maps is a certificate for a lower bound that
+can be checked edge by edge.
+
+The Cartesian product $G\square H$ has vertex set $V(G)\times V(H)$, with
+$(g,h)\sim(g',h')$ if $g\sim g'$ and $h=h'$, or $g=g'$ and $h\sim h'$.  A graph $K$
+is \emph{hom-idempotent}~\cite{llt1998} if $K\square K\to K$.
+
+\begin{theorem}
+\label{thm:cartesian}
+For all graphs $G$, $H$ and $K$,
+\[
+  |G\square H,K|\;\ge\;|V(H)|\cdot|G,K|+|V(G)|\cdot|H,K|.
+\]
+If $G$ and $H$ have at least one vertex and $K$ is hom-idempotent, equality holds.
+\end{theorem}
+
+\begin{proof}
+The $|V(H)|$ copies of $G$ and the $|V(G)|$ copies of $H$ in $G\square H$ are
+pairwise edge-disjoint.  Apply Theorem~\ref{thm:packing} with all weights and $c$
+equal to $1$.  For the upper bound let $m\colon K\square K\to K$, and take optimal
+$f\colon G-S\to K$ and $g\colon H-T\to K$.  Then $(x,y)\mapsto m(f(x),g(y))$ is a
+homomorphism from $(G-S)\square(H-T)$ to $K$, and this graph is $G\square H$ with
+$|V(H)|\,|S|+|V(G)|\,|T|$ edges removed.
+\end{proof}
+
+If $K=\operatorname{Cay}(\Gamma,C)$ is a Cayley graph on an abelian group, then
+$(a,b)\mapsto a+b$ is a homomorphism $K\square K\to K$.  So complete graphs, odd
+cycles and all circulant graphs are hom-idempotent.  Since $|\cdot,K|$ depends only
+on the homomorphic equivalence class of $K$, the theorem also holds for every $K$
+equivalent to such a graph, for instance every bipartite graph with an edge.
+
+\begin{corollary}
+\label{cor:cartesian}
+\begin{enumerate}
+\item \emph{Mixed Hamming graphs.}  Let $H$ have clique number $r\ge1$ and let
+$N=n_1\cdots n_d$.  Then
+\[
+  |K_{n_1}\square\cdots\square K_{n_d},H|=\sum_{i=1}^d\frac N{n_i}\left(\binom{n_i}2-t(n_i,r)\right).
+\]
+\item \emph{Tori.}  Let $m\ge3$ be odd, $n_1,\dots,n_d\ge3$ and $N=n_1\cdots n_d$.
+Then
+\[
+  |C_{n_1}\square\cdots\square C_{n_d},C_m|=\sum_{i:\,n_i\text{ odd},\,n_i<m}\frac N{n_i},
+  \qquad
+  |C_{n_1}\square\cdots\square C_{n_d},K_2|=\sum_{i:\,n_i\text{ odd}}\frac N{n_i}.
+\]
+\item \emph{Powers, prisms and stacks.}  For hom-idempotent $K$ with an edge,
+\begin{gather*}
+  |G^{\square d},K|=d\,|V(G)|^{d-1}|G,K|,\qquad |G\square K_2,K|=2|G,K|,\\
+  |G\square C_L,K|=L\,|G,K|+|V(G)|\cdot|C_L,K|.
+\end{gather*}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) The lower bound of Theorem~\ref{thm:cartesian} holds for $H$, and
+$|K_n,H|=\binom n2-t(n,r)$ by Theorem~\ref{thm:Kn_clique}.  For the upper bound use
+$K_r\subseteq H$ and equality for the target $K_r$.  (2) By
+Theorem~\ref{thm:cycle_hom}, $|C_n,C_m|$ is $1$ if $n$ is odd and $n<m$, and $0$
+otherwise.  (3) is immediate.  In all three cases use induction on the number of
+factors.
+\end{proof}
+
+Part (1) is Theorem~\ref{thm:hamming} when all $n_i$ are equal.  The Lean proof
+covers two factors.  Part (3) says that stacking layers of a frustrated lattice
+adds the ground-state energies exactly, for the Potts targets $K_q$ and for every
+clock-model target, which is a circulant.
+
+Hom-idempotency cannot be dropped.  The Petersen graph $P$ is a core, so a
+homomorphism $P\square K_2\to P$ would be a pair of automorphisms $f,g$ with
+$f(x)\sim g(x)$ for all $x$.  Viewing $P$ as the Kneser graph on the $2$-subsets
+of a $5$-set, $g\circ f^{-1}$ would come from a permutation $\sigma$ with
+$\sigma(A)\cap A=\emptyset$ for every $2$-set $A$, and there is none.  So
+$|P\square K_2,P|>0=2|P,P|+10\,|K_2,P|$.  An exhaustive search gives
+$|P\square K_2,P|=4$; this is not formalized.
+
+For a graph $G$ and $t\ge1$, the \emph{blow-up} $G[t]$ replaces every vertex by
+$t$ pairwise non-adjacent copies, two copies being adjacent when the original
+vertices are.
+
+\begin{theorem}
+\label{thm:blowup}
+For every graph $G$, every $t\ge1$ and every graph $K$ with at least one vertex,
+\[
+  |G[t],K|=t^2\,|G,K|.
+\]
+\end{theorem}
+
+\begin{proof}
+The projection $G[t]\to G$ has all loads equal to $t^2$, so
+Lemma~\ref{lem:nhf_bound} gives the upper bound.  For the lower bound let
+$n=|V(G)|$.  Each of the $t^n$ maps $\sigma\colon V(G)\to\{1,\dots,t\}$ gives an
+embedding $v\mapsto(v,\sigma(v))$ of $G$ in $G[t]$.  An edge of $G[t]$ lies in
+exactly $t^{n-2}$ of these copies.  Theorem~\ref{thm:packing} with weights $1$
+and $c=t^{n-2}$ gives $t^n|G,K|\le t^{n-2}|G[t],K|$.  If $n\le1$ there are no
+edges and both sides are $0$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:multipartite}
+Let $H$ have clique number $r\ge1$.  The complete multipartite graph $K_{n\times t}$
+with $n$ parts of size $t$ satisfies
+$|K_{n\times t},H|=t^2\bigl(\binom n2-t(n,r)\bigr)$.  For $t=2$ this is the
+cocktail-party graph.
+\end{corollary}
+
+So the fraction $|G,K|/|E(G)|$ is invariant under blow-ups for every target.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{The Concentration Parameter}
@@ -1116,6 +1441,101 @@ $\sum_cs_c=\frac2d|E(G)|=n$.  The largest $s_c$ therefore satisfies
 $s_c\equiv n\pmod 2$ and $m\,s_c\ge n$, so it is at least $M_m(n)$.
 \end{proof}
 
+The identities of Lemma~\ref{lem:degree_identity} and
+Theorem~\ref{thm:regular_oddcycle} are instances of one set of linear equations,
+which holds for every target.  For a graph $H$ let $B_H$ be its unsigned
+vertex-edge incidence matrix, and let
+\[
+  \Lambda(H)=\{\,z\in\mathbb Z^{E(H)}:\ B_Hz=0\,\}
+\]
+be the lattice of integer edge weightings that sum to zero at every vertex.
+
+\begin{theorem}[Vertex equations]
+\label{thm:vertex_eq}
+Let $f\colon G\to H$, let $L_e=\mu(f,e)$ be its loads and let
+$D_a=\sum_{v\in f^{-1}(a)}\deg v$ be the degree sum of the colour class of $a$.
+\begin{enumerate}
+\item $\sum_{e\ni a}L_e=D_a$ for every vertex $a$ of $H$; that is, $B_HL=D$.
+\item $D_a\le\deg_H(a)\cdot\mu(f)$ for every $a$.  Hence
+$\gamma(G,H)\ge\min_f\max_a\lceil D_a/\deg_H(a)\rceil$, the maximum being over the
+non-isolated vertices $a$ of $H$, and for $d$-regular $G$
+every colour class satisfies $d\,|f^{-1}(a)|\le\deg_H(a)\,\mu(f)$.
+\item If $f\colon G\to H$ and $f'\colon G'\to H$ have the same class degree sums,
+then their load vectors differ by an element of $\Lambda(H)$.  The lattice
+$\Lambda(H)$ has rank $|E(H)|-|V(H)|+b(H)$, where $b(H)$ is the number of
+bipartite components of $H$.  Conversely, every element of $\Lambda(H)$ is the
+difference of the load vectors of two homomorphisms $G\to H$ with the same class
+degree sums, for a suitable $G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every edge of $G$ at a vertex of $f^{-1}(a)$ is mapped to an edge of $H$ at
+$a$.  Since $H$ has no loops, an edge of $G$ has at most one end in $f^{-1}(a)$,
+so it is counted once.  (2) The left side of (1) has $\deg_H(a)$ terms, each at
+most $\mu(f)$.  (3) Subtract the equations of (1).  The rank of $B_H$ is
+$|V(H)|-b(H)$: a connected graph on $\nu$ vertices has rank $\nu-1$ if it is
+bipartite and $\nu$ otherwise.  For the converse let $z\in\Lambda(H)$ and write
+$z=z^+-z^-$.  Summing $B_Hz=0$ over all vertices gives
+$\sum_ez^+_e=\sum_ez^-_e=N$.  Let $G$ be a perfect matching with $N$ edges.
+Mapping $z^+_e$ of its edges onto $e$ for each $e$, and alternatively $z^-_e$ of
+them, gives two homomorphisms with loads $z^+$ and $z^-$, and with the same
+class degree sums because $B_Hz^+=B_Hz^-$.
+\end{proof}
+
+Part (2) refines the pigeonhole bound when the target forces unequal classes.
+For $K_{n,n}\to K_3$ one colour class is a whole side, so $D_a=n^2$ and
+$\mu(f)\ge n^2/2$, against the pigeonhole bound $n^2/3$; the true value is
+$n\lceil n/2\rceil$ (Theorem~\ref{thm:Knn}).
+
+Part (3) says how much freedom the loads have once the class degree sums are
+fixed: none when $\Lambda(H)=0$, and otherwise a coset of a lattice of known
+rank, for example rank $1$ for $C_4$, generated by $(1,-1,1,-1)$, and rank $2$
+for $K_4$.  So
+\[
+  \gamma(G,H)\ \ge\ \min\bigl\{\max_eL_e:\ L\in\mathbb Z_{\ge0}^{E(H)},\ B_HL=D\bigr\},
+\]
+minimised over the vectors $D$ that occur.  When $\Lambda(H)=0$ the solution
+$L$ is unique and must be a non-negative integer vector.  This integrality is the
+source of the parity excesses above: the extra unit in
+Theorems~\ref{thm:cycle_gamma} and~\ref{thm:cycle_cycle}, the value
+$\gamma(P,K_3)=6$ against the pigeonhole bound $5$, and the parity of $M_m(n)$ in
+Theorem~\ref{thm:regular_oddcycle}.  The equations determine the loads exactly
+when they have a unique solution.
+
+\begin{proposition}
+\label{prop:load_determined}
+For a graph $H$ the following are equivalent.
+\begin{enumerate}
+\item For every graph $G$, the loads of every $f\colon G\to H$ are determined by
+the degree sums $D_h$ of its colour classes.
+\item For every $d\ge1$ and every $d$-regular $G$, the loads of every
+$f\colon G\to H$ are determined by the class sizes.
+\item Every component of $H$ is a tree or a unicyclic graph whose cycle is odd.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:vertex_eq} the loads satisfy $BL=D$, where $B=B_H$.  If $B$
+has trivial kernel, (1) and (2) hold.  Conversely, let $z\ne0$ be an
+integer vector with $Bz=0$, and write $z=z^+-z^-$.  Let $G$ consist of $z^+_e$
+copies of $K_{d,d}$ for each edge $e$, mapped onto $e$, and $G'$ of $z^-_e$
+copies.  Both are $d$-regular, with the same class sizes because $Bz^+=Bz^-$, but
+their loads $d^2z^+$ and $d^2z^-$ differ.  The disjoint union of $G$ with $G'$,
+mapped in the two ways, shows that (2) fails, and $d=1$ shows that (1) fails.
+Finally, a connected graph with $\nu$ vertices and $\varepsilon$ edges has
+$\operatorname{rank}B=\nu-1$ if it is bipartite and $\nu$ otherwise.  So $B$ has
+trivial kernel exactly when each component has $\varepsilon=\nu-1$, a tree, or
+$\varepsilon=\nu$ and is non-bipartite, an odd unicyclic graph.
+\end{proof}
+
+So among connected targets that contain a cycle, a degree identity exists exactly
+for an odd cycle with trees attached, such as $K_3$ and $C_m$.  For trees the identity is explicit:
+$L_e=\sum_{h\in T_e}(-1)^{\operatorname{dist}(h,e)}D_h$, where $T_e$ is one side of
+$e$.  For example, for connected bipartite $d$-regular $G$ the star $K_{1,t}$
+gives $\gamma(G,K_{1,t})=d\lceil n/(2t)\rceil$, which exceeds the pigeonhole bound
+$\lceil dn/(2t)\rceil$ in general; for the cube, $\gamma(Q_3,K_{1,3})=6>4$.
+
 For $m=3$ this is Theorem~\ref{thm:d_regular}, since $s_c$ is then
 $a+b-c$ in the notation used there.  For $d=2$ it is the lower bound of
 Theorem~\ref{thm:cycle_cycle}.  A computer search finds the bound exact for the
@@ -1123,6 +1543,35 @@ tori $C_5\square C_5$, $C_5\square C_7$ and $C_7\square C_7$ into $C_5$ and
 $C_7\square C_7$ into $C_7$.  It is also exact for $412$ of the $465$ triangle-free
 connected cubic graphs on $10$ to $16$ vertices that map to $C_5$; the other $53$ exceed it
 by exactly $3$.
+
+Cartesian products give many graphs that attain the pigeonhole bound.  Call
+$g\colon H\to C_m$ \emph{perfectly balanced} if all colour classes have the same
+size and all loads are equal.  For regular $H$ equal classes suffice, by
+Theorem~\ref{thm:regular_oddcycle}.  Examples are $C_m$, $C_{km}$, and $K_3$ for
+$m=3$.
+
+\begin{proposition}
+\label{prop:balanced}
+Let $m\ge3$ be odd, and suppose $H$ has a perfectly balanced homomorphism to $C_m$.
+Then for every graph $G$ with $G\to C_m$,
+\[
+  \gamma(G\square H,C_m)=\frac{|E(G\square H)|}{m},
+\]
+and $G\square H$ again has a perfectly balanced homomorphism to $C_m$.
+\end{proposition}
+
+\begin{proof}
+Let $f\colon G\to C_m$ and put $F(x,y)=f(x)+g(y)$ in $\mathbb Z_m$.  Write $n^f_b$
+and $L^f_b$ for the class sizes and loads of $f$, the load $L_b$ being that of
+the edge $\{b,b+1\}$.  The load of $F$ on $\{a,a+1\}$ is
+$\sum_bn^g_b\,L^f_{a-b}+\sum_bn^f_b\,L^g_{a-b}$.  With $n^g_b=|V(H)|/m$ and
+$L^g_b=|E(H)|/m$ this is $\bigl(|V(H)|\,|E(G)|+|V(G)|\,|E(H)|\bigr)/m$ for every
+$a$.  The classes of $F$ have size $\sum_bn^f_bn^g_{a-b}=|V(G)|\,|V(H)|/m$.
+\end{proof}
+
+For example $\gamma(G\square K_3,K_3)=|E(G)|+|V(G)|$ for every $3$-colourable $G$.
+So $\gamma(P\square K_3,K_3)=25$ attains the pigeonhole bound, although
+$\gamma(P,K_3)=6$ does not.  This proposition is not formalized.
 
 \begin{theorem}
 \label{thm:cycle_hom}
@@ -1168,8 +1617,355 @@ and $5>2+2$.
 \begin{remark}
 Khoshkha~\cite{khoshkha2005} claims that $m$ is a pseudo-metric.
 Theorem~\ref{thm:no_triangle} shows that this is false under
-Definition~\ref{def:nhf}.
+Definition~\ref{def:nhf}.  Section~\ref{sec:ratio} gives a normalised version
+that is a metric.
 \end{remark}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Weighted, Signed and Soft Versions}
+\label{sec:weighted}
+% ─────────────────────────────────────────────────────────────────────────────
+
+The definitions so far use unit edge costs, and $\gamma(G,H)$ is finite only when
+$G\to H$.  Instances from practice have weights and signs, and they rarely admit
+an exact homomorphism.  This section records which results survive.  The proofs
+are the earlier ones with sums of weights in place of cardinalities.  Of this
+section, Theorem~\ref{thm:wpacking}, Proposition~\ref{prop:soft}(2) and the metric
+of Section~\ref{sec:ratio} are formalized.  The other identities were checked by exhaustive search on small
+graphs (\texttt{open\_problems/weighted\_soft}).
+
+\subsection{Edge weights}
+
+A \emph{weighted graph} $(G,w)$ is a graph with a map
+$w\colon E(G)\to\mathbb R_{\ge0}$.  Write $w(S)=\sum_{e\in S}w(e)$ and
+\[
+  |G,H|_w=\min\{\,w(S): S\subseteq E(G),\ G-S\to H\,\}.
+\]
+For $w\equiv1$ this is $|G,H|$.  For a homomorphism $\varphi\colon F\to G$ and an
+edge $e$ of $G$, let $\varphi^{-1}(e)$ be the set of edges of $F$ mapped onto $e$.
+
+\begin{theorem}[Weighted transfer bound, real weights]
+\label{thm:wpacking}
+Let $(G,w)$ and $(F_i,w_i)$ be weighted graphs, $\varphi_i\colon F_i\to G$
+finitely many homomorphisms and $\lambda_i\ge0$ real numbers with
+$\sum_i\lambda_i\,w_i(\varphi_i^{-1}(e))\le w(e)$ for every edge $e$ of $G$.  Then
+for every graph $H$,
+\[
+  \sum_i\lambda_i\,|F_i,H|_{w_i}\;\le\;|G,H|_w .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $G-S\to H$ with $w(S)=|G,H|_w$.  The set $\varphi_i^{-1}(S)$ is a deletion set
+for $F_i$, so $|F_i,H|_{w_i}\le\sum_{e\in S}w_i(\varphi_i^{-1}(e))$.  Multiply by
+$\lambda_i$ and sum over $i$.
+\end{proof}
+
+Theorem~\ref{thm:packing} is the case of unit weights and $\lambda_i=w_i/c$.
+
+\begin{corollary}
+\label{cor:wcarry}
+\begin{enumerate}
+\item \emph{Clique partitions.}  Let $E(G)$ be partitioned into the edge sets of
+cliques $Q_1,\dots,Q_N$, let $w$ be constant, equal to $c_i$, on $Q_i$, and let $H$
+be $K_{r+1}$-free.  Then
+$|G,H|_w\ge\sum_ic_i\bigl(\binom{|Q_i|}2-t(|Q_i|,r)\bigr)$, with equality when
+$K_r\subseteq H$ and some $r$-colouring of $V(G)$ is equitable on every $Q_i$.
+In particular, for a subgraph $G$ of a bipartite graph, vertex costs $c_v\ge0$,
+and every $H$ of clique number $r$, the line graph with weight $c_v$ on the pairs
+of edges meeting at $v$ has
+\[
+  |L(G),H|_w=\sum_vc_v\Bigl(\binom{d_v}2-t(d_v,r)\Bigr).
+\]
+\item \emph{Cartesian products.}  Let $(G,w_G)$ and $(H,w_H)$ be weighted graphs
+and $a\colon V(H)\to\mathbb R_{\ge0}$, $b\colon V(G)\to\mathbb R_{\ge0}$.  Give the
+edge $(g,h)(g',h)$ of $G\square H$ the weight $a(h)\,w_G(gg')$ and the edge
+$(g,h)(g,h')$ the weight $b(g)\,w_H(hh')$.  For every hom-idempotent $K$,
+\[
+  |G\square H,K|_w=\Bigl(\sum_ha(h)\Bigr)|G,K|_{w_G}+\Bigl(\sum_gb(g)\Bigr)|H,K|_{w_H}.
+\]
+\item \emph{Averaging.}  $|V(H)|^2\,|G,H|_w\le w(E(G))\,\bigl(|V(H)|^2-2|E(H)|\bigr)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Apply Theorem~\ref{thm:wpacking} to the inclusions of the $Q_i$, with unit
+weights on $Q_i$ and $\lambda_i=c_i$, and use Theorem~\ref{thm:Kn_clique}.  A
+colouring that is equitable on every $Q_i$ has exactly
+$\binom{|Q_i|}2-t(|Q_i|,r)$ monochromatic pairs in $Q_i$.  For line graphs the
+cliques are the $Q_v$, and de~Werra's theorem~\cite{dewerra1971} gives the
+colouring.  (2) The fibres are edge-disjoint, and scaling all weights of a graph
+by $a$ scales $|\cdot,K|$ by $a$, so Theorem~\ref{thm:wpacking} gives the lower
+bound.  For the upper bound take $m\colon K\square K\to K$ and maps
+$f\colon V(G)\to V(K)$, $g\colon V(H)\to V(K)$ that are optimal for $w_G$ and
+$w_H$.  Under $(x,y)\mapsto m(f(x),g(y))$ an edge of a $G$-fibre is deleted only if
+$f$ deletes the corresponding edge of $G$, and the same $f$ is optimal in every
+fibre.  (3) is the proof of Theorem~\ref{thm:average}.
+\end{proof}
+
+Part (2) covers anisotropic lattices and layered systems in which every layer
+has its own coupling strength.  The scalings $a$ and $b$ cannot be replaced by
+arbitrary weights on each fibre, since then different fibres have different
+optimal maps.
+
+\begin{theorem}[Blow-ups with multiplicities]
+\label{thm:wblowup}
+Let $t\colon V(G)\to\mathbb Z_{\ge1}$ and let $G[t]$ replace every vertex $v$ by
+$t(v)$ pairwise non-adjacent copies.  For every graph $K$ with at least one
+vertex,
+\[
+  |G[t],K|=|G,K|_w\qquad\text{with } w(uv)=t(u)\,t(v).
+\]
+\end{theorem}
+
+\begin{proof}
+The projection $\pi\colon G[t]\to G$ has $t(u)t(v)$ edges over $uv$.  If
+$G-S\to K$ then $G[t]-\pi^{-1}(S)\to K$, and $|\pi^{-1}(S)|=w(S)$.  For the lower
+bound, every choice of one copy $\sigma(v)$ of each vertex gives an embedding
+$\varphi_\sigma$ of $G$ in $G[t]$.  There are $T=\prod_vt(v)$ of them, and an edge
+over $uv$ lies in $T/(t(u)t(v))$.  Apply Theorem~\ref{thm:wpacking} to the maps
+$\varphi_\sigma\colon(G,w)\to G[t]$ with $\lambda_\sigma=1/T$: the weighted load on
+every edge of $G[t]$ is exactly $1$.
+\end{proof}
+
+Theorem~\ref{thm:blowup} is the case of constant $t$.  So a weighted instance
+whose weights are products $w(uv)=t(u)t(v)$ of integer vertex sizes, for example
+racks of $t(v)$ switches or clusters of $t(v)$ spins, is an unweighted instance,
+and every exact value of this paper for $G$ with such weights is an exact
+unweighted value for $G[t]$.
+
+\subsection{Signs}
+
+A \emph{signed graph} $(G,\sigma)$ has $\sigma\colon E(G)\to\{+1,-1\}$.  For
+$s\colon V(G)\to\{+1,-1\}$ an edge $uv$ is \emph{frustrated} if
+$s(u)s(v)\ne\sigma(uv)$.  The \emph{frustration index} $\ell(G,\sigma)$ is the
+least number of frustrated edges over all $s$.  It is the least number of edges
+whose removal leaves a balanced signed graph~\cite{harary1953}, and the number of
+unsatisfied bonds in a ground state of the $\pm J$ Ising
+model~\cite{barahona1982}.  For the all-negative signature
+$\ell(G,-)=|G,K_2|$; this is the bipartite edge frustration
+of~\cite{doslic2007}.
+
+\begin{proposition}
+\label{prop:signed}
+Let $G_\sigma$ be obtained from $G$ by subdividing every positive edge once.  Then
+$\ell(G,\sigma)=|G_\sigma,K_2|$.  If $\sigma'(uv)=x(u)\sigma(uv)x(v)$ for some
+$x\colon V(G)\to\{+1,-1\}$, then $\ell(G,\sigma')=\ell(G,\sigma)$.  In particular
+$\ell(G,\sigma)=|G,K_2|$ for each of the signatures that arise from the
+all-negative one by such a switching.
+\end{proposition}
+
+\begin{proof}
+A $2$-colouring $c$ of $V(G_\sigma)$ restricts to some $s$ on $V(G)$.  A negative
+edge is monochromatic exactly when it is frustrated.  For a positive edge $uv$
+with subdivision vertex $z$: if $s(u)=s(v)$, the other colour for $z$ leaves
+both halves bichromatic; if $s(u)\ne s(v)$, exactly one half is monochromatic
+whatever $c(z)$ is.  So the least number of monochromatic edges over all
+extensions of $s$ is the number of frustrated edges.  For switching, replace $s$
+by $xs$.
+\end{proof}
+
+With weights, both halves of a subdivided edge get the weight of the edge.  So
+every formula of this paper for the target $K_2$, such as
+Theorems~\ref{thm:PK2}, \ref{thm:hamming}, \ref{thm:folded}, \ref{thm:line_general},
+\ref{thm:triangular}, \ref{thm:CpCq}, \ref{thm:cartesian} and~\ref{thm:blowup}, is
+the exact frustration index of a whole switching class, which for connected $G$
+consists of $2^{|V(G)|-1}$ signatures.  A random member of the class looks like
+a $\pm J$ spin-glass instance and has the same certified ground-state energy.
+
+\subsection{A soft concentration parameter}
+
+\begin{definition}
+\label{def:soft}
+For $k\ge0$ let
+\[
+  \gamma_k(G,H)=\min\{\,\gamma(G-S,H): S\subseteq E(G),\ |S|\le k\,\},
+  \qquad \gamma^*(G,H)=\gamma_{|G,H|}(G,H).
+\]
+\end{definition}
+
+So $\gamma_0=\gamma$, the sequence $\gamma_k$ is non-increasing in $k$, and
+$\gamma_k(G,H)$ is finite exactly when $k\ge|G,H|$.  The value $\gamma^*(G,H)$
+is the smallest maximum load among the cheapest repairs of $G$, and it is finite
+for every pair with $V(H)\neq\emptyset$.
+
+\begin{proposition}
+\label{prop:soft}
+Let $k\ge|G,H|$ and $l\ge|H,K|$, and let $H$ have an edge.
+\begin{enumerate}
+\item $\gamma_k(G,H)\ge\bigl\lceil(|E(G)|-k)/|E(H)|\bigr\rceil$.
+\item $|G,K|\le k+\gamma_k(G,H)\cdot|H,K|$.
+\item $\gamma_{k'}(G,K)\le\gamma_k(G,H)\cdot\gamma_l(H,K)$ for
+$k'=k+\gamma_k(G,H)\,l$.
+\item $\gamma^*(G,K_2)=|E(G)|-|G,K_2|$, the max-cut of $G$.
+\item Let $n\ge m\ge2$ and $n=qm+r$ with $0\le r<m$.  Then $\gamma^*(K_n,K_m)$
+is $(q+1)^2$ if $r\ge2$, $q(q+1)$ if $r=1$, and $q^2$ if $r=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Take $S$ with $|S|\le k$ and $f\colon G-S\to H$ with $\mu(f)=\gamma_k(G,H)$.
+(1) The loads of $f$ sum to $|E(G)|-|S|$.
+(2) By Lemma~\ref{lem:nhf_bound}, $|G-S,K|\le\mu(f)\,|H,K|$, and
+$|G,K|\le|S|+|G-S,K|$.
+(3) Take $T$ with $|T|\le l$ and $g\colon H-T\to K$ with $\mu(g)=\gamma_l(H,K)$.
+The set $S'=S\cup f^{-1}(T)$ has at most $k+\mu(f)\,l$ edges, $g\circ f$ maps
+$G-S'$ to $K$, and its loads are at most $\mu(f)\mu(g)$ as in
+Lemma~\ref{lem:gamma_mult}.
+(4) $K_2$ has one edge, so every homomorphism $G-S\to K_2$ has maximum load
+$|E(G)|-|S|$.
+(5) If $K_n-S\to K_m$ and $|S|=\binom n2-t(n,m)$, then $S$ is exactly the set of
+monochromatic pairs and the colour classes are those of the Tur\'an graph: $r$
+classes of size $q+1$ and $m-r$ of size $q$.  The load between two classes is the
+product of their sizes.
+\end{proof}
+
+Part (2) with $k=|G,H|$ reads
+\[
+  |G,K|\;\le\;|G,H|+\gamma^*(G,H)\cdot|H,K|
+\]
+for all graphs $G$, $H$, $K$ with $E(H)\ne\emptyset$.  This is the form of the
+triangle inequality that does hold for the non-homomorphism factor: by
+Theorem~\ref{thm:no_triangle} the factor $\gamma^*$ cannot be replaced by $1$.
+For the triple $K_7,K_5,K_3$ of that theorem it gives $5\le2+4\cdot2$.
+
+Deleting edges beyond $|G,H|$ can lower the load further, and a single deletion
+can remove a parity obstruction.  Table~\ref{tab:soft} lists some trade-off
+curves found by mixed-integer programming.
+
+\begin{table}[ht]
+\centering
+\caption{$\gamma_k(G,H)$ for $k=k_0,\dots,k_0+3$, where $k_0=|G,H|$.  A star marks
+a value above the pigeonhole bound of Proposition~\ref{prop:soft}(1).  Computed,
+not formalized.}
+\label{tab:soft}
+\begin{tabular}{llr|rrrr}
+\toprule
+$G$ & $H$ & $k_0$ & $\gamma_{k_0}=\gamma^*$ & $\gamma_{k_0+1}$ & $\gamma_{k_0+2}$ & $\gamma_{k_0+3}$ \\
+\midrule
+$P$      & $K_3$ & $0$ & $6^*$  & $5$   & $5$ & $4$ \\
+$P$      & $C_5$ & $2$ & $4^*$  & $3$   & $3$ & $2$ \\
+$P$      & $K_2$ & $3$ & $12$   & $11$  & $10$ & $9$ \\
+$C_8$    & $K_3$ & $0$ & $4^*$  & $3$   & $2$ & $2$ \\
+$C_{11}$ & $K_3$ & $0$ & $5^*$  & $4$   & $3$ & $3$ \\
+$C_7$    & $C_5$ & $0$ & $3^*$  & $2$   & $1$ & $1$ \\
+$K_7$    & $K_3$ & $5$ & $6$    & $6^*$ & $5$ & $5$ \\
+$K_8$    & $K_3$ & $7$ & $9^*$  & $8^*$ & $7$ & $6$ \\
+$K_4$    & $K_3$ & $1$ & $2$    & $2$   & $1$ & $1$ \\
+$K_{3,3}$ & $K_3$ & $0$ & $6^*$ & $4^*$ & $3$ & $2$ \\
+$Q_4$    & $K_3$ & $0$ & $12^*$ & $12^*$ & $10$ & $10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the rows for $P\to K_3$ and for the cycles, one extra deletion removes the
+parity excess of Theorems~\ref{thm:petersen_gamma}, \ref{thm:cycle_gamma}
+and~\ref{thm:cycle_cycle}, and $\gamma_{k_0+1}$ meets the pigeonhole bound.  For
+$K_{3,3}$ and $Q_4$ two deletions are needed.  The row for $K_4$ shows a finite
+$\gamma^*$ where $\gamma=\infty$.  The value $|P,C_5|=2$ in the second row is also
+computed.
+
+\subsection{A metric on homomorphism classes}
+\label{sec:ratio}
+
+By Theorem~\ref{thm:no_triangle} the combination $m(G,H)$ is not a metric.
+Normalising by the total weight, and allowing all weightings, repairs it.  For a
+graph $G$ with an edge and a graph $H$ with a vertex let
+\[
+  \rho(G,H)=\max_{w\ne0}\frac{|G,H|_w}{w(E(G))},\qquad s(G,H)=1-\rho(G,H),
+\]
+the maximum being over all weightings $w\colon E(G)\to\mathbb R_{\ge0}$ that are
+not identically zero; for $G$ without edges put $\rho(G,H)=0$.  The maximum
+exists because $|G,H|_w$ is a minimum of finitely many linear functions of $w$.
+So $s(G,H)$ is the largest $c$ such that, for every weighting of $G$, some
+subgraph that maps to $H$ carries at least the fraction $c$ of the weight.
+
+\begin{theorem}
+\label{thm:ratio}
+Let $G$, $H$, $K$ be graphs with at least one vertex.
+\begin{enumerate}
+\item $\rho(G,H)=0$ if and only if $G\to H$.
+\item $s(G,H)\cdot s(H,K)\le s(G,K)$.
+\item $\rho(G,H)\ge|G,H|/|E(G)|$ when $G$ has an edge, with equality when $G$ is
+edge-transitive.
+\item If $H$ has an edge, then $\rho(G,H)\le\frac12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $G\to H$ then $|G,H|_w=0$ for all $w$.  Conversely the unit weighting gives
+$|G,H|=0$.
+
+(2) Let $w$ be a weighting of $G$.  Take $S$ and $f\colon G-S\to H$ with
+$w(S)=|G,H|_w$, so that $w(E(G))-w(S)\ge s(G,H)\,w(E(G))$.  Push the remaining
+weight forward: $w'(e)=w(f^{-1}(e))$ for $e\in E(H)$, so that
+$w'(E(H))=w(E(G))-w(S)$.  Take $T\subseteq E(H)$ and $g\colon H-T\to K$ with
+$w'(T)=|H,K|_{w'}$.  Then $g\circ f$ maps $G-(S\cup f^{-1}(T))$ to $K$, and the
+weight it keeps is $w'(E(H))-w'(T)\ge s(H,K)\,w'(E(H))\ge s(H,K)\,s(G,H)\,w(E(G))$.
+
+(3) The inequality is the unit weighting.  Let $G$ be edge-transitive with
+automorphism group $\Gamma$.  The function $w\mapsto|G,H|_w$ is concave, as a
+minimum of linear functions, and it is invariant under $\Gamma$.  The average of
+$w\circ\sigma$ over $\sigma\in\Gamma$ is the constant weighting with value
+$w(E(G))/|E(G)|$, so $|G,H|_w\le\frac{w(E(G))}{|E(G)|}\,|G,H|$.
+
+(4) $K_2\to H$, so $|G,H|_w\le|G,K_2|_w\le\frac12w(E(G))$ by
+Corollary~\ref{cor:wcarry}(3).
+\end{proof}
+
+\begin{theorem}
+\label{thm:ratio_metric}
+The function
+\[
+  d(G,H)=1-s(G,H)\cdot s(H,G)
+\]
+is a metric on the homomorphic equivalence classes of finite graphs with at least
+one vertex: it is symmetric, $d(G,H)=0$ if and only if $G\leftrightarrow H$, and
+$d(G,K)\le d(G,H)+d(H,K)$.  The same holds for
+$d_{\log}(G,H)=-\log s(G,H)-\log s(H,G)$ on the classes of graphs with an edge.
+\end{theorem}
+
+\begin{proof}
+Both $s$ values lie in $[0,1]$, so $d=0$ exactly when both are $1$, which by
+Theorem~\ref{thm:ratio}(1) means $G\leftrightarrow H$.  By
+parts (1) and (2) of that theorem, $s$ and $d$ depend only on the equivalence
+classes: if $G\leftrightarrow G'$ then $s(G,H)\ge s(G,G')\,s(G',H)=s(G',H)$.  Put $x=s(G,H)s(H,G)$, $y=s(H,K)s(K,H)$ and
+$z=s(G,K)s(K,G)$.  Theorem~\ref{thm:ratio}(2), applied in both directions, gives
+$z\ge xy$.  Hence $1-z\le1-xy\le(1-x)+(1-y)$, because $(1-x)(1-y)\ge0$.  For
+$d_{\log}$ take logarithms in Theorem~\ref{thm:ratio}(2); the values are finite
+by Theorem~\ref{thm:ratio}(4).
+\end{proof}
+
+This metric is not new.  It is the \emph{approximability distance} of
+F\"arnqvist, Jonsson and Thapper~\cite{fjt2009}: their $s(M,N)$ is our $s(N,M)$,
+their Lemma~4 is the metric statement, and their Lemma~8 gives the reduction to
+weightings of a single graph and the formula for edge-transitive graphs.  What
+we add is the formulation through $|G,H|_w$, the formal proof, and exact
+distances from the theorems of this paper.  For an edge-transitive graph $G$ every
+exact value of $|G,H|$ is an exact value of $\rho$:
+\begin{itemize}
+\item $\rho(K_n,H)=1-t(n,r)/\binom n2$ for every $H$ of clique number $r<n$, by
+Theorem~\ref{thm:Kn_clique}.  So $d(K_n,K_r)=1-t(n,r)/\binom n2$ for $n>r$.  The
+triple of Theorem~\ref{thm:no_triangle} now satisfies
+$d(K_7,K_3)=\frac5{21}\le\frac2{21}+\frac15=d(K_7,K_5)+d(K_5,K_3)$.
+\item $\rho(C_{2k+1},H)=\frac1{2k+1}$ for every $H$ with an edge into which
+$C_{2k+1}$ does not map.  So $d(C_{2k+1},K_2)=\frac1{2k+1}$, and the odd cycles
+converge to $K_2$: the class of $K_2$ is not an isolated point.
+\item $\rho(P,K_2)=\frac15$, $\rho(FQ_n,K_2)=\frac1n$ for odd $n$, and
+$\rho(C_p\times C_q,K_2)=\frac1q$ for odd $p\le q$, by
+Theorems~\ref{thm:PK2}, \ref{thm:folded} and~\ref{thm:CpCq}.
+\end{itemize}
+Since $t(n,r)\ge(1-\frac1r)\frac{n^2}2-\frac r8$, we get $d(K_n,K_r)<\frac2r$ for
+all $n>r$, so the complete graphs form a Cauchy sequence.  It has no limit among
+finite graphs: for a finite graph $G$ and $n\ge\chi(G)$ we have
+$d(K_n,G)=1-t(n,\omega(G))/\binom n2$, which tends to $1/\omega(G)$.  So the
+metric space is not complete.  It is a metric on cores only: all bipartite
+graphs with an edge are one point.
+
+In Lean, $s(G,H)$ is defined as the supremum of the fractions that can be kept
+for every weighting.  Parts (1) and (2) of Theorem~\ref{thm:ratio}, the inequality
+in part (3), and Theorem~\ref{thm:ratio_metric} for $d$ are formalized.  The
+edge-transitive equality, part (4), $d_{\log}$ and the examples are not.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Applications}
@@ -1184,9 +1980,11 @@ for families of graphs and targets that people actually use.
 Max-$k$-Cut, minimum-violation $H$-colouring, QUBO and Ising solvers, including
 quantum annealers, are usually evaluated against best-known values or planted
 solutions.  The families above give instances with proved optima, and one
-instance serves every target with the same clique number.  The informative ones
-are those where any relaxation or averaging argument stops short of the optimum,
-so that a solver has to find a global proof:
+instance serves every target with the same clique number.  The experiment below
+shows that heuristics find these optima easily, so the instances test proofs and
+bounds, not search.  The informative ones are those where any relaxation or
+averaging argument stops short of the optimum, so that a solver has to find a
+global proof:
 
 \begin{center}
 \begin{tabular}{lrr}
@@ -1211,7 +2009,12 @@ Corollary~\ref{cor:lattices} gives exact ground-state energies on kagome,
 checkerboard and pyrochlore tori for every target.  The products
 $C_p\times C_q$ with $p\le q$ odd carry a forced seam of exactly $2p$ unsatisfied
 bonds for every target into which $C_q$ does not map (Theorem~\ref{thm:CpCq}).
-These are natural test lattices for annealing and Monte Carlo methods.  The
+These are natural test lattices for annealing and Monte Carlo methods.
+Corollary~\ref{cor:diluted} extends the exact energies to site-diluted kagome,
+checkerboard and pyrochlore lattices with arbitrary boundaries: the energy is a
+sum of local terms that depend only on the number of spins left in each triangle
+or tetrahedron.  By Corollary~\ref{cor:cartesian}, stacking layers adds energies
+exactly for Potts and clock targets.  The
 theorems say nothing about ground-state degeneracy or entropy.
 
 \paragraph{Placement across failure domains.}
@@ -1219,15 +2022,80 @@ Spreading the switches of a network over $m$ failure domains, so that as few
 links as possible stay inside a domain, is exactly the problem $|G,K_m|$.  On
 HyperX and flattened-butterfly fabrics, which are Hamming graphs,
 Theorem~\ref{thm:hamming} gives the optimum.  For example $H(3,8)$ split into four
-domains keeps exactly $768$ of its $5376$ links inside domains.  For folded cubes
+domains keeps exactly $768$ of its $5376$ links inside domains.  Real HyperX
+fabrics usually have unequal dimensions, and Corollary~\ref{cor:cartesian} covers
+them, as well as torus fabrics and any other product topology.  For folded cubes
 the optimum $2^{n-2}$ of Theorem~\ref{thm:folded} is attained by removing the
 antipodal links.  In a $d$-regular network whose links must all cross domains,
 Theorem~\ref{thm:d_regular} shows that the load between two domains depends only on
 the domain sizes.
 
+With unequal link capacities per dimension, or racks of several switches per
+vertex, the optimum is given by Corollary~\ref{cor:wcarry} and
+Theorem~\ref{thm:wblowup}.
+
+\paragraph{Link scheduling and channel assignment.}
+Let $G$ be a network in which two links conflict when they share a node, so the
+conflict graph is $L(G)$.  Assigning one of $r$ slots or channels to every link so
+that as few conflicting pairs as possible share a slot is the problem
+$|L(G),K_r|$.  Channel assignment in wireless mesh networks has been modelled
+as a max-$r$-cut of a conflict graph~\cite{subramanian2008}, and the
+class--teacher timetabling model of de~Werra is the bipartite
+case~\cite{dewerra1971}.  For every subgraph $G$ of a bipartite network, for
+example a leaf--spine fabric or a switch with input and output ports, after any
+set of link failures, Corollary~\ref{cor:diluted} gives the optimum
+$\sum_v\bigl(\binom{d_v}2-t(d_v,r)\bigr)$.  It is a sum of terms that each node can
+compute from its own degree, it is attained by an equitable edge-colouring, and
+by Corollary~\ref{cor:wcarry} it remains exact when every node has its own cost
+per conflict.  Equitable edge-colourings are classical; what
+Theorem~\ref{thm:line_general} adds is that they are optimal for the conflict
+count, for every $r$, and for every compatibility graph $H$ of clique number $r$
+in place of $K_r$.  We found no earlier statement of the exact max-$r$-cut of a
+line graph for $r\ge3$.  The model has limits: it counts conflicting pairs
+instead of throughput, and interference between links that do not share a node
+does not give a line graph.
+
+\paragraph{An experiment with general-purpose solvers.}
+We ran three general-purpose methods on $57$ instances with optima certified by
+the theorems above, from $10$ to $1024$ vertices, and on $10$ random regular
+graphs of matching order and degree.  The methods are exact branch and bound
+(HiGHS, on the textbook node formulation, $60$ seconds), the Goemans--Williamson
+and Frieze--Jerrum semidefinite relaxations~\cite{gw1995,friezejerrum1997}, and
+simulated annealing.  The instances, scripts and results are in
+\texttt{open\_problems/benchmarks}.
+\begin{itemize}
+\item No solver contradicted a certified value: no primal value was below it and
+no dual bound was above it.
+\item The optima are easy to \emph{find}.  Simulated annealing reached the
+certified optimum in all $10$ runs on $53$ of the $57$ instances.  The exceptions
+are $FQ_{11}$, $C_{15}\times C_{17}$, $C_{21}\times C_{23}$ and $P\square P\square P$;
+on the last, with $1000$ vertices, the best of $10$ runs was $919$ against the
+optimum $900$.
+\item The optima are hard to \emph{prove} with a generic solver.  Branch and
+bound proved optimality on $23$ of the $57$ instances, and on only $2$ of the $23$
+with at least $100$ vertices.  The random controls behave in the same way, with
+$3$ of $10$ proved, so this reflects the formulation and not the structure of our
+instances.
+\item The semidefinite bound is exact on the folded cubes $FQ_5$, $FQ_7$, $FQ_9$ and one below the
+optimum on $L(K_n)$ for $n=7,11,15,19$, as Corollary~\ref{cor:spectral}
+predicts.  On $C_p\times C_q$ and $C_p\square C_q$ it stays below $6$ while the
+optimum is $2p$, respectively $p+q$, and on the kagome tori it is $3/4$ of the
+optimum.
+\end{itemize}
+So these instances are not hard tests for heuristics.  Their use is to supply
+the optimum where exact solvers do not terminate, for example $1323$ for
+$H(3,7)$ and $K_2$, where branch and bound stopped with the bounds $90$ and
+$1353$, and to measure how far a relaxation is from the truth on a family where
+the truth is known at every size.  Proposition~\ref{prop:signed} turns each
+instance for $K_2$ into $2^{|V|-1}$ signed instances with the same optimum.
+
 These applications do not cover locality-preserving partitioning, which minimises
 the links between domains rather than inside them, or access patterns such as
-strides and diagonals in memory-bank layouts.
+strides and diagonals in memory-bank layouts.  For data analysis the closest
+model is generalized blockmodeling with a prescribed image
+graph~\cite{doreian2005}: $|G,H|$ counts the ties of a network $G$ that are
+inconsistent with a role structure $H$.  Our targets have no loops, so this
+covers only role structures without ties inside a role.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Formal Verification}
@@ -1235,7 +2103,7 @@ strides and diagonals in memory-bank layouts.
 % ─────────────────────────────────────────────────────────────────────────────
 
 The Lean~4 development in \texttt{lean/NonHom} uses Lean and Mathlib version
-4.35.0.  It consists of 33 files and about 8\,000 lines.  It defines $|G,H|$ as
+4.35.0.  It consists of 41 files and about 9\,500 lines.  It defines $|G,H|$ as
 the infimum, in $\mathbb N\cup\{\infty\}$, of $|S|$ over finite edge sets $S$ such
 that $G-S\to H$.  It defines $\gamma(G,H)$ as the infimum of $\mu(f)$ over all
 homomorphisms, which is $\infty$ when there are none.
@@ -1269,7 +2137,15 @@ $|C_n,K_3|$, $|C_n,K_2|$ & \lean{nhf\_cycle\_K3}, \lean{nhf\_cycle\_K2\_even}, \
 Thm.~\ref{thm:PK2} & \lean{nhf\_petersen\_K2} \\
 Thm.~\ref{thm:line} & \lean{line\_lower\_clique}, \lean{line\_eq}, \lean{line\_cubic\_pm} \\
 Thm.~\ref{thm:line_exact} & \lean{nhf\_line\_class1} \\
+Thm.~\ref{thm:line_general} (1), (2) & \lean{line\_lower\_irregular}, \lean{nhf\_line\_equitable} \\
+Remark~\ref{rem:clique_partition} (lower bound) & \lean{clique\_packing\_lower} \\
+Thm.~\ref{thm:packing} & \lean{packing\_bound}, \lean{packing\_bound\_set} \\
+Thm.~\ref{thm:cartesian} & \lean{nhf\_boxProd\_lower}, \lean{nhf\_boxProd}, \lean{nhf\_boxProd\_top}, \\
+ & \lean{nhf\_boxProd\_circulant}, \lean{nhf\_boxProd\_cycle} \\
+Cor.~\ref{cor:cartesian} (1), two factors & \lean{nhf\_rook\_mixed} \\
+Thm.~\ref{thm:blowup}, Cor.~\ref{cor:multipartite} & \lean{nhf\_blow}, \lean{nhf\_multipartite} \\
 Thm.~\ref{thm:square_cycle} & \lean{sq\_lower} \\
+Thm.~\ref{thm:tensor_arc}, Cor.~\ref{cor:tensor_complete} & \lean{nhf\_tensor\_arcTransitive}, \lean{nhf\_tensor\_top\_top} \\
 Thms.~\ref{thm:hedetniemi}, \ref{thm:CpCq} & \lean{hedetniemi\_bound}, \lean{nhf\_tensor\_cycles\_target}, \\
  & \lean{nhf\_tensor\_cycles\_zero}, \lean{nhf\_tensor\_cycles\_cycle} \\
 Thm.~\ref{thm:jaeger} & \lean{jaeger\_lower} \\
@@ -1292,10 +2168,19 @@ Thm.~\ref{thm:cube} & \lean{gamma\_cube}, \lean{Mtri\_two\_pow} \\
 Thm.~\ref{thm:join} & \lean{gamma\_join} \\
 Thm.~\ref{thm:cycle_cycle} & \lean{gamma\_cycle\_cycle} \\
 Thm.~\ref{thm:regular_oddcycle} & \lean{two\_Lc}, \lean{gamma\_oddcycle\_lower}, \lean{gamma\_oddcycle\_upper} \\
+Thm.~\ref{thm:vertex_eq} & \lean{degsum\_eq\_sum\_load}, \lean{degsum\_le\_degree\_mul\_mu}, \\
+ & \lean{regular\_card\_le\_degree\_mul\_mu}, \lean{load\_sub\_inLoadKernel}, \\
+ & \lean{load\_eq\_of\_kernel\_trivial}, \lean{inLoadKernel\_K3\_trivial} \\
 Thm.~\ref{thm:families} & \lean{gamma\_book}, \lean{nhf\_book\_K2}, \lean{gamma\_friendship}, \\
  & \lean{nhf\_friendship\_K2}, \lean{gamma\_wheel}, \lean{gamma\_tri} \\
 Thm.~\ref{thm:cycle_hom} and examples & \lean{cycle\_hom\_iff}, \lean{gamma\_C6\_C5}, \lean{gamma\_C15\_C7}, \dots \\
 Prop.~\ref{prop:m_zero}, Thm.~\ref{thm:no_triangle} & \lean{msym\_eq\_zero\_iff}, \lean{no\_triangle}, \lean{msym\_not\_triangle} \\
+Thm.~\ref{thm:wpacking} & \lean{wnhf}, \lean{wpacking\_bound} \\
+Thm.~\ref{thm:ratio} (1), (2), (3) & \lean{sep}, \lean{sep\_eq\_one\_iff}, \lean{Keeps.comp}, \lean{sep\_mul\_le}, \\
+ & \lean{sep\_mul\_card\_add\_nhf\_le} \\
+Thm.~\ref{thm:ratio_metric} & \lean{rdist}, \lean{rdist\_comm}, \lean{rdist\_eq\_zero\_iff}, \lean{rdist\_triangle} \\
+Def.~\ref{def:soft}, Prop.~\ref{prop:soft} (2) & \lean{softGamma}, \lean{softGamma\_anti}, \lean{nhf\_le\_card\_add\_mu\_mul}, \\
+ & \lean{nhf\_le\_add\_softGamma\_mul} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1308,10 +2193,27 @@ and in particular for cubic graphs with a perfect matching.  The classical
 existence results of Remark~\ref{rem:balanced} are not formalized.  Corollary~\ref{cor:cubic}
 combines the formalized Theorem~\ref{thm:equitable} with the Chen--Lih--Wu
 theorem, which is not formalized.  Corollary~\ref{cor:lattices} combines
-Theorem~\ref{thm:line_exact} with K\H{o}nig's theorem, which is not formalized.  The computer searches after
+Theorem~\ref{thm:line_exact} with K\H{o}nig's theorem, which is not formalized.
+In Theorem~\ref{thm:line_general}, part (3) and the existence theorems of de~Werra
+and of Hilton and de~Werra are not formalized, so Corollary~\ref{cor:diluted} is
+formalized only given the colouring.  In Corollary~\ref{cor:cartesian} only the
+two-factor case of part (1) is stated in Lean; the other parts follow from the
+formalized Theorem~\ref{thm:cartesian} by the induction indicated.
+Proposition~\ref{prop:balanced}, the examples in Remark~\ref{rem:clique_partition}
+and the value $|P\square K_2,P|=4$ are not formalized.  The computer searches after
 Theorem~\ref{thm:regular_oddcycle} are not formalized.  The exhaustive search for $L(K_7)$ and the SAT computation for $L(K_{11})$ after
 Theorem~\ref{thm:triangular} are not formalized.  The torus example after
-Theorem~\ref{thm:cube} is an unformalized remark.
+Theorem~\ref{thm:cube} is an unformalized remark.  In
+Theorem~\ref{thm:vertex_eq} the vertex equations, the bound of part (2) and the
+first sentence of part (3) are formalized; the rank of $\Lambda(H)$ and the
+converse are not.  Also unformalized are Proposition~\ref{prop:load_determined},
+the remarks and the computer searches after Theorem~\ref{thm:tensor_arc}.
+In Section~\ref{sec:weighted} only Theorem~\ref{thm:wpacking},
+Proposition~\ref{prop:soft}(2) and the parts of Section~\ref{sec:ratio} named
+there are formalized; Corollary~\ref{cor:wcarry},
+Theorem~\ref{thm:wblowup}, Proposition~\ref{prop:signed}, the other parts of
+Proposition~\ref{prop:soft} and Table~\ref{tab:soft} are not.  The solver
+experiment of Section~\ref{sec:applications} is a computation, not a proof.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Open Questions}
@@ -1319,9 +2221,12 @@ Theorem~\ref{thm:cube} is an unformalized remark.
 % ─────────────────────────────────────────────────────────────────────────────
 
 \begin{enumerate}
-\item \textbf{General targets.}  Lemma~\ref{lem:degree_identity} determines
-$\mu(f)$ for $f\colon G\to K_3$ from the degree sums of the colour classes.  Is
-there an analogous identity for targets $H$ other than $K_3$?
+\item \textbf{General targets.}  Proposition~\ref{prop:load_determined} shows
+that the loads are determined by the class degree sums only when every component
+is a tree or an odd unicyclic graph.  For other targets
+Theorem~\ref{thm:vertex_eq} confines them to a coset of the lattice
+$\Lambda(H)$, of rank $|E(H)|-|V(H)|+b(H)$.  Which points of that coset are
+realisable by $d$-regular graphs with given class sizes?
 
 \item \textbf{When is the pigeonhole bound attained?}  For cycles into $K_3$ it
 is attained exactly when $n\not\equiv2\pmod3$ (Theorem~\ref{thm:cycle_gamma}).
@@ -1346,16 +2251,36 @@ one.  For $r\ge3$ the answer is negative by Theorem~\ref{thm:triangular_general}
 
 \item \textbf{Repairing $m$.}  Does the edge-edit distance to a graph mapping to
 $H$, or $m$ restricted to graphs with the same number of vertices, satisfy the
-triangle inequality?
+triangle inequality?  Two repairs are known: Proposition~\ref{prop:soft}(2)
+gives $|G,K|\le|G,H|+\gamma^*(G,H)\,|H,K|$, and the normalised weighted ratio of
+Theorem~\ref{thm:ratio_metric} is a metric.  Is there one that keeps integer
+values?
 
 \item \textbf{Petersen colourings.}  Is $|L(G),L(P)|$ equal to the number of leaf
 blocks of the bridge-block tree for every cubic $G$?  The case of bridgeless $G$
 is Jaeger's conjecture.
 
-\item \textbf{Tightness of Theorem~\ref{thm:hedetniemi}.}  For which $G$, $H$ is
-the bound tight for $K=K_2$ or $K=K_3$?  Theorem~\ref{thm:CpCq} gives an
-infinite tight family for $K_2$.  For large targets the bound fails to be tight,
-by~\cite{shitov2019}.
+\item \textbf{Tightness of Theorem~\ref{thm:hedetniemi}.}  By
+Theorem~\ref{thm:tensor_arc} the bound is attained, for every target, whenever one
+factor is arc-transitive and the other maps to it.  The paw shows that some
+symmetry is needed.  Is vertex-transitivity of $H$ enough?  It is for $C_5$ times
+the triangular prism, which is vertex-transitive but not arc-transitive.  Is the bound attained
+for $K=K_3$ whenever $G\to H$ and $H$ is edge-transitive?  For large targets the
+bound fails to be tight, by~\cite{shitov2019}.  A search over $K_3$, $C_5$ and
+$C_7$ times the prism and the circulants $C_7(1,2)$, $C_8(1,2)$, $C_9(1,3)$,
+$C_{10}(1,2)$ found no case where the minimum of the two bounds is not attained
+for $K=K_2$.
+
+\item \textbf{Additivity over Cartesian products.}  By
+Theorem~\ref{thm:cartesian}, $|G\square H,K|$ is additive for all $G$ and $H$ when
+$K$ is homomorphically equivalent to a hom-idempotent graph, and it is not
+additive for $K=P$.  Is the converse true: if $|G\square H,K|$ is additive for
+all $G$ and $H$, is the core of $K$ hom-idempotent?
+
+\item \textbf{Line graphs with $r\ge3$.}  When $G$ has no equitable
+$r$-edge-colouring, how far is $|L(G),K_r|$ above the bound of
+Theorem~\ref{thm:line_general}?  Among $366$ small graphs the excess was at most
+$1$ for $r=3$ and at most $2$ for $r=4$.
 \end{enumerate}
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -1446,10 +2371,87 @@ A.~J.~W.~Hilton and D.~de Werra,
 ``A sufficient condition for equitable edge-colourings of simple graphs,''
 \textit{Discrete Mathematics}, vol.~128, 1994.
 
+\bibitem{guruswami1999}
+V.~Guruswami,
+``Maximum cut on line and total graphs,''
+\textit{Discrete Applied Mathematics}, vol.~92, pp.~217--221, 1999.
+
+\bibitem{llt1998}
+B.~Larose, F.~Laviolette and C.~Tardif,
+``On normal Cayley graphs and hom-idempotent graphs,''
+\textit{European Journal of Combinatorics}, vol.~19, pp.~867--881, 1998.
+
+\bibitem{dewerra1971}
+D.~de~Werra,
+``Equitable colorations of graphs,''
+\textit{Revue fran\c{c}aise d'informatique et de recherche op\'erationnelle},
+vol.~5, pp.~3--8, 1971.
+
 \bibitem{lucas1892}
 \'E.~Lucas,
 \textit{R\'ecr\'eations math\'ematiques}, vol.~2, Gauthier-Villars, 1892
 (Walecki's construction).
+
+\bibitem{gw1995}
+M.~X.~Goemans and D.~P.~Williamson,
+``Improved approximation algorithms for maximum cut and satisfiability problems
+using semidefinite programming,''
+\textit{Journal of the ACM}, vol.~42, no.~6, pp.~1115--1145, 1995.
+
+\bibitem{friezejerrum1997}
+A.~Frieze and M.~Jerrum,
+``Improved approximation algorithms for MAX $k$-CUT and MAX BISECTION,''
+\textit{Algorithmica}, vol.~18, no.~1, pp.~67--81, 1997.
+
+\bibitem{raghavendra2008}
+P.~Raghavendra,
+``Optimal algorithms and inapproximability results for every CSP?,''
+in \textit{Proceedings of the 40th Annual ACM Symposium on Theory of Computing
+(STOC 2008)}, pp.~245--254, 2008.
+
+\bibitem{lrs2006}
+M.~Langberg, Y.~Rabani and C.~Swamy,
+``Approximation algorithms for graph homomorphism problems,''
+in \textit{Approximation, Randomization, and Combinatorial Optimization
+(APPROX 2006)}, LNCS vol.~4110, pp.~176--187, 2006.
+
+\bibitem{ass2009}
+N.~Alon, A.~Shapira and B.~Sudakov,
+``Additive approximation for edge-deletion problems,''
+\textit{Annals of Mathematics}, vol.~170, no.~1, pp.~371--411, 2009.
+
+\bibitem{ggr1998}
+O.~Goldreich, S.~Goldwasser and D.~Ron,
+``Property testing and its connection to learning and approximation,''
+\textit{Journal of the ACM}, vol.~45, no.~4, pp.~653--750, 1998.
+
+\bibitem{barahona1982}
+F.~Barahona,
+``On the computational complexity of Ising spin glass models,''
+\textit{Journal of Physics A: Mathematical and General}, vol.~15, no.~10,
+pp.~3241--3253, 1982.
+
+\bibitem{doslic2007}
+T.~Do\v{s}li\'c and D.~Vuki\v{c}evi\'c,
+``Computing the bipartite edge frustration of fullerene graphs,''
+\textit{Discrete Applied Mathematics}, vol.~155, no.~10, pp.~1294--1301, 2007.
+
+\bibitem{harary1953}
+F.~Harary,
+``On the notion of balance of a signed graph,''
+\textit{Michigan Mathematical Journal}, vol.~2, no.~2, pp.~143--146, 1953.
+
+\bibitem{doreian2005}
+P.~Doreian, V.~Batagelj and A.~Ferligoj,
+\textit{Generalized Blockmodeling},
+Cambridge University Press, 2005.
+
+\bibitem{subramanian2008}
+A.~P.~Subramanian, H.~Gupta, S.~R.~Das and J.~Cao,
+``Minimum interference channel assignment in multiradio wireless mesh
+networks,''
+\textit{IEEE Transactions on Mobile Computing}, vol.~7, no.~12, pp.~1459--1473,
+2008.
 
 \bibitem{mathlib}
 The mathlib Community,

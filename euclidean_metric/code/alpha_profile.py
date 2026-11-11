@@ -43,6 +43,20 @@ def load(suffix):
     return lab, a, info
 
 
+def load_paths(pc_of_raw):
+    """Continuous paths through weighted targets (data/continuous_paths.csv, from continuous_paths.py)."""
+    f = DATA / "continuous_paths.csv"
+    if not f.exists():
+        return []
+    rows = list(csv.reader(open(f)))[1:]
+    out = []
+    for name in dict.fromkeys(r[0] for r in rows):
+        R = np.array([[float(x) for x in r[2:]] for r in rows if r[0] == name])
+        out.append({"name": name, "t": [float(r[1]) for r in rows if r[0] == name],
+                    "P": np.round(R, 5).tolist(), "pc": np.round(pc_of_raw(R), 5).tolist()})
+    return out
+
+
 def is_clique(l):
     return l[0] == "K" and l[1:].isdigit()
 
@@ -238,6 +252,7 @@ def main():
     payload["circ"] = {"x": CY[:, 0].round(5).tolist(), "y": CY[:, 1].round(5).tolist(), "z": CY[:, 2].round(5).tolist(),
                        "label": cc_name, "pq": [p_ / q_ for p_, q_ in cc_pq], "q": [q_ for _, q_ in cc_pq],
                        "chi": cc_chi, "at": cc_core, "P": raw(C_alpha)}
+    payload["paths"] = load_paths(lambda R: proj(R * w))
     tpl = (pathlib.Path(__file__).parent / "alpha_profile_3d.tpl").read_text()
     html = (tpl.replace("{{DATA}}", json.dumps(payload))
                .replace("{{SLOTS}}", json.dumps(SLOTS)).replace("{{SLOTS_DARK}}", json.dumps(SLOTS_DARK)))

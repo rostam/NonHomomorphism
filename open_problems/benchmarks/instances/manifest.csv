@@ -1,0 +1,68 @@
+file,family,n,m,k,min_violations,max_k_cut,source
+petersen_k2.rud,edge-transitive,10,15,2,3,12,Thm PK2
+LK7_k2.rud,triangular,21,105,2,43,62,Thm triangular_r
+LK7_k3.rud,triangular,21,105,3,21,84,Thm triangular_r
+LK7_k6.rud,triangular,21,105,6,3,102,Thm triangular_r
+LK9_k4.rud,triangular,36,252,4,36,216,Thm triangular_r
+LK10_k3.rud,triangular,45,360,3,90,270,Thm triangular_r
+LK11_k2.rud,triangular,55,495,2,221,274,Thm triangular_r
+LK11_k5.rud,triangular,55,495,5,55,440,Thm triangular_r
+LK13_k4.rud,triangular,78,858,4,158,700,Thm triangular_r
+LK15_k2.rud,triangular,105,1365,2,631,734,Thm triangular_r
+LK19_k2.rud,triangular,171,2907,2,1369,1538,Thm triangular_r
+H2_5_k2.rud,hamming,25,100,2,40,60,Thm hamming
+H2_7_k3.rud,hamming,49,294,3,70,224,Thm hamming
+H3_4_k3.rud,hamming,64,288,3,48,240,Thm hamming
+H4_3_k2.rud,hamming,81,324,2,108,216,Thm hamming
+H3_5_k2.rud,hamming,125,750,2,300,450,Thm hamming
+H3_7_k2.rud,hamming,343,3087,2,1323,1764,Thm hamming
+H3_7_k3.rud,hamming,343,3087,3,735,2352,Thm hamming
+K5xK7xK4_k2.rud,hamming,140,910,2,362,548,Cor cartesian (1)
+K5xK7xK4_k3.rud,hamming,140,910,3,191,719,Cor cartesian (1)
+FQ5_k2.rud,folded-cube,16,40,2,8,32,Thm folded
+FQ7_k2.rud,folded-cube,64,224,2,32,192,Thm folded
+FQ9_k2.rud,folded-cube,256,1152,2,128,1024,Thm folded
+FQ11_k2.rud,folded-cube,1024,5632,2,512,5120,Thm folded
+C5xC7_k2.rud,tensor,35,70,2,10,60,Thm CpCq
+C9xC11_k2.rud,tensor,99,198,2,18,180,Thm CpCq
+C15xC17_k2.rud,tensor,255,510,2,30,480,Thm CpCq
+C21xC23_k2.rud,tensor,483,966,2,42,924,Thm CpCq
+C5boxC7_k2.rud,torus,35,70,2,12,58,Cor cartesian (2)
+C9boxC11_k2.rud,torus,99,198,2,20,178,Cor cartesian (2)
+C15boxC17_k2.rud,torus,255,510,2,32,478,Cor cartesian (2)
+C21boxC23_k2.rud,torus,483,966,2,44,922,Cor cartesian (2)
+kagome3x3_k2.rud,line-bipartite,27,54,2,18,36,Cor lattices
+kagome6x6_k2.rud,line-bipartite,108,216,2,72,144,Cor lattices
+kagome8x8_k2.rud,line-bipartite,192,384,2,128,256,Cor lattices
+checkerboard6x6_k2.rud,line-bipartite,72,216,2,72,144,Cor lattices
+checkerboard6x6_k3.rud,line-bipartite,72,216,3,36,180,Cor lattices
+checkerboard8x8_k2.rud,line-bipartite,128,384,2,128,256,Cor lattices
+checkerboard8x8_k3.rud,line-bipartite,128,384,3,64,320,Cor lattices
+LQ4_k2.rud,line-bipartite,32,96,2,32,64,Thm line_exact
+LQ4_k3.rud,line-bipartite,32,96,3,16,80,Thm line_exact
+LQ5_k2.rud,line-bipartite,80,320,2,128,192,Thm line_exact
+LQ5_k3.rud,line-bipartite,80,320,3,64,256,Thm line_exact
+Lbip15_15_s1_k2.rud,line-bipartite-irregular,69,311,2,125,186,Cor diluted
+Lbip15_15_s1_k3.rud,line-bipartite-irregular,69,311,3,63,248,Cor diluted
+Lbip25_25_s2_k2.rud,line-bipartite-irregular,122,605,2,247,358,Cor diluted
+Lbip25_25_s2_k3.rud,line-bipartite-irregular,122,605,3,131,474,Cor diluted
+Lbip40_40_s3_k2.rud,line-bipartite-irregular,233,1359,2,572,787,Cor diluted
+Lbip40_40_s3_k3.rud,line-bipartite-irregular,233,1359,3,314,1045,Cor diluted
+petersen_3__k2.rud,blow-up,30,135,2,27,108,Thm blowup
+petersen_5__k2.rud,blow-up,50,375,2,75,300,Thm blowup
+C5_4__k2.rud,blow-up,20,80,2,16,64,Thm blowup
+C7_6__k2.rud,blow-up,42,252,2,36,216,Thm blowup
+PboxP_k2.rud,cartesian,100,300,2,60,240,Thm cartesian
+PboxC5_k2.rud,cartesian,50,125,2,25,100,Thm cartesian
+PboxPboxP_k2.rud,cartesian,1000,4500,2,900,3600,Cor cartesian (3)
+PboxK5_k3.rud,cartesian,50,175,3,20,155,Thm cartesian
+rand_n64_d7_k2.rud,control,64,224,2,,,random 7-regular control for FQ7
+rand_n256_d9_k2.rud,control,256,1152,2,,,random 9-regular control for FQ9
+rand_n99_d4_k2.rud,control,99,198,2,,,random 4-regular control for C9xC11
+rand_n255_d4_k2.rud,control,255,510,2,,,random 4-regular control for C15xC17
+rand_n100_d6_k2.rud,control,100,300,2,,,random 6-regular control for PboxP
+rand_n125_d12_k2.rud,control,125,750,2,,,random 12-regular control for H3_5
+rand_n55_d18_k2.rud,control,55,495,2,,,random 18-regular control for LK11
+rand_n105_d26_k2.rud,control,105,1365,2,,,random 26-regular control for LK15
+rand_n108_d4_k2.rud,control,108,216,2,,,random 4-regular control for kagome6x6
+rand_n72_d6_k3.rud,control,72,216,3,,,random 6-regular control for checkerboard6x6

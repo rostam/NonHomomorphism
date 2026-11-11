@@ -87,7 +87,7 @@ def main():
                       "edges": edges, "pos": [[round(x, 4), round(y, 4)] for x, y in pa.layout(n, edges)]})
     payload = {"families": FAMILIES, "zoo": zoo, "cores": cores, "tests": tests,
                "var": [round(float(v), 4) for v in var[:3]], "default": ["K5", "Petersen", "W5"],
-               "w": np.round(w, 6).tolist()}
+               "w": np.round(w, 6).tolist(), "paths": ap.load_paths(proj)}
     tpl = (ap.pathlib.Path(__file__).parent / "graph_zoo_3d.tpl").read_text()
     html = (tpl.replace("{{DATA}}", json.dumps(payload, separators=(",", ":")))
                .replace("{{SLOTS}}", json.dumps(ap.SLOTS)).replace("{{SLOTS_DARK}}", json.dumps(ap.SLOTS_DARK)))
