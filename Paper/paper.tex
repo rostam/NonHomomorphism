@@ -112,8 +112,9 @@ precisely when a largest $K_{r+1}$-free subgraph of $G$ is $r$-partite.  This ex
 on complete graphs, Hamming graphs and line graphs, and by a theorem of DeMarco and Kahn it holds for
 random graphs above the Tur\'an threshold.  The same sandwich works for odd girth and for restricted
 dualities; for instance $|G,\mathrm{Clebsch}|$ is the least number of edges meeting every triangle of a
-planar graph $G$.  For cones over trees on $n$ vertices the width of the range is at most
-$\lfloor(n-2)/4\rfloor$, and this is sharp.
+planar graph $G$.  The largest width of the range for $r=2$ is the Erd\H{o}s bipartite-subgraph function, which is
+quadratic even when every edge lies in a triangle; for cones over trees on $n$ vertices it is at
+most $\lfloor(n-2)/4\rfloor$, and this is sharp.
 
 The results are formally verified in the Lean~4 proof assistant with the Mathlib
 library, with the exceptions listed in the introduction.
@@ -176,7 +177,8 @@ Eigenvalue and semidefinite bounds for the max-$k$-cut go back to Mohar and
 Poljak~\cite{mohar1990}; van Dam and Sotirov~\cite{vandam2016} proved them tight
 for some graphs of the Hamming scheme with $k=q$.  We found no exact max-$k$-cut
 values in the literature for the Cartesian Hamming graphs with $k<q$, for the
-triangular graphs $J(n,2)$, or for tensor products of odd cycles, and no
+triangular graphs $J(n,2)$ with $k\ge3$ (for $k=2$ they follow from Guruswami's theorem below),
+or for tensor products of odd cycles, and no
 treatment of the concentration parameter $\gamma$.  Guruswami~\cite{guruswami1999}
 showed that the max-cut of a line graph is found in linear time: a cut that is
 balanced on every clique of an edge-partition into cliques is maximum, and an Euler
@@ -691,11 +693,12 @@ value, also in the exceptional case of Theorem~\ref{thm:triangular_r}.
 \begin{proof}
 At every vertex $v$ of $K_n$ choose an equitable $r$-colouring $c_v$ of the other
 $n-1$ vertices.  Let $K$ be the graph on $E(K_n)$ in which $vu\sim vw$ when
-$c_v(u)\ne c_v(w)$.  The identity map sends $L(K_n)$ minus the monochromatic pairs
+$c_v(u)\ne c_v(w)$, together with a disjoint copy of $K_r$.  The identity map sends $L(K_n)$ minus the monochromatic pairs
 to $K$, and there are $n\bigl(\binom{n-1}2-t(n-1,r)\bigr)$ such pairs.  Four or
 more edges of $K_n$ that pairwise meet form a star, so every clique of $K$ with
 more than three vertices lies in one star, where $K$ is complete $r$-partite.
-Since $r\ge3$, $K$ has clique number $r$.  The lower bound is
+Since $r\ge3$ and $K$ contains the disjoint $K_r$, its clique number is $r$; the copy of $K_r$ is
+needed only when $r>n-1$.  The lower bound is
 Theorem~\ref{thm:line}.
 \end{proof}
 
@@ -1000,6 +1003,9 @@ $(a,b)\mapsto a+b$ is a homomorphism $K\square K\to K$.  So complete graphs, odd
 cycles and all circulant graphs are hom-idempotent.  Since $|\cdot,K|$ depends only
 on the homomorphic equivalence class of $K$, the theorem also holds for every $K$
 equivalent to such a graph, for instance every bipartite graph with an edge.
+Conversely, if $|G\square H,K|=|V(H)|\,|G,K|+|V(G)|\,|H,K|$ for all $G$ and $H$, then $G=H=K$ gives
+$|K\square K,K|=0$, so $K\square K\to K$: additivity for all sources characterises the targets that
+are homomorphically equivalent to a hom-idempotent graph.
 
 \begin{corollary}
 \label{cor:cartesian}
@@ -1114,12 +1120,16 @@ subgraph of $G$ is $r$-partite.  We then call $G$ \emph{$r$-Tur\'an}, and
 $|G,H|=e-\mathrm{ex}(G,K_{r+1})$ for every $H$ with $\omega(H)=r$.
 \end{corollary}
 
-This is a known extremal notion; its meaning for $|G,H|$ appears to be new.  Tur\'an's theorem says
+Graphs whose largest $K_{r+1}$-free subgraphs are $r$-partite were studied by Babai, Simonovits and
+Spencer~\cite{bss1990}; Theorem~\ref{thm:range} and Corollary~\ref{cor:turan_char} are simple
+observations, and only their reading for $|G,H|$ appears to be new.  Tur\'an's theorem says
 exactly that $K_n$ is $r$-Tur\'an, which is Theorem~\ref{thm:Kn_clique}.  Remark~\ref{rem:clique_partition}
 is a sufficient condition: if $E(G)$ is partitioned into cliques $Q_i$ and some $r$-colouring is
 equitable on every $Q_i$, then $\mathrm{mc}_r(G)\le\mathrm{ex}(G,K_{r+1})\le\sum_it(|Q_i|,r)=\mathrm{mc}_r(G)$,
 by Tur\'an's theorem applied clique by clique.  This covers Theorem~\ref{thm:hamming},
-Theorem~\ref{thm:line_general}(2), Corollaries~\ref{cor:diluted} and~\ref{cor:tensor_complete}.  For random
+Theorem~\ref{thm:line_general}(2) and Corollary~\ref{cor:diluted}.  Corollary~\ref{cor:tensor_complete}
+shows that $K_n\times K_b$ is $r$-Tur\'an as well, by a different argument: an edge-partition of
+$K_n\times K_b$ into cliques of the required kind exists only for special $b$.  For random
 graphs, DeMarco and Kahn~\cite{demarcokahn2015} proved that $G(n,p)$ is $r$-Tur\'an with high
 probability when $p>Cn^{-2/(r+2)}(\log n)^{2/((r+2)(r-1))}$, which is sharp up to the constant;
 Brightwell, Panagiotou and Steger~\cite{bps2012} proved it earlier for $p>n^{-c}$.  So with high
@@ -1169,8 +1179,36 @@ $n$ & graphs & not $2$-Tur\'an & not $3$-Tur\'an & genuine, $r=2$ & genuine, $r=
 
 The smallest genuine examples are cones: $K_1\vee S(2,2)$ for $r=2$, where $S(2,2)$ is the double star
 with two leaves at each centre, and $K_2\vee C_5$ for $r=3$.  On at most $8$ vertices every genuine
-example has gap $\mathrm{ex}-\mathrm{mc}_r=1$; Theorem~\ref{thm:cones} below shows that the gap is
-nevertheless unbounded.
+example has gap $\mathrm{ex}-\mathrm{mc}_r=1$, but the gap is unbounded, and even quadratic.
+
+\begin{proposition}
+\label{prop:quadratic_gap}
+Let $t\ge1$ and $G_t=K_1\vee C_5[t]$, a graph on $n=5t+1$ vertices that is $2$-connected and has
+every edge in a triangle.  Then $e(G_t)-\mathrm{ex}(G_t,K_3)=3t$ and $|G_t,K_2|=t^2+2t$.  So the range
+of $|G_t,H|$ over triangle-free $H$ with an edge is $[3t,t^2+2t]$, of width $t^2-t=(1-o(1))n^2/25$,
+and the ratio of its ends is unbounded.
+\end{proposition}
+
+\begin{proof}
+Write $a$ for the apex and $V_0,\dots,V_4$ for the classes of $F=C_5[t]$, with $V_i$ complete to
+$V_{i\pm1}$; then $e(G_t)=5t^2+5t$.  Every triangle contains $a$.  A triangle-free $K\subseteq G_t$
+with $A=N_K(a)$ contains no edge of $F[A]$, so $e(K)\le e(F)+|A|-e(F[A])$, with equality attainable.
+Choosing one vertex in each component of $F[A]$ gives an independent set, so
+$|A|-e(F[A])\le\alpha(F)=2t$, with equality for a largest independent set.  Hence
+$e(G_t)-\mathrm{ex}(G_t,K_3)=3t$.  For the cut, put $a$ on side $0$ and let $b_i$ be the number of
+vertices of $V_i$ on side $1$.  The cut has $(2t+1)\sum_ib_i-2\sum_ib_ib_{i+1}$ edges, indices
+mod~$5$.  This is affine in each $b_i$, so it is maximised with every $b_i\in\{0,t\}$.  With
+$J=\{i:b_i=t\}$ and $e_5(J)$ the number of edges of $C_5$ inside $J$, the value is
+$(2t^2+t)|J|-2t^2e_5(J)$, which is largest, $4t^2+3t$, for $|J|=3$ and $e_5(J)=1$.  Hence
+$|G_t,K_2|=t^2+2t$, and Theorem~\ref{thm:range} gives the range.
+\end{proof}
+
+By Theorem~\ref{thm:range}, the largest width over $n$-vertex graphs is the largest number of edges
+that must be deleted to make a triangle-free graph on $n$ vertices bipartite: a largest triangle-free
+subgraph $F^*$ of $G$ has $\mathrm{ex}(G,K_3)-\mathrm{mc}_2(G)\le e(F^*)-\mathrm{mc}_2(F^*)$, and $G=F^*$
+attains it.  Erd\H{o}s conjectured that this is at most $n^2/25$; Balogh, Clemen and
+Lidick\'y~\cite{bcl2021} proved $n^2/23.5$.  Proposition~\ref{prop:quadratic_gap} shows that requiring
+every edge to lie in a triangle does not lower the order of magnitude.
 
 For the triangular graphs the two kinds of parity correction now separate.  By
 Theorem~\ref{thm:triangular_general}, for $r\ge3$ the lower end of the range is the line-graph bound,
@@ -1231,15 +1269,16 @@ A single target can realise the lower end for a whole class of sources.
 
 \begin{theorem}
 \label{thm:duality}
-Let $\mathcal K$ be a class of graphs closed under taking subgraphs, and let $D$ have clique number
-$r$ and receive a homomorphism from every $K_{r+1}$-free graph in $\mathcal K$.  Then
+Let $\mathcal K$ be a class of graphs closed under taking subgraphs, and let $D$ be $K_{r+1}$-free
+and receive a homomorphism from every $K_{r+1}$-free graph in $\mathcal K$.  Then
 $|G,D|=e-\mathrm{ex}(G,K_{r+1})$ for every $G\in\mathcal K$: it is the least number of edges meeting
 every $K_{r+1}$ of $G$.
 \end{theorem}
 
 \begin{proof}
 Delete a smallest set of edges meeting every $K_{r+1}$.  The rest lies in $\mathcal K$ and is
-$K_{r+1}$-free, so it maps to $D$.  The lower bound is Theorem~\ref{thm:range}.
+$K_{r+1}$-free, so it maps to $D$.  Conversely a subgraph that maps to the $K_{r+1}$-free graph $D$
+is $K_{r+1}$-free.
 \end{proof}
 
 Naserasr~\cite{naserasr2007} proved that every triangle-free planar graph maps to the Clebsch graph,
@@ -1304,8 +1343,9 @@ For sharpness let $T_m$ be a centre with $m+1$ leaves and $m$ pendant cherries, 
 leaves, so $n=4m+2$.  The leaves form the unique largest independent set, so $\mathrm{ex}=7m+2$.
 With the centre in $B$ each leaf of the centre contributes $1$ and each cherry at most $5$; with the
 centre outside $B$ each leaf contributes $2$ and each cherry at most $4$.  Both give
-$\max_B(|B|+\mathrm{cut}(B))=6m+2$, so $\mathrm{gap}(T_m)=m$.  Adding up to three further leaves at the
-centre keeps the gap equal to $m$.
+$\max_B(|B|+\mathrm{cut}(B))=6m+2$, so $\mathrm{gap}(T_m)=m$.  Adding $j\le3$ further leaves at the
+centre raises $e(T)$ and $\alpha(T)$ by $j$ each, and raises the two cut values to $6m+2+j$ and
+$6m+2+2j$, so the gap stays $m$ while $n=4m+2+j$ covers every residue modulo~$4$.
 \end{proof}
 
 The cone over $T_m$ has $4m+3$ vertices, and the range of $|K_1\vee T_m,H|$ over triangle-free $H$
@@ -1317,21 +1357,25 @@ integer program.
 \label{sec:sdp}
 
 The other source of exact values in this paper is spectral: the eigenvalue bound of
-Corollary~\ref{cor:spectral}.  The basic semidefinite relaxation of $|G,H|$, which by
-Raghavendra~\cite{raghavendra2008} is the best polynomial-time approximation under the Unique Games
-Conjecture, has a vector $x_{v,a}$ for every $v\in V(G)$ and $a\in V(H)$, with
+Corollary~\ref{cor:spectral}.  The basic semidefinite relaxation of the maximisation problem $|E(G)|-|G,H|$, which by
+Raghavendra~\cite{raghavendra2008} gives the best polynomial-time approximation ratio for it under the
+Unique Games Conjecture, has a vector $x_{v,a}$ for every $v\in V(G)$ and $a\in V(H)$, with
 $\sum_ax_{v,a}=x_0$, $\|x_0\|=1$, $\langle x_{v,a},x_{v,b}\rangle=0$ for $a\ne b$ and all inner
 products nonnegative.  Maximising
-$\sum_{vw\in E(G)}\sum_{ab\in E(H)}(\langle x_{v,a},x_{w,b}\rangle+\langle x_{v,b},x_{w,a}\rangle)$ gives a
-value $\mathrm{SDP}$ with $|G,H|\ge\lceil e-\mathrm{SDP}\rceil$.  On all connected graphs with $n\le7$
+\[\sum_{vw\in E(G)}\sum_{ab\in E(H)}\bigl(\langle x_{v,a},x_{w,b}\rangle+\langle x_{v,b},x_{w,a}\rangle\bigr)\]
+gives a
+value $\mathrm{SDP}$ with $|G,H|\ge\lceil e-\mathrm{SDP}\rceil$.  Raghavendra's theorem says nothing about
+this lower bound for the deletion problem itself; for $H=K_2$ that problem is Min-UnCut, where the
+semidefinite gap is unbounded.  The values below are numerical, rounded up with tolerance $10^{-4}$,
+not dual certificates.  On all connected graphs with $n\le7$
 this bound is exact for $K_3$ every time, for $K_2$ in $849$ of $853$ cases and for $C_5$ in $648$ of
 $853$.  Table~\ref{tab:sdp} compares it with exact values on named graphs.
 
 \begin{table}[ht]
 \centering
 \caption{The semidefinite lower bound $\lceil e-\mathrm{SDP}\rceil$ against $|G,H|$, written
-bound$/$exact.  A star marks a value that the integer programme did not certify within its time
-limit; it is then an upper bound.  Computer calculation.}
+bound$/$exact.  Computer calculation; the exact values for $K(7,2)$ into $C_5$ and $C_7$ follow
+from the fractional triangle packing argument in the text.}
 \label{tab:sdp}
 \small
 \begin{tabular}{lrrcccc}
@@ -1340,7 +1384,7 @@ $G$ & $n$ & $e$ & $K_2$ & $K_3$ & $C_5$ & $C_7$ \\
 \midrule
 Petersen & 10 & 15 & 3/3 & 0/0 & 2/2 & 2/3 \\
 Kneser $K(6,2)$ & 15 & 45 & 12/15 & 0/3 & 8/15 & 10/15 \\
-Kneser $K(7,2)$ & 21 & 105 & 32/35 & 7/15 & 24/35$^*$ & 28/35$^*$ \\
+Kneser $K(7,2)$ & 21 & 105 & 32/35 & 7/15 & 24/35 & 28/35 \\
 Dodecahedron & 20 & 30 & 4/6 & 0/0 & 2/3 & 3/6 \\
 Gr\"otzsch & 11 & 20 & 3/4 & 0/1 & 2/3 & 2/4 \\
 Chv\'atal & 12 & 24 & 4/4 & 0/1 & 2/3 & 3/4 \\
@@ -1356,15 +1400,18 @@ $K_4\times K_4$ & 16 & 72 & 24/24 & 8/12 & 19/24 & 22/24 \\
 \end{tabular}
 \end{table}
 
-For $K_2$ and edge-transitive $G$ the semidefinite value equals the eigenvalue bound
+For $K_2$ and the regular, vertex- and edge-transitive graphs of the table, the computed $e-\mathrm{SDP}$
+equals the eigenvalue bound
 \[e/2+|V(G)|\,\lambda_{\min}/4,\]
-and it is exact for the Petersen and Clebsch graphs, $L(K_5)$ and
-$K_4\times K_4$.  Obstructions coming from cliques, chromatic number or topology are invisible to it:
-it gives $0$ for $|K(6,2),K_3|=3$ and for $|\mathrm{Clebsch},K_3|=3$, and only $8$ for
-$|K_4\times K_4,K_3|=12$.
-These are exactly the cases handled by Theorems~\ref{thm:range} and~\ref{thm:sandwich}.  So the exact
-values in this paper come from two complementary sources, spectra and clique or girth sandwiches,
-and neither covers all of them.
+and the bound is exact for the Petersen and Clebsch graphs, $L(K_5)$ and $K_4\times K_4$.  The
+relaxation does not see chromatic or topological obstructions: it gives $0$ for $|K(6,2),K_3|=3$ and
+for $|\mathrm{Clebsch},K_3|=3$, values that none of our theorems explains either, as $K(6,2)$ is
+$K_4$-free and the Clebsch graph is triangle-free.  For $|K_4\times K_4,K_3|=12$, which it bounds only
+by $8$, the exact value is Corollary~\ref{cor:tensor_complete}.  The Kneser graphs $K(6,2)$ and
+$K(7,2)$ are $2$-Tur\'an: each edge lies in exactly $1$ and $3$ triangles respectively, so a
+fractional triangle packing shows that every triangle-free subgraph misses at least $15$ and $35$
+edges, which equal $|K(6,2),K_2|$ and $|K(7,2),K_2|$.  Hence $|K(6,2),H|=15$ and $|K(7,2),H|=35$ for
+every triangle-free $H$ with an edge.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{The Concentration Parameter}
@@ -2347,7 +2394,7 @@ For $c\in\mathbb Z_p$ chosen uniformly let $f_c(i)=\lfloor (i+c)r/p\rfloor\bmod 
 $\{i,i+\delta\}$ with $q\le\delta\le p/2$, and let $D=f_c(i+\delta)-f_c(i)\bmod r$.  Then
 $D\in\{\lfloor\delta r/p\rfloor,\lceil\delta r/p\rceil\}$, and $D=\lceil\delta r/p\rceil$ for
 exactly $(\delta r\bmod p)$ values of $c$.  Since $D\le\lceil r/2\rceil\le r-s$, the edge is
-broken exactly when $D<s$.  So it is broken with probability $\max(0,s-\delta r/p)\le s-qr/p$, and
+broken exactly when $D<s$.  So it is broken with probability $\min\bigl(1,\max(0,s-\delta r/p)\bigr)\le s-qr/p$, and
 this distribution on maps keeps the fraction $1-(s-rq/p)$ of every weighting in expectation.
 \end{proof}
 
@@ -2487,6 +2534,10 @@ cut has weight more than $\frac12$.  Hence $s(G,K_2)>\frac12$, and likewise $s(H
 $d(G,H)<\frac34$.
 \end{proof}
 
+By linear programming duality $s(G,K_2)=1/\mathrm{fcc}(G)$, where $\mathrm{fcc}(G)$ is the fractional
+cut covering number studied by \v{S}\'amal~\cite{samal2005}; the last part of the proof is the bound
+$\mathrm{fcc}(G)<2$.
+
 By Theorem~\ref{thm:Kinfty} the triangle-free classes are the first place where total boundedness
 could fail, and Theorem~\ref{thm:noncompact} shows that it already fails there.  The graphs $G_m$ are
 far apart in both directions.  The next conjecture asks for the same phenomenon among circular
@@ -2573,16 +2624,31 @@ its vertex $z'$ a neighbour of the colour of $v$, and carry that colour on.  At 
 that $z'$ are broken.  Every edge is broken with probability at most $1/L$, so
 $\rho(S(X),G)\le1/L$.
 
-\emph{The family is spread out.}  Take $d_m$-regular Ramanujan graphs $G_m$ of girth at least $6\omega+12$,
+\emph{The family is spread out.}  Take $d_m$-regular Ramanujan graphs $G_m$ of girth at least $10$,
 with $d_m\ge\big(4\omega|V(S(G_l))|\big)^2$ for $l<m$, and put $Z_m=S(G_m)$.  Fix $l<m$, and write
 $X=G_m$ and $Y=G_l$.  Let $W$ be the graph on $V(S(Y))$ in which $a\sim b$ if some homomorphism
-$\Gamma\to S(Y)$ sends $u\mapsto a$ and $v\mapsto b$.  Every vertex of $\Gamma$ is within distance $2L+D+1$
-of $u$, and adjacent branch vertices of $S(Y)$ are at distance $2L+1$.  So, as $L\ge2D$, the images of
-$\Gamma$ that realise a loop of $W$, or all pairs of a clique of $W$ with $\omega+1$ vertices, lie in a
-part of $S(Y)$ contained in $S(F)$ for a subtree $F$ of $Y$ of diameter at most $3(\omega+1)+2$.  Here
-the girth is used.  Composing with a homomorphism
-$\psi\colon S(F)\to G$ shows that $\psi$ maps every clique of $W$ to a clique of $G$, and that $W$ has
-no loops.  Hence $\omega(W)\le\omega$.
+$\Gamma\to S(Y)$ sends $u\mapsto a$ and $v\mapsto b$.  Write $C_1,\dots,C_L$ for the copiers of $\Gamma$,
+with $z_1=u$ and cut vertices $z_{j+1}=z'_j$.  In $C_j$ the vertices $z_j$ and $z'_j$ are distinct,
+non-adjacent and have a common neighbour, so every $u$--$v$ path passes through all cut vertices and
+$d_\Gamma(u,v)=2L+1$.  Every vertex of $C_j$ is within $D$ of $z_j$.  Hence (i) every vertex of $\Gamma$
+is within $r:=2L+D+1$ of $u$, and (ii) every vertex of $\Gamma$ is within $R_0:=L+D+1$ of $u$ or of $v$.
+Chains of $S(Y)$ meet only at branch vertices, so (iii)
+$d_{S(Y)}(y,y')=(2L+1)\,d_Y(y,y')$ for branch vertices $y,y'$, and by (ii) (iv) every vertex $x$ of
+$S(Y)$ is within $R_0$ of an end $\beta(x)$ of its chain.
+
+Let $a$ be a loop of $W$, or let $a_0,\dots,a_\omega$ be a clique of $W$.  Each $W$-edge
+$\{a_i,a_j\}$ is realised by some $\varphi\colon\Gamma\to S(Y)$ with $\varphi(u)=a_i$ and
+$\varphi(v)=a_j$.  By (i), $\varphi(\Gamma)$ lies within $r$ of $a_i$, and $a_i$ lies within $r$ of
+$a_0$.  So the union $U$ of these images lies within $2r$ of $a_0$, and hence within
+$\rho:=2r+R_0=5L+3D+3$ of $y_0:=\beta(a_0)$.  As $L\ge2D$, $\rho<4(2L+1)$, so by (iii) every branch
+vertex of $U$ is within $Y$-distance $3$ of $y_0$.  A vertex of $U$ on the chain of an edge $e$ of
+$Y$ is reached from $y_0$ through an end of $e$ that lies in $U$.  So $U\subseteq S(F)$, where $F$ is
+the set of edges of $Y$ with an end in $B_Y(y_0,3)$, and $F$ lies inside $B_Y(y_0,4)$.  Since the
+girth of $Y$ is at least $10$, this ball induces a tree, so $F$ is a forest and there is a
+homomorphism $\psi\colon S(F)\to G$.  Every homomorphism $\Gamma\to G$ sends $\{u,v\}$ to an edge.  So
+a loop $a$ would give the edge $\psi(a)\psi(a)$, and a clique $a_0,\dots,a_\omega$ would give a clique
+$\psi(a_0),\dots,\psi(a_\omega)$ of size $\omega+1$ in $G$; both are impossible.  Hence $W$ has no
+loops and $\omega(W)\le\omega$.
 
 Now let $f\colon V(S(X))\to V(S(Y))$ be any map, and let $X'$ be the set of edges of $X$ whose chain
 has no broken edge.  On such a chain $f$ is a homomorphism $\Gamma\to S(Y)$, so $f$ maps the spanning
@@ -2618,7 +2684,9 @@ at most $\max(D(G,H),D(G',H'))$;
 $D(G\times G',H\times H')\le D(G,H)+D(G',H')$;
 \item $s(Z,G\times G')\ge s(Z,G)\,s(Z,G')$ and $s(G\sqcup G',Z)=\min(s(G,Z),s(G',Z))$.
 \end{enumerate}
-Consequently $\sqcup$ and $\times$ extend to uniformly continuous operations on the completion.  With
+Consequently $\sqcup$ and $\times$ extend to uniformly continuous operations on the completion.  (That
+the homomorphism order of finite graphs is a distributive lattice with join $\sqcup$ and meet $\times$
+is classical~\cite{hell2004}; what is new is the continuity.)  With
 $x\le y$ defined by $q(x,y)=0$, the completion is a distributive lattice with join $\sqcup$ and meet
 $\times$, whose top element is $K_\infty$; the class of $K_1$ is an isolated bottom element.
 \end{theorem}
@@ -2634,6 +2702,9 @@ The join and meet properties, $q(G,G\sqcup G')=0$, $q(G\sqcup G',Z)=\max(q(G,Z),
 $q(G\times G',G)=0$ and $q(Z,G\times G')\le q(Z,G)+q(Z,G')$, pass to limits, as does distributivity
 from the dense set of cores.  Finally $q(G,K_\infty)=\lim_nq(G,K_n)=0$.
 \end{proof}
+
+The next statement is a quantitative form of the exponential-graph adjunction of El-Zahar and
+Sauer~\cite{elzaharsauer1985}.
 
 \begin{proposition}
 \label{prop:adjunction}
@@ -2689,8 +2760,10 @@ $d(K_{n-1},K_n)=1/\binom n2$, and no point lies within less than that of both.
 \end{theorem}
 
 \begin{proof}
-$G'\to H$ and $H\not\to G'$, and $\rho(H,G')\ge\rho(H,G^*)$ because $G'\to G^*$, so $G'$ attains
-$\mu(H)$ and $d(G',H)=\rho(H,G')=\mu(H)$.  If $H\to x$ then $d(G',x)\ge\rho(x,G')\ge\rho(H,G')=\mu$;
+Since $H\not\to G^*$ and $G'\to G^*$, we have $H\not\to G'$, so $\rho(H,G')\ge\mu(H)$.  Conversely,
+for a map $f\colon V(H)\to V(G^*)$ the map $h\mapsto(f(h),h)$ into $G^*\times H$ keeps exactly the
+edges kept by $f$, so $\rho(H,G')\le\rho(H,G^*)=\mu(H)$.  As $G'\to H$,
+$d(G',H)=\rho(H,G')=\mu(H)$.  If $H\to x$ then $d(G',x)\ge\rho(x,G')\ge\rho(H,G')=\mu$;
 otherwise $d(x,H)\ge\rho(H,x)\ge\mu$.  The inequality passes to limits.  For (3), averaging over the
 automorphism group breaks each edge of $H$ with probability $1/|E(H)|$ when mapping $H$ to $H-e$.
 \end{proof}
@@ -2709,7 +2782,9 @@ does $B(y,r/2)$ for every $y\in B(x,r/2)$.  So it suffices to show that the poin
 dense.
 
 First, let $Y$ be a vertex-transitive core and $G$ a core with $Y\not\to G$.  Then $G\sqcup Y$ has no
-compact neighbourhood.  Take the graphs $S(G_m)$ of the proof of Theorem~\ref{thm:vt_local} for $Y$.
+compact neighbourhood.  Take the graphs $S(G_m)$ of the proof of Theorem~\ref{thm:vt_local} for $Y$, chosen in addition with
+$d_m\ge\big(4\omega(Y)(|V(G)|+|V(S(G_l))|)\big)^2$ for $l<m$, since the target below also contains
+$G$.
 By Theorem~\ref{thm:lattice}(1), $d(G\sqcup Y,G\sqcup S(G_m))=O(D(Y,S(G_m)))=O(1/L)$.  For separation,
 consider any map $S(G_m)\to G\sqcup S(G_l)$.  A chain contains a copy of $Y$, so it cannot be mapped
 into $G$ unbroken, and a chain split between the two components is broken.  So the unbroken chains
@@ -2768,24 +2843,25 @@ $E_H(1)=1-1/\omega(H)$.
 \begin{proof}
 The unit weighting gives the first inequality; for step graphons the fractional supremum equals the
 integral one, because the objective is multilinear in the rows of a fractional colouring.  Each of the
-$|E(H)|$ terms changes by at most $2\|\cdot\|_\square$.  The value $E_H(1)$ is the Motzkin--Straus
-theorem.
+$|E(H)|$ terms changes by at most $2\|\cdot\|_\square$; this is the continuity of ground-state
+energies of Borgs, Chayes, Lov\'asz, S\'os and Vesztergombi~\cite{bclsv2012}.  The value $E_H(1)$ is
+the Motzkin--Straus theorem.
 \end{proof}
 
 With the expander mixing lemma, which gives $\|U_G-1\|_\square\le\lambda/d$, this recovers
-Theorem~\ref{thm:spectralMS} with $|E(H)|$ in place of $k$.  So every sparse sequence converging in
+Theorem~\ref{thm:spectralMS} with $2|E(H)|$ in place of $k$.  So every sparse sequence converging in
 normalised cut distance to $W$ has $\limsup s(G_n,H)\le E_H(W)$.
 
-Profiles give a compactification.  Let $\delta(x,y)=\sum_T2^{-|V(T)|}\bigl(|s(T,x)-s(T,y)|+|s(x,T)-s(y,T)|\bigr)$,
-summed over finite graphs $T$ with an edge.  Its completion $\mathcal P$ is compact.  By
+Profiles give a compactification.  Fix an enumeration $T_1,T_2,\dots$ of the cores with an edge and
+let $\delta(x,y)=\sum_i2^{-i}\bigl(|s(T_i,x)-s(T_i,y)|+|s(x,T_i)-s(y,T_i)|\bigr)$.  Its completion
+$\mathcal P$ is compact, being the closure of the image in $[0,1]^{\mathbb N}$.  By
 Proposition~\ref{prop:profiles}, which extends to limits, the identity extends to a continuous
-injection of the $d$-completion into $\mathcal P$.  It is not an embedding.  The family of
+injection $\iota$ of the $d$-completion into $\mathcal P$.  It is not surjective.  The family of
 Theorem~\ref{thm:noncompact} has no $d$-Cauchy subsequence, but a subsequence converges in
 $\mathcal P$ to a point whose source profile is that of $K_\infty$, with $s(\cdot,H)=1-1/\omega(H)$,
 and whose target profile is that of $K_2$.  This point is not in the $d$-completion: by
 Proposition~\ref{prop:profiles} the target profile alone would force it to be $K_2$, whose source
-profile is different.  Proposition~\ref{prop:graphon} produces further such points, for instance from
-sparse $W$-random graphs of large girth.
+profile is different.  Whether $\iota$ is a homeomorphism onto its image is open.
 
 \subsection{The circular line from the left}
 
@@ -2803,15 +2879,21 @@ $0.09$.  The upper bound of Theorem~\ref{thm:floor} is $i/(6i-1)$.  An optimal w
 two thirds of its weight on the shortest edges, and an optimal distribution mixes the rotated floor
 map with maps that wrap the source around the target twice.
 
-The circular cliques of the conjecture have a linear form.  Since $3k\equiv1\pmod{3k-1}$, the map
-$m\mapsto km$ is an isomorphism from $\mathrm{Cay}(\mathbb Z_{3k-1},\{r:r\equiv1\pmod3\})$ to
-$K_{(3k-1)/k}$.  Cutting the cycle gives the \emph{ordered line graph} $L_N$ on $\{0,\dots,N-1\}$, in
-which $x<y$ are adjacent when $y-x\equiv1\pmod3$, and $L_n\leftrightarrow K_{x_k}$ with
-$k=\lfloor(n+1)/3\rfloor$.  For a map $f\colon L_N\to L_M$ put $g(x)=f(x)-x\bmod3$.  An edge $x<y$ is
+The circular cliques of the conjecture have a linear form.  Let the \emph{ordered line graph} $L_N$
+have vertex set $\{0,\dots,N-1\}$, with $x<y$ adjacent when $y-x\equiv1\pmod3$.  For $N=3k-1$ this is
+$\mathrm{Cay}(\mathbb Z_{3k-1},\{r:r\equiv1\pmod3\})$, since $r\equiv1$ if and only if $3k-1-r\equiv1$, and
+since $3k\equiv1\pmod{3k-1}$ the map $m\mapsto km$ is an isomorphism onto $K_{(3k-1)/k}$.  Moreover
+$L_n\leftrightarrow K_{x_k}$ with $k=\lfloor(n+1)/3\rfloor$.  For $n=3k$ or $3k+1$, $L_n$ lies between
+$L_{3k-1}=K_{x_k}$ and $L_{3k+2}=K_{x_{k+1}}$ minus a vertex.  Circular cliques are critical for the
+circular chromatic number~\cite{zhu2001}, so $\chi_c(L_n)<x_{k+1}$, and by Vince's theorem $\chi_c(L_n)$ has
+numerator at most $n\le3k+1$.  The fractions $x_k$ and $x_{k+1}$ are Farey neighbours, as
+$(3k+2)k-(3k-1)(k+1)=1$, so every fraction strictly between them has numerator at least $6k+1$.
+Hence $\chi_c(L_n)=x_k$.  For a map $f\colon L_N\to L_M$ put $g(x)=f(x)-x\bmod3$.  An edge $x<y$ is
 kept if and only if $f(x)\ne f(y)$ and $g(y)=g(x)$ when $f(y)>f(x)$, while $g(y)=g(x)+1$ when
 $f(y)<f(x)$.  So every descent of $f$ shifts the phase of every long edge across it, and
 Conjecture~\ref{conj:circular} says that every map $L_{6b-1}\to L_{3b-1}$ breaks a fixed positive
-fraction of some fixed weighting, uniformly in $b$.  The same computation for other ratios gives the
+fraction of the weight for some weighting, depending on $b$, with the fraction independent of
+$b$.  The same computation for other ratios gives the
 exact values $d(K_{x_{3i}},K_{x_i})=0.2000$, $0.1629$, $0.1481$ and $d(K_{x_{4i}},K_{x_i})=0.2273$,
 $0.1788$ for $i=1,2,3$ and $i=1,2$.  Every such column decreases in $i$ and every row increases with
 the ratio, consistent with a positive limit for each ratio, but not proving it.
@@ -3126,12 +3208,6 @@ $C_7$ times the prism and the circulants $C_7(1,2)$, $C_8(1,2)$, $C_9(1,3)$,
 $C_{10}(1,2)$ found no case where the minimum of the two bounds is not attained
 for $K=K_2$.
 
-\item \textbf{Additivity over Cartesian products.}  By
-Theorem~\ref{thm:cartesian}, $|G\square H,K|$ is additive for all $G$ and $H$ when
-$K$ is homomorphically equivalent to a hom-idempotent graph, and it is not
-additive for $K=P$.  Is the converse true: if $|G\square H,K|$ is additive for
-all $G$ and $H$, is the core of $K$ hom-idempotent?
-
 \item \textbf{Line graphs with $r\ge3$.}  When $G$ has no equitable
 $r$-edge-colouring, how far is $|L(G),K_r|$ above the bound of
 Theorem~\ref{thm:line_general}?  Among $366$ small graphs the excess was at most
@@ -3149,8 +3225,7 @@ Theorem~\ref{thm:noncompact} gives infinite families that are asymptotically equ
 \item \textbf{Tur\'an graphs.}  Give a structural description of the $r$-Tur\'an graphs of
 Corollary~\ref{cor:turan_char}, or good sufficient conditions beyond
 Remark~\ref{rem:clique_partition} and Proposition~\ref{prop:turan_closure}, for instance for strongly
-regular or Kneser sources.  Is $(|E(G)|-\mathrm{mc}_r(G))/(|E(G)|-\mathrm{ex}(G,K_{r+1}))$ bounded for
-graphs in which every edge lies in a $K_{r+1}$?  Theorem~\ref{thm:cones} gives ratios tending to $2$.
+regular or Kneser sources.  Is the set $\{|G,H|:\omega(H)=r\}$ always an interval?
 Extend Theorem~\ref{thm:cones} to cones $K_s\vee T$ with $r=s+1$; the smallest genuine example for
 $r=3$, $K_2\vee C_5$, has this shape.
 
@@ -3379,6 +3454,29 @@ R.~Naserasr, Homomorphisms and edge-colourings of planar graphs, \emph{J. Combin
 \bibitem{nesetrilossona2008}
 J.~Ne\v{s}et\v{r}il and P.~Ossona de~Mendez, Grad and classes with bounded expansion III.
 Restricted graph homomorphism dualities, \emph{European J. Combin.} 29 (2008) 1012--1024.
+
+\bibitem{bss1990}
+L.~Babai, M.~Simonovits and J.~Spencer, Extremal subgraphs of random graphs, \emph{J. Graph Theory}
+14 (1990) 599--622.
+
+\bibitem{bcl2021}
+J.~Balogh, F.~C.~Clemen and B.~Lidick\'y, Max cuts in triangle-free graphs, \emph{Proc. EUROCOMB
+2021}, Trends in Mathematics 14 (2021) 509--514.
+
+\bibitem{bclsv2012}
+C.~Borgs, J.~T.~Chayes, L.~Lov\'asz, V.~T.~S\'os and K.~Vesztergombi, Convergent sequences of dense
+graphs II.  Multiway cuts and statistical physics, \emph{Ann. of Math.} 176 (2012) 151--219.
+
+\bibitem{elzaharsauer1985}
+M.~El-Zahar and N.~Sauer, The chromatic number of the product of two $4$-chromatic graphs is $4$,
+\emph{Combinatorica} 5 (1985) 121--126.
+
+\bibitem{samal2005}
+R.~\v{S}\'amal, Fractional covering by cuts, \emph{Proc. 7th International Colloquium on Graph
+Theory}, Electron. Notes Discrete Math. 22 (2005) 455--459.
+
+\bibitem{zhu2001}
+X.~Zhu, Circular chromatic number: a survey, \emph{Discrete Math.} 229 (2001) 371--410.
 
 \bibitem{zhu2005}
 X.~Zhu, Circular perfect graphs, \emph{J. Graph Theory} 48 (2005) 186--209.
