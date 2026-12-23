@@ -1,6 +1,6 @@
-import csv,numpy as np
+import csv,pathlib,numpy as np
 from P_g6 import g6
-D='/home/rostam/kara/NonHomomorphism/open_problems/metric_space/data/'
+D=str(pathlib.Path(__file__).resolve().parents[2]/'data')+'/'
 rows=list(csv.reader(open(D+'alpha_n9.csv'))); lab=rows[0][1:]; N=len(lab)
 A=np.array([[int(x) for x in r[1:]] for r in rows[1:]])   # A[s,t]=alpha(s,t)
 meta={r['label']:r for r in csv.DictReader(open(D+'cores_meta_n9.csv'))}

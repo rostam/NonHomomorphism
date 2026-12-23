@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-DATA = pathlib.Path("/home/rostam/kara/NonHomomorphism/open_problems/metric_space/data")
+DATA = pathlib.Path(__file__).resolve().parents[2] / "data"
 OUT = pathlib.Path(__file__).parent
 NAMED = {"Petersen", "Grotzsch", "Icosahedron", "W5", "W7"}
 def is_named(l): return (l[0] in "KCW" and l[1:].isdigit()) or l in NAMED

@@ -5,7 +5,7 @@ edition = "2021"
 
 [dependencies]
 rayon = "1.10"
-nonhom_param = { path = "/home/rostam/kara/NonHomomorphism/parameter_fast_check" }
+nonhom_param = { path = "../../../../parameter_fast_check" }
 
 [profile.release]
 opt-level = 3

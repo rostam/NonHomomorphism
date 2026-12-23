@@ -1,9 +1,9 @@
 """Landmark cores for the first map of the world of graphs.
 Each landmark: name -> (n, edges). Checks core-ness and pairwise hom-equivalence."""
-import itertools, json, random, sys
+import itertools, json, os, random, sys
 import networkx as nx
 
-ROOT = "/home/rostam/kara/NonHomomorphism"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def g6(line):

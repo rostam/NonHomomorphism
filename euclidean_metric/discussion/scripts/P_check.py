@@ -1,4 +1,4 @@
-import csv,itertools
+import csv,pathlib,itertools
 def g6(x):
     d=[ord(c)-63 for c in x]; n=d[0]; bits=[(v>>(5-i))&1 for v in d[1:] for i in range(6)]
     E=set();k=0
@@ -13,7 +13,7 @@ def omega(n,E):
         if any(all((a,b) in E for a,b in itertools.combinations(S,2)) for S in itertools.combinations(range(n),r)): best=r
         else: break
     return best
-D='/home/rostam/kara/NonHomomorphism/open_problems/metric_space/data/'
+D=str(pathlib.Path(__file__).resolve().parents[2]/'data')+'/'
 for suf in ['','_n9']:
     rows=list(csv.reader(open(D+f'alpha{suf}.csv'))); lab=rows[0][1:]
     A={r[0]:{lab[j]:int(x) for j,x in enumerate(r[1:])} for r in rows[1:]}

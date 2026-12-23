@@ -1,5 +1,5 @@
 import csv, numpy as np, pathlib
-R=pathlib.Path("/home/rostam/kara/NonHomomorphism/open_problems/metric_space/data")
+R=pathlib.Path(__file__).resolve().parents[2] / "data"
 for suf in ["","_n9"]:
     rows=list(csv.reader(open(R/f"alpha{suf}.csv"))); lab=rows[0][1:]
     a=np.array([[int(float(x)) for x in r[1:]] for r in rows[1:]],dtype=np.int16)

@@ -3,7 +3,7 @@ import csv, pathlib, sys
 import numpy as np
 from scipy.stats import spearmanr, rankdata
 
-REPO = pathlib.Path("/home/rostam/kara/NonHomomorphism/open_problems/metric_space/data")
+REPO = pathlib.Path(__file__).resolve().parents[2] / "data"
 DISC = pathlib.Path(__file__).parent.parent / "discussion"
 rng = np.random.default_rng(0)
 

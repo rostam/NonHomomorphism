@@ -5,7 +5,7 @@
 | Mobius-Kantor | 16 | 24 | 0.000→0 / 0 ✓ | -0.000→0 / 0 ✓ | -0.000→0 / 0 ✓ | -0.000→0 / 0 ✓ |
 | Dodecahedron | 20 | 30 | 3.820→4 / 6 | -0.000→0 / 0 ✓ | 1.180→2 / 3 | 2.517→3 / 6 |
 | Grotzsch | 11 | 20 | 2.827→3 / 4 | -0.000→0 / 1 | 1.014→2 / 3 | 1.932→2 / 4 |
-/home/rostam/kara/NonHomomorphism/open_problems/exact_formula/sdp.py:22: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+sdp.py:22: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   p = cp.Problem(cp.Maximize(obj), cons); p.solve(solver=solver)
 | Chvatal | 12 | 24 | 3.265→4 / 4 ✓ | -0.000→0 / 1 | 1.236→2 / 3 | 2.212→3 / 4 |
 | Clebsch | 16 | 40 | 8.000→8 / 8 ✓ | -0.000→0 / 3 | 4.622→5 / 7 | 6.333→7 / 8 |

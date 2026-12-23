@@ -3,10 +3,10 @@ rectangles for the log metric D), log-metric embedding, geography data for the H
 import json, os, sys, math, itertools, random
 import numpy as np
 import networkx as nx
-sys.path.insert(0, "/home/rostam/kara/NonHomomorphism/open_problems/metric_topology")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "metric_topology"))
 import sep2
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(f"{HERE}/landmarks.json"))
 W = json.load(open(f"{HERE}/world_data.json"))
 out = {}

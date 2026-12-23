@@ -1,5 +1,5 @@
 import csv, numpy as np, pathlib
-R=pathlib.Path("/home/rostam/kara/NonHomomorphism/open_problems/metric_space/data")
+R=pathlib.Path(__file__).resolve().parents[2] / "data"
 rows=list(csv.reader(open("Q_profiles_raw.csv"))); hdr=rows[0]; tests=hdr[3:-1]
 m={"K2":1,"K3":3,"K4":6,"K5":10,"K6":15,"C5":5,"C7":7,"C9":9,"Petersen":15,"Grotzsch":20,"W5":10,"Icosahedron":30}
 out=[]; P={}

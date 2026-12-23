@@ -1,7 +1,7 @@
 import csv, numpy as np, pathlib, itertools
 from math import comb
 from scipy.stats import spearmanr, rankdata
-R=pathlib.Path("/home/rostam/kara/NonHomomorphism/open_problems/metric_space/data")
+R=pathlib.Path(__file__).resolve().parents[2] / "data"
 D=pathlib.Path(__file__).parent.parent/"discussion"
 def mat(p):
     r=list(csv.reader(open(p))); return r[0][1:], np.array([[float(x) for x in q[1:]] for q in r[1:]])

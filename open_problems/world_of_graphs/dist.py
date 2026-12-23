@@ -3,10 +3,10 @@ Output: rho.jsonl lines {G,H,lo,hi,time,exact}. Resumable."""
 import json, os, sys, time, random, itertools
 from multiprocessing import Pool
 import networkx as nx
-sys.path.insert(0, "/home/rostam/kara/NonHomomorphism/open_problems/metric_topology")
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "metric_topology"))
 import sep2
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(f"{HERE}/landmarks.json"))
 OUT = f"{HERE}/rho.jsonl"
 TLIM = float(os.environ.get("TLIM", 20))
