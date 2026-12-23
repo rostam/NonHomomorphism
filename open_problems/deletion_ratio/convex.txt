@@ -1,0 +1,5 @@
+interpolation inequality holds for all 2<=a<r<b<=9 and all 1276 cores
+|G,H| >= b |K_chi(G),K_s| holds for C5, C7, Petersen, K2..K8
+q 3 (homs p up to renaming, least number of failures) (1, 30)
+q 4 (homs p up to renaming, least number of failures) (66, 18)
+q 5 (homs p up to renaming, least number of failures) (1517, 0)

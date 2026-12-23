@@ -118,6 +118,7 @@ Write-up: `open_problems/generalizations/README.md`; in the paper as `thm:packin
 | Kept fraction `s(G,H) = 1 − ρ(G,H)`: `s = 1 ⟺ G → H`, `s(G,H)·s(H,K) ≤ s(G,K)`, `s(G,H)·e(G) + |G,H| ≤ e(G)` (`thm:ratio` (1)–(3)) | `Keeps`, `Keeps.comp`, `sep`, `keeps_sep`, `sep_eq_one_iff`, `sep_mul_le`, `sep_mul_card_add_nhf_le` | RatioMetric |
 | Ratio metric `d = 1 − s(G,H)·s(H,G)`: symmetric, zero iff `G ↔ H`, triangle inequality (`thm:ratio_metric`) | `rdist`, `rdist_comm`, `rdist_eq_zero_iff`, `rdist_self`, `rdist_triangle` | RatioMetric |
 | Soft concentration `γ_k` (`def:soft`) and `|G,K| ≤ k + γ_k(G,H)·|H,K|` (`prop:soft` (2)) | `softGamma`, `softGamma_anti`, `nhf_le_card_add_nhf_deleteEdges`, `nhf_le_card_add_mu_mul`, `nhf_le_add_softGamma_mul` | Soft |
+| Deletion ratios (`open_problems/deletion_ratio`): `|G,K| ≤ κ·|G,H|` from a mixed strategy of multihomomorphisms, `q·|G,H∨⋯∨H| ≤ |G,H|`, the ϑ̄ inequality, `(r+1)|G,K_r| ≤ (r−1)|G,K_{r−1}| + 2|G,K_{r+1}|` | `nhf_mixed`, `nhf_joinPow`, `theta_ratio`, `nhf_interpolate` | DeletionRatio |
 
 Not formalized: the Euler-tour formula for `|L(G),K_2|` (`thm:line_general` (3), Guruswami),
 the existence of equitable edge colourings (de Werra; Hilton–de Werra), `prop:balanced`,

@@ -41,3 +41,4 @@ import NonHom.RatioMetric
 import NonHom.LoadLattice
 import NonHom.Topology
 import NonHom.Winding
+import NonHom.DeletionRatio

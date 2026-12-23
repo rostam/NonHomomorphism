@@ -114,7 +114,14 @@ random graphs above the Tur\'an threshold.  The same sandwich works for odd girt
 dualities; for instance $|G,\mathrm{Clebsch}|$ is the least number of edges meeting every triangle of a
 planar graph $G$.  The largest width of the range for $r=2$ is the Erd\H{o}s bipartite-subgraph function, which is
 quadratic even when every edge lies in a triangle; for cones over trees on $n$ vertices it is at
-most $\lfloor(n-2)/4\rfloor$, and this is sharp.
+most $\lfloor(n-2)/4\rfloor$, and this is sharp.  Apart from its two ends the range is arbitrary: every finite non-empty set of
+non-negative integers is $\{|G,H|:\omega(H)=r\}$ for some connected $G$, for every $r\ge2$.
+
+We characterise all linear inequalities between $|G,H_1|,\dots,|G,H_m|$ that hold for every $G$, by a finite-dimensional condition
+on random homomorphisms from $H_1\times\dots\times H_m$.  For two targets $H\to K$ the best constant in
+$|G,K|\le\kappa\,|G,H|$ is at least $\nu(H)/\nu(K)$ for the clique number, the Lov\'asz number of the complement and the fractional chromatic number, and
+$s\,\kappa(H,K_s)\to\chi_f(H)$.  We prove $(r+1)|G,K_r|\le(r-1)|G,K_{r-1}|+2|G,K_{r+1}|$, with best possible first coefficient; so $|G,K_r|$ is
+convex in $r$ up to $r=4$ but not in general.  Every target satisfies $|G,H|\ge(1-o(1))\chi(G)^2/(2\chi_f(H))$.
 
 The results are formally verified in the Lean~4 proof assistant with the Mathlib
 library, with the exceptions listed in the introduction.
@@ -159,7 +166,7 @@ theorem used in Corollary~\ref{cor:cubic}, K\H{o}nig's theorem in
 Corollary~\ref{cor:lattices}, the equitable edge-colouring theorems and the
 Euler-tour argument in Theorem~\ref{thm:line_general},
 Proposition~\ref{prop:balanced}, the rank statement and the converse in
-Theorem~\ref{thm:vertex_eq}, Sections~\ref{sec:ranges}--\ref{sec:sdp}, most of Section~\ref{sec:weighted},
+Theorem~\ref{thm:vertex_eq}, Sections~\ref{sec:ranges}--\ref{sec:sdp}, most of Sections~\ref{sec:projective}, \ref{sec:ratios} and~\ref{sec:weighted},
 Section~\ref{sec:topology} except Theorem~\ref{thm:upcone} and the key steps of
 Theorems~\ref{thm:clopen} and~\ref{thm:gap}, and the computer searches, which are marked as such.  The development is in
 the \texttt{lean/NonHom} directory of the repository.
@@ -1110,7 +1117,7 @@ lower bound.  For the lower end, let $F\subseteq G$ be $K_{r+1}$-free with $\mat
 edges and put $H=F\sqcup K_r$.  Then $\omega(H)=r$ and $F\to H$.
 \end{proof}
 
-We do not claim that every value in between is attained.
+The values in between can form any finite set; see Theorem~\ref{thm:valuesets}.
 
 \begin{corollary}
 \label{cor:turan_char}
@@ -1555,6 +1562,237 @@ The second inequality can be strict.  The quadrangulation on $\{0,\dots,11\}$ wi
 has $|G,P|=4$, $|G,C_5|=5$ and $|G,K_2|=6$, by exhaustive computation.  A computer enumeration of all $9\,146$ such
 quadrangulations with at most $11$ vertices, up to isomorphism of maps, found $|G,P|=|G,C_5|$ in every case, so this example has the least
 number of vertices.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Linear Inequalities between Targets}
+\label{sec:ratios}
+% ─────────────────────────────────────────────────────────────────────────────
+
+If $H\to K$ then $|G,K|\le|G,H|$ for every $G$.  How much does the larger target help?  More generally, which linear
+inequalities hold between $|G,H_1|,\dots,|G,H_m|$ for all $G$ at once?  Both questions have exact answers in terms of random
+homomorphisms.  In this section every graph used as a target has at least one vertex.
+
+\subsection{The minimax theorem}
+
+\begin{definition}
+Let $H\to K$.  A \emph{point} of $\mathrm{Hom}(H,K)$ is a family $\mu=(\mu_x)_{x\in V(H)}$ of probability measures on $V(K)$ such
+that, for every edge $xy$ of $H$, all vertices in the support of $\mu_x$ are adjacent to all vertices in the support of $\mu_y$.
+For $x,y\in V(H)$, equal or not, let $\mathrm{fail}_\mu(x,y)$ be the probability that $u\not\sim v$ for independent $u\sim\mu_x$ and
+$v\sim\mu_y$; the case $u=v$ counts as non-adjacent.
+\end{definition}
+
+The points form the geometric realisation of the complex of multihomomorphisms from $H$ to $K$~\cite{babsonkozlov2006}, a compact space on
+which $\mathrm{fail}$ is continuous, and $\mathrm{fail}_\mu(x,y)=0$ when $xy\in E(H)$.  For graphs $H_1,\dots,H_m$ with tensor product
+$P=H_1\times\dots\times H_m$ and $x,y\in V(P)$ let $I(x,y)=\{i:x_iy_i\notin E(H_i)\}$.  This set is empty if and only if $xy\in E(P)$.
+
+\begin{theorem}
+\label{thm:allineq}
+Let $H_1,\dots,H_m$ and $K_1,\dots,K_l$ be graphs with $m\ge1$, let $P=H_1\times\dots\times H_m$, and let $\alpha_i\ge0$ and $\beta_j>0$.  The
+following are equivalent.
+\begin{enumerate}
+\item $\sum_j\beta_j|G,K_j|\le\sum_i\alpha_i|G,H_i|$ for every graph $G$.
+\item $P\to K_j$ for every $j$, and there are probability measures $m_j$ on $\mathrm{Hom}(P,K_j)$ with
+\[\sum_j\beta_j\,\mathbb E_{\mu\sim m_j}\mathrm{fail}_\mu(x,y)\le\sum_{i\in I(x,y)}\alpha_i\qquad\text{for all }x,y\in V(P).\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(2)$\Rightarrow$(1).  Let $h_i\colon G-S_i\to H_i$ be optimal and $h=(h_1,\dots,h_m)\colon V(G)\to V(P)$.  For each $j$ draw $\mu\sim m_j$ and then
+$\varphi_j(v)\sim\mu_{h(v)}$, independently for all $v$.  For an edge $uv$ of $G$, the sum over $j$ of $\beta_j$ times the probability that $\varphi_j$ fails on $uv$ is at
+most $\sum\{\alpha_i:i\in I(h(u),h(v))\}$, and $i\in I(h(u),h(v))$ implies $uv\in S_i$.  Sum over the edges; the expected number of failures
+of $\varphi_j$ is at least $|G,K_j|$.
+
+(1)$\Rightarrow$(2).  If $P\not\to K_j$, then $G=P$ violates (1), since $|P,H_i|=0$ for all $i$ and $|P,K_j|>0$.  So let $P\to K_j$ for all $j$ and suppose
+that there are no such measures.  The strategies for different $j$ are chosen separately and their payoffs add, so by the minimax theorem
+there are weights $w_{xy}\ge0$ of sum $1$ on the unordered pairs $\{x,y\}$ with $I(x,y)\neq\emptyset$, where $x=y$ is allowed, and $\delta>0$ with
+\begin{equation}
+\label{eq:dual}
+\sum_{xy}w_{xy}\Bigl(\sum_j\beta_j\,\mathrm{fail}_{\mu^j}(x,y)-\sum_{i\in I(x,y)}\alpha_i\Bigr)\ge\delta\qquad\text{for all points }\mu^j\in\mathrm{Hom}(P,K_j).
+\end{equation}
+Fix $\varepsilon>0$.  Replace every $x\in V(P)$ by an independent set $B_x$ of $n$ vertices, with $B_x$ complete to $B_y$ when $xy\in E(P)$.  For every pair with
+$w_{xy}>0$ add a random graph between $B_x$ and $B_y$, or inside $B_x$ if $x=y$, with $\varepsilon w_{xy}n^2$ expected edges.  Let $S$ be the set of added edges
+and $G$ the resulting graph.  By Chernoff's bound and a union bound, with high probability $|S|=(1+o(1))\varepsilon n^2$, and for all $A\subseteq B_x$ and
+$A'\subseteq B_y$ the number of added edges between $A$ and $A'$ differs from its expectation by $o(n^2)$.  The projection to $H_i$ fails only on added edges with $i\in I(x,y)$, so
+$|G,H_i|\le(1+o(1))\,\varepsilon n^2\sum\{w_{xy}:i\in I(x,y)\}$.  Let $\varphi_j\colon V(G)\to V(K_j)$ be optimal and let $\mu^j_x$ be the image under $\varphi_j$ of the uniform measure on
+$B_x$.  As $G-S\to P\to K_j$, there are at most $|S|$ failures, so $\mathrm{fail}_{\mu^j}(x,y)\le(1+o(1))\varepsilon$ for $xy\in E(P)$.  On $S$ there are
+$\varepsilon n^2\sum_{xy}w_{xy}\,\mathrm{fail}_{\mu^j}(x,y)-o(n^2)$ failures.  By compactness, the left side of~\eqref{eq:dual} is at least $\delta/2$ for all families with
+$\mathrm{fail}\le2\varepsilon$ on the edges of $P$, if $\varepsilon$ is small enough.  Then $\sum_j\beta_j|G,K_j|-\sum_i\alpha_i|G,H_i|\ge\varepsilon n^2(\delta/2-o(1))>0$ for large $n$.
+\end{proof}
+
+Every linear inequality with constant coefficients takes the form (1) after moving terms.  The vectors $(|G,H_1|,\dots,|G,H_m|)$ are closed under
+addition, by disjoint unions, so the closure of the set of their positive multiples is a convex cone, and Theorem~\ref{thm:allineq} describes its
+dual.  In particular $|G,K|$ is bounded by a function of $|G,H_1|,\dots,|G,H_m|$ if and only if $H_1\times\dots\times H_m\to K$, and then
+$|G,K|\le\sum_i|G,H_i|$.
+
+\subsection{The deletion ratio}
+
+For $H\to K$ let $\kappa(H,K)=\sup|G,K|/|G,H|$, over all $G$ with $|G,H|>0$.  So $\kappa(H,K)\le1$, and for $H\not\to K$ no constant exists.  The case $m=l=1$ of Theorem~\ref{thm:allineq} reads as follows.
+
+\begin{corollary}
+\label{cor:kappa}
+$\kappa(H,K)=\min_m\max_{x,y\in V(H)}\mathbb E_{\mu\sim m}\,\mathrm{fail}_\mu(x,y)$, over the probability measures $m$ on $\mathrm{Hom}(H,K)$.
+\end{corollary}
+
+For $H=K_1$ a point is one measure on $V(K)$, and the corollary is the Motzkin--Straus theorem~\cite{motzkinstraus1965}:
+$\kappa(K_1,K)=\sup_G|G,K|/|E(G)|=1/\omega(K)$.  The ratio metric of Section~\ref{sec:ratio} compares kept edges and
+is trivial in the direction $H\to K$; $\kappa$ measures what it leaves out.  Write $\bar\vartheta(H)$ for the Lov\'asz number~\cite{lovasz1979} of the complement of $H$
+and $\chi_f$ for the fractional chromatic number, so $\omega\le\bar\vartheta\le\chi_f\le\chi$.
+
+\begin{theorem}
+\label{thm:threebounds}
+If $H\to K$ then
+\[\kappa(H,K)\ge\max\Bigl(\frac{\omega(H)}{\omega(K)},\ \frac{\bar\vartheta(H)}{\bar\vartheta(K)},\ \frac{\chi_f(H)}{\chi_f(K)}\Bigr).\]
+\end{theorem}
+
+\begin{proof}
+By definition $\kappa(H,L)\le\kappa(H,K)\,\kappa(K,L)$ for $H\to K\to L$.  Hence $1/\omega(K)=\kappa(K_1,K)\le\kappa(K_1,H)\,\kappa(H,K)=\kappa(H,K)/\omega(H)$.
+
+\emph{Lov\'asz number.}  Let $k=\bar\vartheta(K)$ and let $J$ be the all-ones matrix.  There is a symmetric matrix $M$ on $V(K)$ with $M\succeq J/k$, $M_{uu}=1$, and $M_{uv}=0$ for $uv\in E(K)$; as $M\succeq0$, its entries are at most $1$.
+By duality there is $B\succeq0$ on $V(H)$ with trace $1$, $B_{xy}=0$ for distinct non-adjacent $x,y$, and $\langle B,J\rangle=\bar\vartheta(H)$.  For a point $\mu$ let $N_{xy}=\mu_x^{\mathsf T}M\mu_y$.  Then $N\succeq J/k$, so
+$\langle B,N\rangle\ge\bar\vartheta(H)/k$.  But $N$ vanishes on the edges of $H$ and $B$ on the non-edges, so
+$\langle B,N\rangle=\sum_xB_{xx}N_{xx}\le\sum_xB_{xx}\,\mathrm{fail}_\mu(x,x)$.  Taking expectations, some $x$ has $\mathbb E\,\mathrm{fail}_\mu(x,x)\ge\bar\vartheta(H)/\bar\vartheta(K)$.
+
+\emph{Fractional chromatic number.}  Let $R$ be a random independent set of $K$ containing each vertex with probability exactly $p=1/\chi_f(K)$.  Since $\Pr[u,v\in R]$ is at most $p$, and $0$ if $u\sim v$, we have
+$\mathrm{fail}_\mu(x,x)\ge\mathbb E_R\,\mu_x(R)^2/p$.  Let $w$ be an optimal fractional clique of $H$: $\sum_xw_x=\chi_f(H)$, and independent sets have weight at most $1$.  For every $R$ the set $I_R=\{x:\mu_x(R)>0\}$ is
+independent in $H$.  By the Cauchy--Schwarz inequality
+\[(p\,\chi_f(H))^2=\Bigl(\mathbb E_R\sum_xw_x\mu_x(R)\Bigr)^2\le\mathbb E_Rw(I_R)\cdot\mathbb E_R\sum_xw_x\mu_x(R)^2\le p\sum_xw_x\,\mathrm{fail}_\mu(x,x),\]
+so the $w$-average of $\mathrm{fail}_\mu(x,x)$ is at least $p\,\chi_f(H)$.
+\end{proof}
+
+A \emph{$b$-fold $s$-colouring} of $H$ assigns to each vertex a set of $b$ of $s$ colours, with disjoint sets on adjacent vertices.
+
+\begin{theorem}
+\label{thm:chif}
+Let $H$ be a graph with an edge.
+\begin{enumerate}
+\item $\kappa(H,K_s)\ge\chi_f(H)/s$ for $s\ge\chi(H)$, with equality if $H$ has a $b$-fold $s$-colouring with $s/b=\chi_f(H)$.  If $H$ is vertex-transitive, equality holds only in this case.
+\item $\lim_{s\to\infty}s\,\kappa(H,K_s)=\chi_f(H)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The bound is Theorem~\ref{thm:threebounds}.  Given a $b$-fold $s$-colouring $F$, let $\mu_x$ be uniform on $F(x)$.  This is a point with
+$\mathrm{fail}_\mu(x,y)=|F(x)\cap F(y)|/b^2\le1/b$, so $\kappa(H,K_s)\le1/b$.  For (2) choose $a,b$ with $a/b=\chi_f(H)$ and a $b$-fold $a$-colouring; for $s\ge a$ and $j=\lfloor s/a\rfloor$,
+$\kappa(H,K_s)\le\kappa(H,K_{ja})\le\chi_f(H)/(ja)$.  For the converse in (1), $H$ has an optimal fractional clique $w$ that is constant and positive.  Let $I_c=\{x:\mu_x(c)>0\}$.  Then
+\[\chi_f(H)^2=\Bigl(\sum_c\sum_{x\in I_c}w_x\mu_x(c)\Bigr)^2\le\Bigl(\sum_cw(I_c)\Bigr)\Bigl(\sum_c\sum_xw_x\mu_x(c)^2\Bigr)\le s\sum_xw_x\,\mathrm{fail}_\mu(x,x).\]
+If $\kappa(H,K_s)=\chi_f(H)/s$, there is equality for almost every $\mu$ of an optimal $m$.  So the positive values $\mu_x(c)$ are all equal to one constant $\lambda$, and $w(I_c)=1$ for every colour $c$.  Hence $\chi_f(H)=\lambda s$,
+every $\mu_x$ is uniform on $b=1/\lambda=s/\chi_f(H)$ colours, and adjacent vertices have disjoint colour sets.
+\end{proof}
+
+So $\chi_f(H)$ is the rate at which the advantage of $K_s$ over $H$ grows.  For example $|G,K_5|\le\frac12|G,C_5|$ for every $G$, and $\frac12$ is best possible.  This also shows that $\chi$ has no place in Theorem~\ref{thm:threebounds}, since
+$\chi(C_5)/\chi(K_5)=\frac35$.
+
+\begin{theorem}
+\label{thm:kappa_values}
+\begin{enumerate}
+\item For every graph $H$ with a vertex, the join $H^{\vee q}$ of $q$ copies of $H$ satisfies $\kappa(H,H^{\vee q})=1/q$.
+\item Let $\omega(K)=qr+t$ with $q\ge1$ and $0\le t<r$.  Then $\kappa(K_r,K)=\frac1r\bigl(\frac{r-t}q+\frac t{q+1}\bigr)$.
+\item $\kappa(C_{2k+1},K_3)=\dfrac{3(k+1)}{2(2k+1)}$ for $k\ge1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $\mu_x$ be uniform on the $q$ copies of $x$.  Different copies are adjacent, so $\mathrm{fail}_\mu\le1/q$, and it is $0$ on edges.  The lower bound is $\omega(H)/\omega(H^{\vee q})=1/q$.
+
+(2) The supports $F_x$ of a point are completely adjacent to each other, so the numbers $c_x=\omega(K[F_x])$ have sum at most $\omega(K)$.  By the Motzkin--Straus theorem $\mathrm{fail}_\mu(x,x)\ge1/c_x$, and the average of $1/c_x$ over $x$ is least when the
+$c_x$ are balanced.  Equality holds for a partition of a largest clique of $K$ into $r$ balanced parts, assigned to the vertices of $K_r$ in random order.
+
+(3) Supports in $K_3$ have at most two elements.  Call $x$ \emph{double} if its support has two; then its two neighbours have the same one-element support.  Double vertices are not adjacent.  If there were $k$ of them, exactly two of the
+single vertices would be adjacent, and all single vertices would have the same colour, a contradiction.  So at most $k-1$ vertices are double, with $\mathrm{fail}_\mu(x,x)\ge\frac12$, and the average of $\mathrm{fail}_\mu(x,x)$ over $x$ is at least
+$1-\frac{k-1}{2(2k+1)}$, which is the stated value.  For equality take the supports $3,\{1,2\},3,\{1,2\},\dots,3,1,2$ around the cycle, with $k-1$ double vertices, uniform measures and a random rotation.  Consider $x\ne y$ at a fixed distance.  The $k$ positions
+$0,2,\dots,2k-2$ of colour $3$ are not invariant under a non-zero rotation, so at most $k-1$ rotations put both $x$ and $y$ on colour $3$.  In the other failing rotations both lie among the other $k+1$ positions, and the probability is at most $\frac12$.  The
+sum over all rotations is at most $(k-1)+\frac{k+1}2<\frac{3(k+1)}2$.
+\end{proof}
+
+\begin{theorem}[strict gain]
+\label{thm:dichotomy}
+For distinct non-adjacent $x,y$, or $x=y$, let $H_{xy}$ be $H$ with a new twin $x'$ of $x$ and a new twin $y'$ of $y$, and the edge $x'y'$.  For $H\to K$ the following are equivalent:
+(i) $\kappa(H,K)<1$;
+(ii) $H_{xy}\to K$ for all such $x,y$;
+(iii) $|G,H|\le1$ implies $G\to K$;
+(iv) $|G,K|<|G,H|$ whenever $|G,H|>0$.
+In this case $\kappa(H,K)\le1-1/(2|V(H)|+\bar n)$, where $\bar n$ is the number of pairs of distinct non-adjacent vertices of $H$.
+\end{theorem}
+
+\begin{proof}
+(ii)$\Rightarrow$(i).  For $x\neq y$ restrict $H_{xy}\to K$ to $H$, but send $x$ and $y$ to the images of $x'$ and $y'$.  This is a point with $\mathrm{fail}(x,y)=0$.  For $x=y$ give $x$ the uniform measure on the images of $x'$ and $y'$; then
+$\mathrm{fail}(x,x)=\frac12$.  Mix these points with weights proportional to $1$ and $2$.  This gives the stated bound.  (i)$\Rightarrow$(iv)$\Rightarrow$(iii) is clear.  (iii)$\Rightarrow$(ii): deleting $x'y'$ from $H_{xy}$ leaves a graph that maps to $H$.
+\end{proof}
+
+So either some $G$ has $|G,H|=|G,K|=1$, or $K$ saves a fixed proportion of the deletions for every $G$.
+
+\begin{remark}
+Put $\tau(H,K)=-\log\kappa(H,K)$ for $H\to K$.  Then $\tau\ge0$ satisfies the \emph{reverse} triangle inequality $\tau(H,L)\ge\tau(H,K)+\tau(K,L)$ for $H\to K\to L$, like the time separation of a spacetime, or of a Lorentzian length
+space~\cite{kunzingersamann2018}; we do not consider a topology here.  By Theorem~\ref{thm:threebounds} each of $\log\omega$, $\log\bar\vartheta$ and $\log\chi_f$ grows by at least $\tau(H,K)$ from $H$ to $K$, and $\tau(K_1,K)=\log\omega(K)$.
+\end{remark}
+
+\subsection{\texorpdfstring{Is $|G,K_r|$ convex in $r$?}{Is |G,K\_r| convex in r?}}
+
+\begin{theorem}
+\label{thm:convex}
+\begin{enumerate}
+\item Let $1\le a<r<b$ and $\theta=\binom{a+b-r}2/\binom b2$.  Then $|G,K_r|\le\theta\,|G,K_a|+(1-\theta)\,|G,K_b|$ for every $G$.
+\item In particular, for $r\ge2$,
+\[(r+1)\,|G,K_r|\le(r-1)\,|G,K_{r-1}|+2\,|G,K_{r+1}|,\]
+and the sequence $|G,K_1|,|G,K_2|,|G,K_3|,|G,K_4|$ is convex for every $G$.
+\item If $|G,K_r|\le\alpha|G,K_{r-1}|+\beta|G,K_{r+1}|$ for every $G$, then $\alpha\ge\frac{r-1}{r+1}$.  So for every $r\ge4$ there is a graph $G$ with $|G,K_r|>\frac12\bigl(|G,K_{r-1}|+|G,K_{r+1}|\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $f\colon G-S\to K_a$ and $g\colon G-T\to K_b$ be optimal, and let $D$ be a random set of $r-a$ colours of $g$.  Colour $v$ by $g(v)$ if $g(v)\in D$, and by $f(v)$ otherwise, with disjoint palettes.  This uses $r$ colours.  An edge of $S\setminus T$ fails only if its two $g$-colours,
+which are distinct, both avoid $D$; this has probability $\theta$.  An edge of $T\setminus S$ fails only if its common $g$-colour lies in $D$, with probability at most the probability $1-\theta$ that $D$ meets a given pair of colours.  An edge of $S\cap T$ fails with probability at most $1=\theta+(1-\theta)$.
+
+(2) Take $a=r-1$ and $b=r+1$.  For $r=3$ the weights are $\frac12,\frac12$.  For $r=2$ convexity is weaker than $|G,K_2|\le\frac12|E(G)|$.
+
+(3) The case $r=2$ follows from $G=K_3$, since $|K_3,K_2|=1$, $|K_3,K_1|=3$ and $|K_3,K_3|=0$.  Let $r\ge3$, $a=r-1$ and $b=r+1$.  By Theorem~\ref{thm:allineq} there is a measure on $\mathrm{Hom}(K_a\times K_b,K_r)$ with $\mathbb E\,\mathrm{fail}((x,y),(x,y'))\le\alpha$ for all $x$ and $y\ne y'$.  We
+show that for every point the average of $\mathrm{fail}$ over these pairs is at least $\frac{r-1}{r+1}=\frac{b-2}b$.  View the vertices of $K_a\times K_b$ as the edges of the complete bipartite graph $K_{a,b}$; two are adjacent if and only if they are disjoint.  So the vertices whose support contains a given colour
+are pairwise intersecting edges of $K_{a,b}$ and lie in a star.  Choose a centre for each colour.  The $r=a+1<b$ centres form a vertex cover of $K_{a,b}$, so they contain the side $V(K_a)$.  If the remaining centre is some $y_0\in V(K_b)$, then all pairs with $y,y'\neq y_0$ fail, a fraction
+$\binom{b-1}2/\binom b2=\frac{b-2}b$.  Otherwise it repeats some $x_0\in V(K_a)$.  Then all pairs with $x\neq x_0$ fail.  Those with $x=x_0$ use two colours, so at most $b^2/4$ of the $\binom b2$ of them succeed, in expectation.  The average is at least $1-\frac1a\cdot\frac b{2(b-1)}$, which is at least
+$1-\frac2b$ because $4(b-1)(b-2)\ge b^2$ for $b\ge4$.  Finally $\frac{r-1}{r+1}>\frac12$ for $r\ge4$.
+\end{proof}
+
+In terms of the largest number $\mathrm{mc}_r(G)$ of edges in an $r$-colourable subgraph, the sequence $\mathrm{mc}_1,\dots,\mathrm{mc}_4$ is concave, and concavity can fail from $r=4$ on.  Small graphs do not show this: none of the $1276$ cores with an edge and at most $9$ vertices violates convexity at $r=3,\dots,7$.
+Here is an explicit violation.  Take $150$ copies of each vertex of $K_3\times K_5$, two copies being adjacent when the original vertices are.  Select one copy of each of the $15$ vertices, and join the selected copies of $(x,y)$ and $(x,y')$ for all $x$ and $y\neq y'$; these are $30$ new edges.  The result has
+$|G,K_3|=30$, $|G,K_4|=18$ and $|G,K_5|=0$, and $18>15$.  To see this, consider a map to $K_q$ with $q\le5$ and fewer than $30$ failures.  Every vertex of $K_3\times K_5$ has a colour used by at least $30$ of its copies.  These colours form a homomorphism $K_3\times K_5\to K_q$, and a selected copy avoids the colours chosen for the neighbours of
+its original vertex.  An exhaustive computation over the remaining possibilities gives the values.
+
+\subsection{A chromatic lower bound for every target}
+
+\begin{theorem}
+\label{thm:chromatic_lower}
+If $H$ has a $b$-fold $s$-colouring, then $|G,H|\ge b\,|K_{\chi(G)},K_s|$ for every $G$.  Hence for every fixed $H$ with an edge, $|G,H|\ge(1-o(1))\,\chi(G)^2/(2\chi_f(H))$ as $\chi(G)\to\infty$.
+\end{theorem}
+
+\begin{proof}
+The point used for Theorem~\ref{thm:chif}(1) gives $|G,K_s|\le|G,H|/b$.  Let $V_1,\dots,V_s$ be the colour classes of an optimal map to $K_s$ and $c_i=\chi(G[V_i])$.  Then $\sum_ic_i\ge\chi(G)$, and a graph of chromatic number $c_i$ has at least $\binom{c_i}2$ edges, so
+$|G,K_s|\ge\sum_i\binom{c_i}2\ge|K_{\chi(G)},K_s|$.  For the last claim take $s/b=\chi_f(H)$ and use $|K_c,K_s|=\frac{c^2}{2s}-O(c)$.
+\end{proof}
+
+For example $|G,C_5|\ge2\,|K_{\chi(G)},K_5|$.  For complete targets the asymptotic bound is attained by $G=K_n$.  In general the best constant $C(H)=\limsup\chi(G)^2/(2|G,H|)$ satisfies $\omega(H)\le C(H)\le\chi_f(H)$, where the lower bound comes from $G=K_n$.
+
+\subsection{The values over a clique number}
+
+By Theorem~\ref{thm:range} the set $\{|G,H|:\omega(H)=r\}$ has least element $|E(G)|-\mathrm{ex}(G,K_{r+1})$ and greatest element $|G,K_r|$.  In between, anything can happen.
+
+\begin{theorem}
+\label{thm:valuesets}
+Let $r\ge2$ and let $A$ be a finite non-empty set of non-negative integers.  There is a connected graph $G$ with $\{|G,H|:\omega(H)=r\}=A$.  For $r=2$ one can take a planar graph all of whose blocks are odd cycles, or $K_1$.
+\end{theorem}
+
+\begin{proof}
+Let $A=\{a_0<\dots<a_l\}$ and $B_i=K_{r-2}\vee C_{2i+3}$ for $i\ge1$.  Glue together at one vertex $z$ exactly $a_0$ copies of $K_{r+1}$ and, for $1\le i\le l$, $a_i-a_{i-1}$ copies of $B_i$, each at a vertex of its cycle.  Let $\omega(H)=r$.  Then $|K_{r+1},H|=1$, and $|B_i,H|\le1$ because $B_i$ minus an edge of its cycle is
+$r$-colourable.  As $B_j\to B_i$ for $j\ge i$, there is $i_0\in\{1,2,\dots,\infty\}$ with $|B_i,H|=0$ if and only if $i\ge i_0$.  The pieces are edge-disjoint, so $|G,H|\ge a_0+\sum_{1\le i<i_0,\ i\le l}(a_i-a_{i-1})\in A$.  Equality holds: if $i_0\le l$, take $f\colon B_{i_0}\to H$, map the $B_j$ with $j>i_0$ through $B_{i_0}$ with $z$ fixed, and
+delete one edge from every other piece and map it to a $K_r$ in $H$ that contains $f(z)$, which exists since $z$ lies in a $K_r$ of $B_{i_0}$.  If $i_0>l$ use any $K_r$ in $H$.
+
+Every value occurs.  For $H=K_r$ we get $i_0=\infty$ and the value $a_l$.  For $H=B_m$ with $1\le m\le l$ we get $i_0=m$ and the value $a_{m-1}$: suppose $B_i\to B_m$ with $i<m$.  The image of $K_{r-2}$ is a clique $Q$ of $B_m$, and the cycle of $B_i$ maps to the common neighbourhood of $Q$.  If $Q$ contains a vertex of the cycle
+of $B_m$, this neighbourhood is bipartite, which is impossible.  Otherwise it is $C_{2m+3}$, and $C_{2i+3}\not\to C_{2m+3}$.
+\end{proof}
+
+Blow-ups give another example: $\{|C_5[t],H|:\omega(H)=2\}=\{0,t^2\}$ by Theorem~\ref{thm:blowup}.
+
+We computed upper bounds for $\kappa(H,K)$ from explicit strategies for the $28$ pairs $H\to K$ of distinct cores among those with $2$ to $6$ vertices and $C_7$.  They agree with the closed forms above and with Theorem~\ref{thm:dichotomy}, and $|G,K|\le\kappa(H,K)|G,H|$ holds for all $1276$ cores $G$ with an edge and at most $9$ vertices.  A relative
+parameter of a similar kind, the largest ratio $\alpha(G\boxtimes W)/\alpha(H\boxtimes W)$, was studied by Alipour and Gohari~\cite{alipourgohari2023}.  We have not found $\kappa$ in the literature, but our search was brief, and we did not search for Theorems~\ref{thm:allineq}, \ref{thm:convex} and~\ref{thm:chromatic_lower}.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{The Concentration Parameter}
@@ -3194,7 +3432,7 @@ covers only role structures without ties inside a role.
 % ─────────────────────────────────────────────────────────────────────────────
 
 The Lean~4 development in \texttt{lean/NonHom} uses Lean and Mathlib version
-4.35.0.  It consists of 43 files and about 9\,800 lines.  It defines $|G,H|$ as
+4.35.0.  It consists of 44 files and about 10\,100 lines.  It defines $|G,H|$ as
 the infimum, in $\mathbb N\cup\{\infty\}$, of $|S|$ over finite edge sets $S$ such
 that $G-S\to H$.  It defines $\gamma(G,H)$ as the infimum of $\mu(f)$ over all
 homomorphisms, which is $\infty$ when there are none.
@@ -3272,6 +3510,10 @@ Thm.~\ref{thm:ratio} (1), (2), (3) & \lean{sep}, \lean{sep\_eq\_one\_iff}, \lean
 Thm.~\ref{thm:ratio_metric} & \lean{rdist}, \lean{rdist\_comm}, \lean{rdist\_eq\_zero\_iff}, \lean{rdist\_triangle} \\
 Thm.~\ref{thm:upcone} & \lean{one\_le\_rdist\_mul\_card}, \lean{hom\_of\_rdist\_mul\_card\_lt\_one} \\
 Thms.~\ref{thm:clopen}, \ref{thm:gap} (key steps) & \lean{one\_le\_rdist\_mul\_card\_of\_hom}, \lean{rdist\_le\_max\_of\_gap} \\
+Thm.~\ref{thm:allineq} ((2)$\Rightarrow$(1), $m=l=1$) & \lean{nhf\_mixed} \\
+Thm.~\ref{thm:threebounds} ($\bar\vartheta$, key step) & \lean{theta\_ratio} \\
+Thm.~\ref{thm:kappa_values} (1), upper bound & \lean{nhf\_joinPow} \\
+Thm.~\ref{thm:convex} (2), inequality & \lean{nhf\_interpolate} \\
 Thm.~\ref{thm:winding} (partly) & \lean{no\_circular\_step}, \lean{one\_le\_nhf\_of\_squareFree} \\
 Def.~\ref{def:soft}, Prop.~\ref{prop:soft} (2) & \lean{softGamma}, \lean{softGamma\_anti}, \lean{nhf\_le\_card\_add\_mu\_mul}, \\
  & \lean{nhf\_le\_add\_softGamma\_mul} \\
@@ -3279,7 +3521,7 @@ Def.~\ref{def:soft}, Prop.~\ref{prop:soft} (2) & \lean{softGamma}, \lean{softGam
 \end{tabular}
 \end{table}
 
-Two parts of the paper are outside the formal development.  Theorem~\ref{thm:jaeger}
+Several parts of the paper are outside the formal development.  Theorem~\ref{thm:jaeger}
 is formalized for arbitrary disjoint families of sets, each left by exactly one
 edge; that leaf blocks form such a family is not formalized.  In
 Theorem~\ref{thm:line} the equality is formalized given a balanced colouring,
@@ -3309,7 +3551,9 @@ Theorem~\ref{thm:wblowup}, Proposition~\ref{prop:signed}, the other parts of
 Proposition~\ref{prop:soft} and Table~\ref{tab:soft} are not.  Sections~\ref{sec:ranges}--\ref{sec:sdp} are not formalized.  In Section~\ref{sec:projective} only the
 winding obstruction without deletions is formalized: if twice an odd closed walk is homologous to a sum of closed $4$-walks, then
 $|G,H|\ge1$ for every $H$ without $4$-cycles, and similarly for odd cycles.  That projective quadrangulations satisfy this
-hypothesis is formalized only for $K_4$.  In Section~\ref{sec:topology} only
+hypothesis is formalized only for $K_4$.  In Section~\ref{sec:ratios} four statements are formalized: the upper bound of
+Corollary~\ref{cor:kappa} for finitely many points, each given by uniform choices from a common finite set; the inequality for $\bar\vartheta$ in Theorem~\ref{thm:threebounds}, given the matrices $M$ and $B$; the inequality
+$q\,|G,H^{\vee q}|\le|G,H|$; and the inequality of Theorem~\ref{thm:convex}(2), stated for given deletion sets.  The rest of that section is not.  In Section~\ref{sec:topology} only
 Theorem~\ref{thm:upcone}, the inequality $d(K,H)\ge1/|E(G)|$ of Theorem~\ref{thm:clopen}, and the
 inequality $d(G',H)\le\max(d(G',x),d(x,H))$ of Theorem~\ref{thm:gap} for finite $x$ are formalized; the computations
 quoted there are not proofs, except where they are stated as exact values.  The solver
@@ -3389,7 +3633,7 @@ Theorem~\ref{thm:noncompact} gives infinite families that are asymptotically equ
 \item \textbf{Tur\'an graphs.}  Give a structural description of the $r$-Tur\'an graphs of
 Corollary~\ref{cor:turan_char}, or good sufficient conditions beyond
 Remark~\ref{rem:clique_partition} and Proposition~\ref{prop:turan_closure}, for instance for strongly
-regular or Kneser sources.  Is the set $\{|G,H|:\omega(H)=r\}$ always an interval?
+regular or Kneser sources.  (The set $\{|G,H|:\omega(H)=r\}$ need not be an interval, by Theorem~\ref{thm:valuesets}.)
 Extend Theorem~\ref{thm:cones} to cones $K_s\vee T$ with $r=s+1$; the smallest genuine example for
 $r=3$, $K_2\vee C_5$, has this shape.
 
@@ -3400,6 +3644,10 @@ gaps of Table~\ref{tab:sdp} for Kneser graphs, $\mathrm{Clebsch}\to K_3$ and $K_
 \item \textbf{Projective quadrangulations.}  Is there a min-max formula for $|G,C_5|$ in
 Section~\ref{sec:projective}?  It can exceed both $3$ and the least number of edges meeting all triangles while
 staying below $|G,K_2|$.  How large can $|G,C_5|-|G,P|$ be?
+
+\item \textbf{Inequalities between targets.}  Does $\kappa(H,K)\ge\nu(H)/\nu(K)$ hold for every parameter $\nu$ that is monotone under homomorphisms, additive under joins, multiplicative
+under the complement of the strong product of the complements, and equal to $n$ on $K_n$?  Theorem~\ref{thm:threebounds} proves it for $\bar\vartheta$ and $\chi_f$.  Is $\kappa(H,K)$ always rational?  What is the constant $C(H)$ after
+Theorem~\ref{thm:chromatic_lower}; is $C(C_5)=2$?  Which inequalities link four or more terms of the sequence $|G,K_r|$?
 
 \end{enumerate}
 
@@ -3670,6 +3918,21 @@ M.~Wrochna, Square-free graphs are multiplicative, \emph{J. Combin. Theory Ser. 
 \bibitem{devosetal2005}
 M.~DeVos, L.~Goddyn, B.~Mohar, D.~Vertigan and X.~Zhu, Coloring-flow duality of embedded graphs,
 \emph{Trans. Amer. Math. Soc.} 357 (2005) 3993--4016.
+
+\bibitem{babsonkozlov2006}
+E.~Babson and D.~N.~Kozlov, Complexes of graph homomorphisms,
+\emph{Israel J. Math.} 152 (2006) 285--312.
+
+\bibitem{lovasz1979}
+L.~Lov\'asz, On the Shannon capacity of a graph,
+\emph{IEEE Trans. Inform. Theory} 25 (1979) 1--7.
+
+\bibitem{kunzingersamann2018}
+M.~Kunzinger and C.~S\"amann, Lorentzian length spaces,
+\emph{Ann. Global Anal. Geom.} 54 (2018) 399--447.
+
+\bibitem{alipourgohari2023}
+S.~Alipour and A.~Gohari, Relative fractional independence number and its applications, arXiv:2307.06155 (2023).
 
 \end{thebibliography}
 

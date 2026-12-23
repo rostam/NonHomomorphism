@@ -1,0 +1,36 @@
+    K2->K3     kappa 0.7500  best ratio among the 1276 cores 0.5833  strict True
+    K2->K4     kappa 0.5000  best ratio among the 1276 cores 0.3750  strict True
+    K2->C5     kappa 1.0000  best ratio among the 1276 cores 1.0000  strict False
+    K2->K5     kappa 0.4167  best ratio among the 1276 cores 0.2500  strict True
+    K2->W5     kappa 0.7500  best ratio among the 1276 cores 0.5833  strict True
+    K2->K6     kappa 0.3333  best ratio among the 1276 cores 0.1875  strict True
+    K2->C7     kappa 1.0000  best ratio among the 1276 cores 1.0000  strict False
+    K3->K4     kappa 0.8333  best ratio among the 1276 cores 0.6667  strict True
+    K3->K5     kappa 0.6667  best ratio among the 1276 cores 0.4444  strict True
+    K3->W5     kappa 1.0000  best ratio among the 1276 cores 1.0000  strict False
+    K3->K6     kappa 0.5000  best ratio among the 1276 cores 0.3333  strict True
+    K4->K5     kappa 0.8750  best ratio among the 1276 cores 0.7500  strict True
+    K4->K6     kappa 0.7500  best ratio among the 1276 cores 0.5000  strict True
+    C5->K3     kappa 0.9000  best ratio among the 1276 cores 0.7500  strict True
+    C5->K4     kappa 0.7000  best ratio among the 1276 cores 0.3750  strict True
+    C5->K5     kappa 0.5000  best ratio among the 1276 cores 0.2500  strict True
+    C5->W5     kappa 0.8000  best ratio among the 1276 cores 0.5833  strict True
+    C5->K6     kappa 0.4333  best ratio among the 1276 cores 0.1875  strict True
+    K5->K6     kappa 0.9000  best ratio among the 1276 cores 0.7500  strict True
+    W5->K4     kappa 1.0000  best ratio among the 1276 cores 1.0000  strict False
+    W5->K5     kappa 0.7857  best ratio among the 1276 cores 0.4444  strict True
+    W5->K6     kappa 0.6429  best ratio among the 1276 cores 0.3333  strict True
+    C7->K3     kappa 0.8571  best ratio among the 1276 cores 0.5833  strict True
+    C7->K4     kappa 0.6429  best ratio among the 1276 cores 0.3750  strict True
+    C7->C5     kappa 1.0000  best ratio among the 1276 cores 1.0000  strict False
+    C7->K5     kappa 0.4762  best ratio among the 1276 cores 0.2500  strict True
+    C7->W5     kappa 0.7857  best ratio among the 1276 cores 0.5833  strict True
+    C7->K6     kappa 0.4048  best ratio among the 1276 cores 0.1875  strict True
+28 pairs: inequality and dichotomy hold
+r=2: wanted [0, 1], found [0, 1] over 17 targets
+r=2: wanted [1, 3, 4], found [1, 3, 4] over 17 targets
+r=2: wanted [0, 2, 3], found [0, 2, 3] over 17 targets
+r=2: wanted [2, 5], found [2, 5] over 17 targets
+r=3: wanted [0, 1], found [0, 1] over 12 targets
+r=3: wanted [1, 2], found [1, 2] over 12 targets
+r=3: wanted [0, 1, 2], found [0, 1, 2] over 12 targets
