@@ -1,0 +1,43 @@
+  heur  0.00000 <= rho <= 0.17143
+  heur  0.00000 <= rho <= 0.14026
+  heur  0.00000 <= rho <= 0.13827
+  heur  0.00000 <= rho <= 0.13806
+  heur  0.00000 <= rho <= 0.13790
+  heur  0.00000 <= rho <= 0.13293
+  heur  0.00000 <= rho <= 0.12928
+  heur  0.00000 <= rho <= 0.12875
+  heur  0.00000 <= rho <= 0.12789
+  heur  0.00000 <= rho <= 0.12672
+  heur  0.00000 <= rho <= 0.12485
+  heur  0.00000 <= rho <= 0.12314
+  heur  0.00000 <= rho <= 0.12303
+  heur  0.00000 <= rho <= 0.12302
+  heur  0.00000 <= rho <= 0.12298
+  price 0.00000 <= rho <= 0.12297   (column found, B&B 1910 nodes, 0.0s)
+  heur  0.00000 <= rho <= 0.11978
+  heur  0.00000 <= rho <= 0.11678
+  heur  0.00000 <= rho <= 0.11638
+  heur  0.00000 <= rho <= 0.11593
+  heur  0.00000 <= rho <= 0.11443
+  heur  0.00000 <= rho <= 0.11409
+  heur  0.00000 <= rho <= 0.11372
+  heur  0.00000 <= rho <= 0.11363
+  price 0.00000 <= rho <= 0.11347   (column found, B&B 451 nodes, 0.0s)
+  heur  0.00000 <= rho <= 0.11158
+  heur  0.00000 <= rho <= 0.11107
+  price 0.00000 <= rho <= 0.11047   (column found, B&B 1078 nodes, 0.0s)
+  heur  0.00000 <= rho <= 0.11036
+  price 0.00000 <= rho <= 0.10995   (column found, B&B 1043 nodes, 0.0s)
+  heur  0.00000 <= rho <= 0.10990
+  heur  0.00000 <= rho <= 0.10988
+  price 0.00000 <= rho <= 0.10968   (column found, B&B 1162 nodes, 0.0s)
+  heur  0.00000 <= rho <= 0.10955
+  price 0.00000 <= rho <= 0.10857   (column found, B&B 1586 nodes, 0.0s)
+  price 0.00000 <= rho <= 0.10854   (column found, B&B 1985 nodes, 0.0s)
+  heur  0.00000 <= rho <= 0.10853
+  price 0.00000 <= rho <= 0.10696   (column found, B&B 5351 nodes, 0.0s)
+  heur  0.00000 <= rho <= 0.10643
+  price 0.00000 <= rho <= 0.10331   (column found, B&B 1266025224 nodes, 932.5s)
+  heur  0.00000 <= rho <= 0.10330
+  exact 0.10307 <= rho <= 0.10307   (proved optimal, B&B 10463395102 nodes, 20023.1s)
+i=6: 0.103072 <= d(K_35/12, K_17/6) <= 0.103072  ~151/1465

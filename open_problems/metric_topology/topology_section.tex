@@ -1,0 +1,226 @@
+% ─────────────────────────────────────────────────────────────────────────────
+\section{The Topology of the Ratio Metric}
+\label{sec:topology}
+% ─────────────────────────────────────────────────────────────────────────────
+
+This section studies the metric space of homomorphism classes with the metric $d$ of
+Theorem~\ref{thm:ratio_metric}.  Section~\ref{sec:ratio} showed that it is not complete.  We show
+that its completion is not compact, that a class is approached only from above in the homomorphism
+order, and that along the circular cliques the metric is continuous from the right and jumps on
+the left of every rational.  The computations quoted here are in
+\texttt{open\_problems/metric\_topology}; they use an exact solver for $\rho$ (column generation
+with a branch-and-bound oracle).  The values for circular cliques agree with those computed by
+Engstr\"om, F\"arnqvist, Jonsson and Thapper~\cite{efjt2009}.
+
+Two facts are used repeatedly.  First, $\rho$ is monotone: if $G'\to G$ then
+$\rho(G',H)\le\rho(G,H)$, and if $H\to H'$ then $\rho(G,H')\le\rho(G,H)$, by
+Theorem~\ref{thm:ratio}(1),(2).  Second, $\rho(A\sqcup B,H)=\max(\rho(A,H),\rho(B,H))$, because
+$|\cdot|_w$ is additive over components.
+
+\subsection{Balls, limit points and the point $K_\infty$}
+
+\begin{theorem}[balls are up-cones]
+\label{thm:upcone}
+If $G$ has an edge and $G\not\to H$, then $d(G,H)\ge 1/|E(G)|$.  Hence the ball of radius
+$1/|E(G)|$ about $G$ lies in $\{H: G\to H\}$, every up-set of the homomorphism order is open, and
+every sequence converging to $G$ eventually lies above $G$.
+\end{theorem}
+
+\begin{proof}
+$d(G,H)\ge 1-s(G,H)=\rho(G,H)\ge|G,H|/|E(G)|\ge 1/|E(G)|$, by Theorem~\ref{thm:ratio}(3).
+\end{proof}
+
+So a class is never a limit of classes below it, or of classes incomparable to it.  In particular
+there is no metric form of Welzl's density theorem near the top of an interval: if $G<K<H$ then
+$d(K,H)\ge1/|E(H)|$.
+
+\begin{theorem}[the point $K_\infty$]
+\label{thm:Kinfty}
+The complete graphs form a Cauchy sequence.  Its limit $K_\infty$ in the completion satisfies
+$d(K_\infty,G)=1/\omega(G)$ for every graph $G$.  Consequently the space is totally bounded if and
+only if, for every $R$, the classes of clique number at most $R$ form a totally bounded set.
+\end{theorem}
+
+\begin{proof}
+For $n\ge\chi(G)$ we have $G\to K_n$, so $d(K_n,G)=\rho(K_n,G)$.  By Theorem~\ref{thm:Kn_clique}
+and Theorem~\ref{thm:ratio}(3) for the edge-transitive $K_n$, this is $1-t(n,\omega(G))/\binom n2$,
+which tends to $1/\omega(G)$.  So the ball of radius $\varepsilon$ about $K_\infty$ contains every
+class of clique number greater than $1/\varepsilon$.  A space is totally bounded if and only if
+its completion is, so a finite $\varepsilon$-net of the classes with $\omega\le1/\varepsilon$,
+together with $K_\infty$, gives a finite $\varepsilon$-net of the completion.
+\end{proof}
+
+\subsection{The circular line}
+
+For $p/q\ge 2$ in lowest terms let $K_{p/q}$ be the circular clique on $\mathbb Z_p$ with
+$i\sim j$ if and only if $q\le|i-j|_p\le p-q$.  Then $K_{p/q}\to K_{r/s}$ if and only if
+$p/q\le r/s$.  These classes are pairwise distinct, and they include the complete graphs $K_n=K_{n/1}$
+and the odd cycles $C_{2k+1}=K_{(2k+1)/k}$.
+
+\begin{theorem}[rotated floor maps]
+\label{thm:floor}
+If $2\le r/s\le p/q$, both in lowest terms, then $\rho(K_{p/q},K_{r/s})\le s-rq/p$.
+\end{theorem}
+
+\begin{proof}
+For $c\in\mathbb Z_p$ chosen uniformly let $f_c(i)=\lfloor (i+c)r/p\rfloor\bmod r$.  Take an edge
+$\{i,i+\delta\}$ with $q\le\delta\le p/2$, and let $D=f_c(i+\delta)-f_c(i)\bmod r$.  Then
+$D\in\{\lfloor\delta r/p\rfloor,\lceil\delta r/p\rceil\}$, and $D=\lceil\delta r/p\rceil$ for
+exactly $(\delta r\bmod p)$ values of $c$.  Since $D\le\lceil r/2\rceil\le r-s$, the edge is
+broken exactly when $D<s$.  So it is broken with probability $\max(0,s-\delta r/p)\le s-qr/p$, and
+this distribution on maps keeps the fraction $1-(s-rq/p)$ of every weighting in expectation.
+\end{proof}
+
+The bound is exact for rotated floor maps; this was checked by computer on all $15\,126$ pairs with
+$p\le39$.  Consequently $x\mapsto K_x$ is continuous from the right at every rational $t$:
+$d(K_x,K_t)\le s_t(1-t/x)\to0$ as $x\downarrow t$, where $s_t$ is the denominator of $t$.
+
+\begin{theorem}[Farey staircase]
+\label{thm:farey}
+Let $G$ have $n$ vertices, and let $a/b<a'/b'$ be consecutive among the fractions $\ge 2$ whose
+numerator, in lowest terms, is at most $n$.  Then $|G,K_x|_w=|G,K_{a/b}|_w$ for every weighting
+$w$ and every rational $x\in[a/b,a'/b')$.  In particular, let $c=p/q>2$ and let $c_L=r_L/s_L$ be
+the largest fraction $\ge2$ smaller than $c$ with numerator at most $p$.  Then
+\[
+  d(K_x,K_c)=\rho(K_c,K_{c_L})\quad\text{for all }x\in[c_L,c),\qquad
+  \frac1{|E(K_c)|}\le\rho(K_c,K_{c_L})\le\frac1p.
+\]
+\end{theorem}
+
+\begin{proof}
+A subgraph $G'$ of $G$ with an edge maps to $K_x$ if and only if $\chi_c(G')\le x$.  By Vince's
+theorem $\chi_c(G')$ is a fraction with numerator at most $|V(G')|\le n$~\cite{vince1988}.  So
+$\chi_c(G')\le x<a'/b'$ forces $\chi_c(G')\le a/b$, and the deletion sets that work for $K_x$ are
+those that work for $K_{a/b}$.  For the second part, take $G=K_c$; then $K_x\to K_c$, so
+$d(K_x,K_c)=\rho(K_c,K_x)$, which is constant on $[c_L,c)$.  Under $x\mapsto1/x$ the fractions with
+numerator at most $p$ become the Farey sequence of order $p$, whose neighbours satisfy
+$ps_L-qr_L=1$.  The upper bound is then Theorem~\ref{thm:floor}, and the lower bound is
+Theorem~\ref{thm:upcone}.
+\end{proof}
+
+So the circular line jumps on the left of every rational, by exactly $\rho(K_c,K_{c_L})$.  The
+computed jumps are $1/3$ at $3$, $1/5$ at $5/2$, $3/28$ at $8/3$ and $1/6$ at $4$.
+Theorem~\ref{thm:farey} contains the constancy statements of~\cite{efjt2009} for
+$2\le p/q\le3$.
+
+\begin{theorem}[irrational points]
+\label{thm:irrational}
+Let $\alpha>2$ be irrational, with continued-fraction convergents $p_k/q_k$.  Then
+$(K_{p_k/q_k})_k$ is a Cauchy sequence, with
+$d(K_{p_k/q_k},K_{p_{k+1}/q_{k+1}})\le1/(2q_k)$.  Its limit $K_\alpha$ is not the class of a
+finite graph.  The map $\alpha\mapsto K_\alpha$ is injective and continuous on the irrationals.
+\end{theorem}
+
+\begin{proof}
+Consecutive convergents differ by $1/(q_kq_{k+1})$ and lie on opposite sides of $\alpha$.  Apply
+Theorem~\ref{thm:floor} with the smaller one as target; its denominator is at most $q_{k+1}$, so
+the distance is at most $q_{k+1}\cdot\frac{1}{q_kq_{k+1}}\cdot\frac12$.  The $q_k$ grow at least
+as fast as the Fibonacci numbers, so the bounds are summable.
+
+Suppose $d(K_\alpha,G)=0$ for a finite graph $G$.  By Theorem~\ref{thm:upcone},
+$G\to K_{p_k/q_k}$ for all large $k$.  The even convergents lie below $\alpha$, so
+$\chi_c(G)<\alpha$.  Choose a rational $z\in(\chi_c(G),\alpha)$.  For large $k$ we have
+$K_z\to K_{p_k/q_k}$ and $K_z\not\to G$, so by monotonicity and Theorem~\ref{thm:upcone}
+$d(K_{p_k/q_k},G)\ge\rho(K_{p_k/q_k},G)\ge\rho(K_z,G)\ge1/|E(K_z)|$.  This contradicts
+$d(K_\alpha,G)=0$.  For $\alpha<\beta$, the same argument with a rational $z\in(\alpha,\beta)$ gives
+$d(K_\alpha,K_\beta)\ge1/|E(K_z)|$.  If $\alpha$ and $\beta$ have the same first $n$ partial
+quotients, they share the convergents up to index $n-1$, so $d(K_\alpha,K_\beta)$ is at most the
+sum of the two tails from that index, which tends to $0$.
+\end{proof}
+
+Thus the completion contains a continuous injective image of the irrationals of $(2,\infty)$.  At a
+rational $c$ the circular cliques converge from the right.  Whether they converge from the left is
+the subject of Conjecture~\ref{conj:circular}.
+
+\begin{theorem}[limit points]
+\label{thm:limitpoints}
+Let $G$ have an edge, and suppose that $a/b=\max\{x:K_x\to G\}$ exists.  For rational $x>a/b$ the
+classes $G\sqcup K_x$ are pairwise distinct and strictly above $G$, and
+$d(G,G\sqcup K_x)=\rho(K_x,G)\le b-a/x$, which tends to $0$ as $x\downarrow a/b$.  So $G$ is a limit
+point, approached from above.
+\end{theorem}
+
+\begin{proof}
+$G\to G\sqcup K_x$, so $d(G,G\sqcup K_x)=\rho(G\sqcup K_x,G)=\max(\rho(G,G),\rho(K_x,G))$.  Since
+$K_{a/b}\to G$, monotonicity and Theorem~\ref{thm:floor} give
+$\rho(K_x,G)\le\rho(K_x,K_{a/b})\le b-a/x$.  As $K_x$ is connected and $K_x\not\to G$, we have
+$G\sqcup K_x\to G\sqcup K_{x'}$ if and only if $x\le x'$, and $G\sqcup K_x\not\to G$.
+\end{proof}
+
+\subsection{Non-compactness}
+
+\begin{theorem}[spectral Motzkin--Straus bound]
+\label{thm:spectralMS}
+Let $G$ be $d$-regular on $N$ vertices, with every adjacency eigenvalue other than $d$ of absolute
+value at most $\lambda$.  Then for every graph $H$ on $k$ vertices,
+\[
+  s(G,H)\le 1-\frac1{\omega(H)}+\frac{\lambda k}{d}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $f\colon V(G)\to V(H)$ have fibres $A_t$, with $|A_t|=p_tN$.  The edges kept by $f$ are those
+between $A_t$ and $A_u$ for $tu\in E(H)$.  By the expander mixing lemma~\cite{alonchung1988},
+$e(A_t,A_u)\le dNp_tp_u+\lambda N\sqrt{p_tp_u}$.  Dividing the sum over $tu\in E(H)$ by
+$|E(G)|=dN/2$, the kept fraction is at most
+$2\sum_{tu\in E(H)}p_tp_u+\frac{2\lambda}d\sum_{tu\in E(H)}\sqrt{p_tp_u}$.  The first term is at most
+$1-1/\omega(H)$ by the Motzkin--Straus theorem~\cite{motzkinstraus1965}.  The second is at most
+$\lambda k/d$, since $\sum_{t<u}\sqrt{p_tp_u}\le\frac12\big(\sum_t\sqrt{p_t}\big)^2\le k/2$.  The
+bound holds for the unit weighting, and therefore for $s(G,H)$.
+\end{proof}
+
+So expanders of large degree look like $K_\infty$ from the source side: $s(G,H)\to1-1/\omega(H)$,
+which is $s(K_n,H)$ in the limit $n\to\infty$.
+
+\begin{theorem}[non-compactness]
+\label{thm:noncompact}
+There are triangle-free graphs $G_1,G_2,\dots$ and degrees $d_l\to\infty$ such that
+$d(G_l,G_m)\ge\frac34-8/\sqrt{d_l}$ for all $l<m$.  Hence the metric space of homomorphism classes is
+not totally bounded, and its completion is not compact.  Moreover, over pairs of graphs with an
+edge, $\sup d(G,H)=\frac34$, and the supremum is not attained.
+\end{theorem}
+
+\begin{proof}
+Take $d_m$-regular Ramanujan graphs $G_m$, that is, with $\lambda\le2\sqrt{d_m-1}$; they are not
+bipartite.  Choose them inductively so that $d_m\ge|V(G_l)|^2d_l$ and so that the odd girth of $G_m$
+exceeds $|V(G_l)|$, for every $l<m$.  The graphs $X^{p,q}$ of Lubotzky, Phillips and
+Sarnak~\cite{lps1988} with Legendre symbol $(\frac pq)=1$ qualify: they are $(p+1)$-regular and
+non-bipartite, and their girth tends to infinity with $q$ for fixed $p$.  Alternatively, a random
+$d$-regular graph is nearly Ramanujan with high probability~\cite{friedman2008}, and it has no short
+cycles with probability bounded away from $0$.  Fix $l<m$.
+\begin{itemize}
+\item Theorem~\ref{thm:spectralMS} with $\omega(G_l)=2$ gives
+$s(G_m,G_l)\le\frac12+2|V(G_l)|/\sqrt{d_m}\le\frac12+2/\sqrt{d_l}$.
+\item Under any map $V(G_l)\to V(G_m)$, the kept subgraph of $G_l$ maps to $G_m$.  An odd cycle in
+it would be mapped to an odd closed walk of length at most $|V(G_l)|$, which contains an odd cycle of
+$G_m$ of at most that length.  This is impossible, so the kept subgraph is bipartite.  Hence
+$s(G_l,G_m)=s(G_l,K_2)$, and this is at most $\frac12+4/\sqrt{d_l}$ by Theorem~\ref{thm:spectralMS}
+with $H=K_2$.
+\end{itemize}
+So $d(G_l,G_m)\ge1-\big(\frac12+4/\sqrt{d_l}\big)^2\ge\frac34-8/\sqrt{d_l}$.
+
+Now let $G$ and $H$ have an edge.  Then $s(G,H)\ge s(G,K_2)$, since $K_2\to H$.  Here $s(G,K_2)$ is
+the minimum, over the compact set of weightings of total weight $1$, of the largest weight of a cut.
+For each weighting the cuts have average weight $\frac12$ and the empty cut has weight $0$, so some
+cut has weight more than $\frac12$.  Hence $s(G,K_2)>\frac12$, and likewise $s(H,G)>\frac12$, so
+$d(G,H)<\frac34$.
+\end{proof}
+
+By Theorem~\ref{thm:Kinfty} the triangle-free classes are the first place where total boundedness
+could fail, and Theorem~\ref{thm:noncompact} shows that it already fails there.  The graphs $G_m$ are
+far apart in both directions.  The next conjecture asks for the same phenomenon among circular
+cliques, where the source and the target are close in the homomorphism order.
+
+\begin{conjecture}[non-compactness along the circular line]
+\label{conj:circular}
+Let $x_k=(3k-1)/k$.  Then $\inf_i d(K_{x_{2i}},K_{x_i})>0$.
+\end{conjecture}
+
+By monotonicity, $d(K_{x_j},K_{x_i})\ge d(K_{x_{2i}},K_{x_i})$ for $j\ge2i$, so the conjecture would
+make $\{K_{x_{2^m}}\}$ an infinite separated family, and the sequence $(K_{x_k})$ would have no
+Cauchy subsequence.  The exact values for $i=1,\dots,5$ are
+$\frac15,\frac3{22},\frac{27}{221},\frac{112}{989},\frac{259}{2411}$, and the value at $i=6$ is at most
+$0.1031$.  The successive differences shrink by a factor of about $0.65$, which suggests a limit near
+$0.09$.  The upper bound of Theorem~\ref{thm:floor} is $i/(6i-1)$.  An optimal weighting puts about
+two thirds of its weight on the shortest edges, and an optimal distribution mixes the rotated floor
+map with maps that wrap the source around the target twice.

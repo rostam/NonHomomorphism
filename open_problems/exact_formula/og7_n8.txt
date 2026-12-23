@@ -1,0 +1,2 @@
+../../SourceCode/n8.g6 {'tot': 11117, 'turan2': 10163, 'c5det': 11102, 'c5only': 939, 'c7det': 11117, 'c7tot': 11117}
+ smallest C5-determined but not 2-Turan: [('G?AEBw', 8, 0, 0, 1), ('G?AFAw', 8, 0, 0, 1), ('G?BD@w', 8, 0, 0, 1), ('G?BD`W', 8, 0, 0, 1), ('G?`DBo', 8, 0, 0, 1)]

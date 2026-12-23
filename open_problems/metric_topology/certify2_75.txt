@@ -1,0 +1,7 @@
+  column (loss 0.07144 < 0.09678), t=0.12903, 924 nodes
+  column (loss 0.05945 < 0.08971), t=0.11961, 931 nodes
+  column (loss 0.08453 < 0.08532), t=0.11376, 1596 nodes
+  column (loss 0.08368 < 0.08454), t=0.11273, 11082436 nodes
+  column (loss 0.08065 < 0.08068), t=0.10758, 141846 nodes
+  column (loss 0.07928 < 0.08053), t=0.10737, 962896570 nodes
+  column (loss 0.07986 < 0.08036), t=0.10715, 2006 nodes
