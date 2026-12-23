@@ -224,6 +224,7 @@ graph $G'$ with $G'\to H$.  In particular $|G,H|=0$ if and only if $G\to H$.
 \end{definition}
 
 \begin{remark}[Complexity]
+\label{rem:complexity}
 For fixed $H$, deciding $|G,H|\le k$ is \textsc{Edge Deletion-$H$-Colouring},
 studied by Foucaud, Hocquard, Lajou, Mitsou and Pierron~\cite{foucaud2019}.  The
 case $k=0$ is \textsc{$H$-Colouring}.  So by the Hell--Ne\v{s}et\v{r}il
@@ -2651,6 +2652,62 @@ $w(E(G))/|E(G)|$, so $|G,H|_w\le\frac{w(E(G))}{|E(G)|}\,|G,H|$.
 Corollary~\ref{cor:wcarry}(3).
 \end{proof}
 
+Part (3) is the case of one edge orbit of the following reduction, which holds for every group of
+automorphisms.  For a map $f\colon V(G)\to V(H)$ say that $f$ \emph{breaks} an edge $uv$ of $G$ if
+$f(u)f(v)\notin E(H)$.  A set $S$ of edges with $G-S\to H$ contains every edge broken by the map,
+so $|G,H|_w$ is the minimum over all maps $f$ of the weight of the edges that $f$ breaks.
+
+\begin{proposition}[symmetry reduction]
+\label{prop:orbits}
+Let $G$ have an edge, let $\Gamma$ be a group of automorphisms of $G$, and let $O_1,\dots,O_k$ be
+the orbits of $\Gamma$ on $E(G)$.  For a map $f\colon V(G)\to V(H)$ let $b_i(f)$ be the number of
+edges of $O_i$ that $f$ breaks.  Then
+\[
+  \rho(G,H)=\max_{t}\ \min_{f}\ \sum_{i=1}^k t_i\,\frac{b_i(f)}{|O_i|}
+  =\min_{\pi}\ \max_{1\le i\le k}\ \frac{\mathbb E_{f\sim\pi}\,b_i(f)}{|O_i|},
+\]
+where $t$ runs over the probability vectors in $\mathbb R^k$ and $\pi$ over the probability
+distributions on the maps $V(G)\to V(H)$.  In particular, for every distribution $\pi$ on maps,
+$\rho(G,H)$ is at most the largest probability with which a single edge is broken.
+\end{proposition}
+
+\begin{proof}
+As in the proof of Theorem~\ref{thm:ratio}(3), $w\mapsto|G,H|_w$ is concave and
+$\Gamma$-invariant, so averaging $w$ over $\Gamma$ does not decrease $|G,H|_w$ and keeps
+$w(E(G))$.  So the maximum defining $\rho$ is attained at a $\Gamma$-invariant $w$ with
+$w(E(G))=1$, that is, at $w=\sum_it_i\mathbf 1_{O_i}/|O_i|$ for a probability vector $t$.  For
+this $w$ the weight broken by $f$ is $\sum_it_ib_i(f)/|O_i|$, which gives the first equality.  The
+second is von Neumann's minimax theorem for the finite game in which one player picks an orbit
+and the other a map.  The last claim is the case of the trivial group, where the orbits are single
+edges.
+\end{proof}
+
+So $\rho(G,H)$ is the value of a linear program with $k+1$ variables, and only the vectors
+$(b_1(f),\dots,b_k(f))$ that are minimal in the componentwise order (Pareto-minimal) give
+constraints.  The orbits can be computed in polynomial time
+from generators of $\mathrm{Aut}(G)$, and the isomorphism algorithms discussed after
+Theorem~\ref{thm:upcone} return such generators.  The exact solver for $\rho$ used in
+Section~\ref{sec:topology} works with these orbits.
+
+The proposition gives exact values for graphs that are not edge-transitive.  Take the odd wheel
+$W_{2k+2}$, $k\ge1$: a hub joined to the vertices of $C_{2k+1}$, with $m=2k+1$ spokes and $m$
+rim edges.  Its chromatic number is $4$, so the bound $\rho\ge|G,H|/|E(G)|$ gives
+$\rho(W_{2k+2},K_3)\ge\frac1{2m}$.  One map to $K_3$ breaks a single rim edge and another a single
+spoke.  Colour the hub $3$.  For the first, colour the rim $1,2,1,2,\dots,1,2,1$ around the
+cycle, so that only the edge between the first and last rim vertex is monochromatic.  For the
+second, colour one rim vertex $3$ and the remaining path of $m-1$ rim vertices $1,2,\dots,1,2$, so
+that only the spoke to that vertex is broken.  Rotating
+these at random and choosing each with probability $\frac12$ breaks every edge with probability
+$\frac1{2m}$, so by Proposition~\ref{prop:orbits}
+\[
+  \rho(W_{2k+2},K_3)=\frac1{2(2k+1)}.
+\]
+Here the unit weighting is optimal, but for $K_2$ it is not.  $W_{2k+2}$ contains $K_3$ and maps to $K_4$, so
+$\frac13=\rho(K_3,K_2)\le\rho(W_{2k+2},K_2)\le\rho(K_4,K_2)=\frac13$, by restricting weightings
+to the triangle and by Theorem~\ref{thm:ratio}(2).  But $|W_6,K_2|/|E(W_6)|=\frac3{10}$ and
+$|W_8,K_2|/|E(W_8)|=\frac27$.  The values for $W_6$ and $W_8$ were also computed from the
+Pareto-minimal orbit vectors.
+
 \begin{theorem}
 \label{thm:ratio_metric}
 The function
@@ -2741,6 +2798,23 @@ $d(G,H)\ge 1-s(G,H)=\rho(G,H)\ge|G,H|/|E(G)|\ge 1/|E(G)|$, by Theorem~\ref{thm:r
 So a class is never a limit of classes below it, or of classes incomparable to it.  In particular
 there is no metric form of Welzl's density theorem near the top of an interval: if $G<K<H$ then
 $d(K,H)\ge1/|E(H)|$.
+
+\begin{remark}[deciding whether two graphs are one point]
+\label{rem:iso}
+Two graphs are the same point of the space if and only if their cores are isomorphic.  For
+arbitrary inputs this is hard to decide.  If $G$ contains a triangle, then $d(G,K_3)=0$ exactly
+when $G$ is $3$-colourable.  Otherwise $d(G,K_3)\ge1/|E(G)|$ by Theorem~\ref{thm:upcone}.  So
+deciding $d(G,H)=0$ is NP-hard, and so is approximating $d(G,H)$ within an additive error
+$1/(2|E(G)|)$.  Deciding whether a graph is a core is coNP-complete~\cite{hn1992}.  For two inputs
+already known to be cores, the question is graph isomorphism.  Babai's algorithm~\cite{babai2016}
+decides it in quasipolynomial time.  Hajiaghayi and JafariRaviz~\cite{hj2026} announce a
+deterministic $n^{O(\log d)}$ algorithm for graphs of maximum degree $d$, so $n^{O(\log n)}$ in
+general.  Its Turing-machine statement is formalized in Lean on top of a formalization of the
+classification of finite simple groups.  We have read the statement file of that formalization,
+and its own sources contain no \texttt{sorry} and no new axioms.  We have not built it, and
+nothing in this paper depends on it.  So the hardness of deciding $d(G,H)=0$ lies in finding the
+cores.  Once they are known, what remains is an isomorphism test.
+\end{remark}
 
 \begin{theorem}[the point $K_\infty$]
 \label{thm:Kinfty}
@@ -3548,7 +3622,11 @@ In Section~\ref{sec:weighted} only Theorem~\ref{thm:wpacking},
 Proposition~\ref{prop:soft}(2) and the parts of Section~\ref{sec:ratio} named
 there are formalized; Corollary~\ref{cor:wcarry},
 Theorem~\ref{thm:wblowup}, Proposition~\ref{prop:signed}, the other parts of
-Proposition~\ref{prop:soft} and Table~\ref{tab:soft} are not.  Sections~\ref{sec:ranges}--\ref{sec:sdp} are not formalized.  In Section~\ref{sec:projective} only the
+Proposition~\ref{prop:soft} and Table~\ref{tab:soft} are not, and neither are
+Proposition~\ref{prop:orbits} and the values for wheels after it.  The complexity statements of
+Remarks~\ref{rem:complexity} and~\ref{rem:iso} are not formalized.  They would need polynomial-time
+reductions.  The statement file of~\cite{hj2026} shows that running times can be stated with
+Mathlib's Turing machines.  Sections~\ref{sec:ranges}--\ref{sec:sdp} are not formalized.  In Section~\ref{sec:projective} only the
 winding obstruction without deletions is formalized: if twice an odd closed walk is homologous to a sum of closed $4$-walks, then
 $|G,H|\ge1$ for every $H$ without $4$-cycles, and similarly for odd cycles.  That projective quadrangulations satisfy this
 hypothesis is formalized only for $K_4$.  In Section~\ref{sec:ratios} four statements are formalized: the upper bound of
@@ -3668,6 +3746,20 @@ A.~Daneshgar and H.~Hajiabolhassan,
 \textit{European Journal of Combinatorics},
 vol.~28, no.~6, pp.~1843--1853, 2007.
 
+\bibitem{babai2016}
+L.~Babai,
+``Graph isomorphism in quasipolynomial time,''
+in \textit{Proceedings of the 48th Annual ACM Symposium on Theory of Computing (STOC 2016)},
+pp.~684--697, 2016.
+\bibitem{hj2026}
+M.~Hajiaghayi and M.~JafariRaviz,
+``Deterministic $n^{O(\log n)}$ graph isomorphism algorithm via inherited decompositions,''
+arXiv:2611.01399, 2026.  Lean formalization:
+\url{https://github.com/mahdi-jfri/GraphIsomorphismLog2}.
+\bibitem{hn1992}
+P.~Hell and J.~Ne\v{s}et\v{r}il,
+``The core of a graph,''
+\textit{Discrete Mathematics} 109 (1992), 117--126.
 \bibitem{hell2004}
 P.~Hell and J.~Ne\v{s}et\v{r}il,
 \textit{Graphs and Homomorphisms},
