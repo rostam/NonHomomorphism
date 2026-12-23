@@ -39,3 +39,5 @@ import NonHom.Blowup
 import NonHom.Soft
 import NonHom.RatioMetric
 import NonHom.LoadLattice
+import NonHom.Topology
+import NonHom.Winding

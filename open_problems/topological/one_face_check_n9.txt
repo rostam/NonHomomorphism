@@ -1,0 +1,6 @@
+bowtie                     lambda=6 oddgirth=3 maps=346 violations=0 |G,H|!=|G,C_g|: 0
+triangle+pendant           lambda=6 oddgirth=3 maps=346 violations=0 |G,H|!=|G,C_g|: 0
+two C5 sharing a vertex    lambda=10 oddgirth=5 maps=346 violations=0 |G,H|!=|G,C_g|: 0
+C5,C5 sharing an edge      lambda=8 oddgirth=5 maps=346 violations=0 |G,H|!=|G,C_g|: 0
+C5,C5 sharing a 2-path     lambda=6 oddgirth=5 maps=346 violations=0 |G,H|!=|G,C_g|: 0
+C5,C7 sharing a vertex     lambda=10 oddgirth=5 maps=346 violations=0 |G,H|!=|G,C_g|: 0

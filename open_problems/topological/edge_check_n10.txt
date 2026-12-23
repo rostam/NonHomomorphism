@@ -1,0 +1,7 @@
+n=4 maps=1 edges=6 inside=0 mismatches=0
+n=5 maps=1 edges=8 inside=2 mismatches=0
+n=6 maps=4 edges=40 inside=12 mismatches=0
+n=7 maps=14 edges=168 inside=70 mismatches=0
+n=8 maps=58 edges=812 inside=380 mismatches=0
+n=9 maps=268 edges=4288 inside=2208 mismatches=0
+n=10 maps=1381 edges=24858 inside=13526 mismatches=0

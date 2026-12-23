@@ -1413,6 +1413,149 @@ fractional triangle packing shows that every triangle-free subgraph misses at le
 edges, which equal $|K(6,2),K_2|$ and $|K(7,2),K_2|$.  Hence $|K(6,2),H|=15$ and $|K(7,2),H|=35$ for
 every triangle-free $H$ with an edge.
 
+\subsection{Quadrangulations of the projective plane}
+\label{sec:projective}
+
+Winding numbers give lower bounds that the relaxation of Section~\ref{sec:sdp} misses.  Let $G$ be a
+simple non-bipartite quadrangulation of the projective plane, for instance $K_4$, an odd wheel or the
+Gr\"otzsch graph.  A cycle of $G$ is contractible if and only if it is even, and $|G,K_2|$ is the
+length of a shortest one-sided cycle in the dual graph.  Youngs~\cite{youngs1996} proved that
+$\chi(G)=4$.  For a graph $H$ let $\lambda(H)$ be the least length of a closed walk of even length in $H$
+that is cyclically non-backtracking (the last step is not the reverse of the first either), so $\lambda(C_{2k+1})=4k+2$, and $\lambda(H)\ge6$ if $H$
+has no $4$-cycle; put $\lambda(H)=\infty$ if there is none.
+
+\begin{theorem}[winding bound]
+\label{thm:winding}
+Let $G$ be a simple non-bipartite quadrangulation of the projective plane.  Then
+\[|G,H|\ge\min\bigl(|G,K_2|,\ \tfrac12\lambda(H)-2\bigr)\]
+for every $H$ with an edge.  In particular $|G,C_{2k+1}|\ge\min(|G,K_2|,2k-1)$, with equality when
+$2k-1\ge|G,K_2|$.
+\end{theorem}
+
+\begin{proof}
+Let $G-S\to H$ with $|S|<|G,K_2|$.  Some component $K$ of $G-S$ is not bipartite.  It contains a
+one-sided cycle, so its faces are open discs.  Let $W$ be an odd cycle of $K$.  Then $W^2$ is a product
+of conjugates of boundary walks of faces of $K$.  If all of these had trivial image in the free group
+$\pi_1(H)$, so would $W^2$ and therefore $W$; but a closed walk with trivial image has even length.  So
+some face of $K$ has a boundary walk of length $\ell\ge\lambda(H)$.  Let its interior contain $q$ faces, $i$
+edges and $j$ vertices of $G$.  Then $q-i+j=1$ and $\ell=4q-2i=4+2i-4j$.  The interior edges not in
+$S$ form a simple bipartite plane graph on the $j$ interior vertices, so there are at most $2j$ of
+them, and $|S|\ge i-2j=(\ell-4)/2$.  The last claim follows from $|G,C_{2k+1}|\le|G,K_2|$.
+\end{proof}
+
+For odd cycles the topological half of this proof is known.  DeVos, Goddyn, Mohar, Vertigan and Zhu~\cite{devosetal2005} proved that a
+non-bipartite graph embedded in the projective plane with all faces of even length at most $r$ has circular chromatic number at least $2+4/(r-2)$.
+A graph that maps to $C_{2k+1}$ has circular chromatic number at most $2+1/k$, so $K$ has a face of length at least $4k+2$.  What we
+add is the count of deleted edges and the extension to other targets.
+
+\begin{theorem}
+\label{thm:projective_k3}
+$|G,K_3|=1$ for every simple non-bipartite quadrangulation $G$ of the projective plane.
+\end{theorem}
+
+\begin{proof}
+The lower bound is Youngs' theorem.  Delete the interiors of contractible $4$-cycles, one at a time,
+until every contractible $4$-cycle is a face, and call the result $G_0$.  Gimbel and
+Thomassen~\cite{gimbelthomassen1997}, see~\cite[Theorem~4]{kralthomas2008}, proved that a graph in the projective plane without
+contractible triangles is $3$-colourable if and only if it contains no non-bipartite quadrangulation of the projective plane.  Let $e$ be
+an edge of $G_0$.  If $G_0-e$ contained such a quadrangulation, then $e$ would lie inside one of its faces, whose boundary would be a
+contractible $4$-cycle of $G_0$ that is not a face.  So $G_0-e$ is $3$-colourable.  We put the
+discs back one at a time.  Let $abcd$ bound such a disc, with sides $A\ni a,c$ and $B\ni b,d$.  If $a$
+and $c$ have the same colour, give it to all of $A$ and give the vertices of $B\setminus\{b,d\}$ any other colour;
+similarly if $b$ and $d$ agree.  Otherwise the colouring is not proper on $abcd$, so we may assume
+$e=ab$, with colours $1,1,2,3$ on $a,b,c,d$.  Colour $A\setminus\{a\}$ with $2$ and
+$B\setminus\{b\}$ with $3$.
+\end{proof}
+
+Since every graph with a triangle receives $K_3$, Theorems~\ref{thm:winding} and~\ref{thm:projective_k3} give
+$|G,H|=1$ for every $H$ that has a triangle and no $4$-cycle.  So $|G,K_3|$ stays at $1$ on this class, although $|G,K_2|$ is unbounded on it: one end of each deleted edge
+gives a set of at most $|G,K_2|$ vertices meeting every odd cycle, and Esperet and
+Stehl\'ik~\cite{esperetstehlik2018} construct such $G$ on $n$ vertices, for infinitely many $n$, in which every such set has at least
+$\sqrt n$ vertices.  For the Gr\"otzsch graph $|G,K_2|=4$, and the two theorems give the lower bounds
+$1$, $3$ and $4$ for the targets $K_3$, $C_5$ and $C_7$.  By Table~\ref{tab:sdp} all three are the exact values;
+the relaxation gives $0$, $2$ and $2$.
+
+The use of $\pi_1(H)$ for targets without $4$-cycles goes back to Wrochna~\cite{wrochna2017}.  We now show that, as long as few edges
+are deleted, only the odd girth of the target matters.  The tool is a form of colouring-flow duality.  In~\cite{devosetal2005} it gives
+homomorphisms, up to an error $\varepsilon$, for embeddings of large edge-width; here one face carries all the winding and there is no error term.
+Let $\sigma$ be the antipodal map of the sphere.
+
+\begin{lemma}
+\label{lem:one_face}
+Let $K$ be a connected non-bipartite graph embedded in the projective plane so that every face is an open disc with a boundary walk of
+even length.  Let $F$ be a face, and let $F_1$ and $F_2=\sigma F_1$ be its lifts to the sphere.  Let $k\ge1$.  If every cycle of the lifted
+graph $\tilde K$ that separates $F_1$ from $F_2$ has length at least $4k+2$, then $K\to C_{2k+1}$.
+\end{lemma}
+
+\begin{proof}
+Let $W$ be an odd cycle of $K$.
+
+\emph{Step 1.}  The dual graph of $\tilde K$ has $4k+2$ edge-disjoint paths from $F_1$ to $F_2$.  Otherwise fewer than $4k+2$ edges separate
+$F_1$ from $F_2$ in the dual.  The primal edges of such a cut form a graph with even degrees, and one of the cycles in it
+separates $F_1$ from $F_2$ and is too short.
+
+\emph{Step 2.}  Direct these paths from $F_1$ to $F_2$.  The remaining dual edges form a graph with even degrees; direct them along
+closed trails.  Reading a dual arc as a direction of the edge it crosses gives an antisymmetric function $f=\pm1$ on the
+directed edges of $\tilde K$, whose counterclockwise sum is $4k+2$ around $F_1$, $-(4k+2)$ around $F_2$ and $0$ around all other faces.  As $\sigma$
+reverses orientation and exchanges $F_1$ and $F_2$, the function $f\circ\sigma$ has the same sums, and so has $g=\frac12(f+f\circ\sigma)$.  It
+has values in $\{0,\pm1\}$ and is invariant, so it is defined on $K$.  The lift of $W$ is a simple closed curve invariant under $\sigma$.  By
+Brouwer's theorem $\sigma$ exchanges its two sides, so it separates $F_1$ from $F_2$, and the sum $g(W)$ of $g$ along $W$
+satisfies $2g(W)=\pm(4k+2)$.
+
+\emph{Step 3.}  Let $Z$ be the set of edges of $K$ where $g=0$.  All face sums of $g$ and all face lengths are even, and $g(W)$ and $|W|$ are
+odd.  So $Z$ has an even number of edges on every face, counted along the boundary walk, and on $W$.  Hence the dual edges of $Z$ form a graph with even
+degrees, and an even number of its components have an Eulerian circuit that crosses $W$ an odd number of times.  Such circuits are one-sided, and two
+one-sided closed curves in the projective plane always meet, whereas distinct components are disjoint.  So there is no such component, and
+each Eulerian circuit $T$ lifts to two closed trails $\tilde T$ and $\sigma\tilde T$.  Direct $\tilde T$, read off values $\pm1$ on the edges it
+crosses, and extend them to $\sigma\tilde T$ by invariance.  The face sums do not change.  We obtain an invariant
+$g'=\pm1$ with the same face sums, and again $g'(W)=\pm(2k+1)$.
+
+Every closed walk of $K$ is, in homology, an integer combination of face boundaries and $W$, so the sum of $g'$ along it is divisible by
+$2k+1$.  The sums of $g'$ along walks from a fixed vertex, modulo $2k+1$, define a homomorphism $K\to C_{2k+1}$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:one_face}
+Let $G$ be a simple non-bipartite quadrangulation of the projective plane and let $H$ have odd girth $2k+1$.  If
+$|G,H|<\lambda(H)-4$, then $|G,H|=|G,C_{2k+1}|$.
+\end{theorem}
+
+\begin{proof}
+Since $C_{2k+1}\to H$ we have $|G,H|\le|G,C_{2k+1}|\le|G,K_2|$.  Let $\varphi\colon G-S\to H$ with $|S|=|G,H|$.  If $G-S$ is bipartite, all three
+numbers are equal.  Otherwise let $K$ be its non-bipartite component; it is unique, because two one-sided cycles meet.  Call a face of $K$
+\emph{wound} if its boundary walk has non-trivial image in $\pi_1(H)$.  By the count in the proof of Theorem~\ref{thm:winding}, which adds up over faces, every wound
+face accounts for at least $\frac12\lambda(H)-2$ edges of $S$, so there are at most one, and by that proof there is exactly one, $F$.  Let $Z$ be a cycle of
+$\tilde K$ separating $F_1$ from $F_2$, and let $W$ be an odd cycle of $K$.  The lift of $W^2$ separates them too, so the images of $Z$ and
+$W^2$ in $H$ are freely homotopic up to direction.  The image of $W$ is a closed walk of odd length, so its cyclic reduction has length at least $2k+1$, that of
+$W^2$ has length at least $4k+2$, and so $|Z|\ge4k+2$.  By Lemma~\ref{lem:one_face}, $K\to C_{2k+1}$.  The other components of $G-S$ are bipartite, so
+$|G,C_{2k+1}|\le|S|$.
+\end{proof}
+
+For example, $|G,H|=|G,C_5|$ whenever $|G,H|\le5$ and $H$ consists of two $5$-cycles sharing a vertex, where $\lambda(H)=10$.  Some condition
+is needed, as the Petersen graph shows.
+
+\begin{proposition}
+\label{prop:projective_petersen}
+For such $G$ and the Petersen graph $P$, $\min(|G,K_2|,3)\le|G,P|\le|G,C_5|$.
+\end{proposition}
+
+\begin{proof}
+The upper bound holds since $C_5\to P$.  Suppose $G-S\to P$ with $|S|\le2$ and $|S|<|G,K_2|$.  By the count above, applied
+to each face with non-trivial image, there is either one such face, of length at most $8$, or two of length
+$6$.  In the first case its image is conjugate to that of $W^2$, whose cyclically reduced length is at least $10$.  In the
+second the images are $6$-cycles $h_1,h_2$ with $2[W]=\pm[h_1]\pm[h_2]$ in $H_1(P;\mathbb Z)$.  All coordinates
+are even, so $h_1$ and $h_2$ have the same edges and $[W]\in\{0,\pm[h_1]\}$, which is impossible because $W$ is odd.
+\end{proof}
+
+The second inequality can be strict.  The quadrangulation on $\{0,\dots,11\}$ with faces
+\[\begin{gathered}
+(1,3,4,0),\ (0,1,4,5),\ (7,0,5,4),\ (9,4,6,2),\ (2,1,4,11),\ (4,7,9,8),\\
+(10,4,3,1),\ (4,9,7,0),\ (8,9,2,4),\ (10,4,2,1),\ (6,2,11,4)
+\end{gathered}\]
+has $|G,P|=4$, $|G,C_5|=5$ and $|G,K_2|=6$, by exhaustive computation.  A computer enumeration of all $9\,146$ such
+quadrangulations with at most $11$ vertices, up to isomorphism of maps, found $|G,P|=|G,C_5|$ in every case, so this example has the least
+number of vertices.
+
 % ─────────────────────────────────────────────────────────────────────────────
 \section{The Concentration Parameter}
 % ─────────────────────────────────────────────────────────────────────────────
@@ -2873,9 +3016,10 @@ Let $x_k=(3k-1)/k$.  Then $\inf_i d(K_{x_{2i}},K_{x_i})>0$.
 By monotonicity, $d(K_{x_j},K_{x_i})\ge d(K_{x_{2i}},K_{x_i})$ for $j\ge2i$, so the conjecture would
 make $\{K_{x_{2^m}}\}$ an infinite separated family, and the sequence $(K_{x_k})$ would have no
 Cauchy subsequence.  The exact values for $i=1,\dots,5$ are
-$\frac15,\frac3{22},\frac{27}{221},\frac{112}{989},\frac{259}{2411}$, and the value at $i=6$ lies in
-$[0.0928,\,0.1031]$, both bounds certified by the solver.  The successive differences shrink by a factor of about $0.65$, which suggests a limit near
-$0.09$.  The upper bound of Theorem~\ref{thm:floor} is $i/(6i-1)$.  An optimal weighting puts about
+$\frac15,\frac3{22},\frac{27}{221},\frac{112}{989},\frac{259}{2411}$, and the solver proves
+$d(K_{x_{12}},K_{x_6})=0.10307$ (to five decimals).  The last three differences, $0.0058$ and
+$0.0044$ after $0.0089$, shrink by factors $0.65$ and $0.75$; geometric extrapolation suggests a limit
+near $0.09$, but the ratios are growing, so this is only a guess.  The upper bound of Theorem~\ref{thm:floor} is $i/(6i-1)$.  An optimal weighting puts about
 two thirds of its weight on the shortest edges, and an optimal distribution mixes the rotated floor
 map with maps that wrap the source around the target twice.
 
@@ -2893,10 +3037,26 @@ kept if and only if $f(x)\ne f(y)$ and $g(y)=g(x)$ when $f(y)>f(x)$, while $g(y)
 $f(y)<f(x)$.  So every descent of $f$ shifts the phase of every long edge across it, and
 Conjecture~\ref{conj:circular} says that every map $L_{6b-1}\to L_{3b-1}$ breaks a fixed positive
 fraction of the weight for some weighting, depending on $b$, with the fraction independent of
-$b$.  The same computation for other ratios gives the
-exact values $d(K_{x_{3i}},K_{x_i})=0.2000$, $0.1629$, $0.1481$ and $d(K_{x_{4i}},K_{x_i})=0.2273$,
-$0.1788$ for $i=1,2,3$ and $i=1,2$.  Every such column decreases in $i$ and every row increases with
-the ratio, consistent with a positive limit for each ratio, but not proving it.
+$b$.  The same computation for other ratios gives the exact values of
+$d(K_{x_{ki}},K_{x_i})$ in Table~\ref{tab:circular_ratios}.  Every column decreases in $i$ and every
+row increases with the ratio $k$, consistent with a positive limit for each ratio, but not proving
+it.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values of $d(K_{x_{ki}},K_{x_i})$, $x_k=(3k-1)/k$, rounded to four decimals.  The
+row $k=2$ is the sequence of Conjecture~\ref{conj:circular}.}
+\label{tab:circular_ratios}
+\begin{tabular}{c|cccccc}
+$k\backslash i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+$2$ & $0.2000$ & $0.1364$ & $0.1222$ & $0.1132$ & $0.1074$ & $0.1031$\\
+$3$ & $0.2000$ & $0.1629$ & $0.1481$ & $0.1399$ & & \\
+$4$ & $0.2273$ & $0.1788$ & $0.1650$ & & & \\
+$5$ & $0.2381$ & $0.1913$ & & & & \\
+$6$ & $0.2424$ & $0.1988$ & & & & \\
+$8$ & $0.2526$ & & & & & \\
+\end{tabular}
+\end{table}
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Applications}
@@ -3034,7 +3194,7 @@ covers only role structures without ties inside a role.
 % ─────────────────────────────────────────────────────────────────────────────
 
 The Lean~4 development in \texttt{lean/NonHom} uses Lean and Mathlib version
-4.35.0.  It consists of 42 files and about 9\,500 lines.  It defines $|G,H|$ as
+4.35.0.  It consists of 43 files and about 9\,800 lines.  It defines $|G,H|$ as
 the infimum, in $\mathbb N\cup\{\infty\}$, of $|S|$ over finite edge sets $S$ such
 that $G-S\to H$.  It defines $\gamma(G,H)$ as the infimum of $\mu(f)$ over all
 homomorphisms, which is $\infty$ when there are none.
@@ -3112,6 +3272,7 @@ Thm.~\ref{thm:ratio} (1), (2), (3) & \lean{sep}, \lean{sep\_eq\_one\_iff}, \lean
 Thm.~\ref{thm:ratio_metric} & \lean{rdist}, \lean{rdist\_comm}, \lean{rdist\_eq\_zero\_iff}, \lean{rdist\_triangle} \\
 Thm.~\ref{thm:upcone} & \lean{one\_le\_rdist\_mul\_card}, \lean{hom\_of\_rdist\_mul\_card\_lt\_one} \\
 Thms.~\ref{thm:clopen}, \ref{thm:gap} (key steps) & \lean{one\_le\_rdist\_mul\_card\_of\_hom}, \lean{rdist\_le\_max\_of\_gap} \\
+Thm.~\ref{thm:winding} (partly) & \lean{no\_circular\_step}, \lean{one\_le\_nhf\_of\_squareFree} \\
 Def.~\ref{def:soft}, Prop.~\ref{prop:soft} (2) & \lean{softGamma}, \lean{softGamma\_anti}, \lean{nhf\_le\_card\_add\_mu\_mul}, \\
  & \lean{nhf\_le\_add\_softGamma\_mul} \\
 \bottomrule
@@ -3145,7 +3306,10 @@ In Section~\ref{sec:weighted} only Theorem~\ref{thm:wpacking},
 Proposition~\ref{prop:soft}(2) and the parts of Section~\ref{sec:ratio} named
 there are formalized; Corollary~\ref{cor:wcarry},
 Theorem~\ref{thm:wblowup}, Proposition~\ref{prop:signed}, the other parts of
-Proposition~\ref{prop:soft} and Table~\ref{tab:soft} are not.  Sections~\ref{sec:ranges}--\ref{sec:sdp} are not formalized.  In Section~\ref{sec:topology} only
+Proposition~\ref{prop:soft} and Table~\ref{tab:soft} are not.  Sections~\ref{sec:ranges}--\ref{sec:sdp} are not formalized.  In Section~\ref{sec:projective} only the
+winding obstruction without deletions is formalized: if twice an odd closed walk is homologous to a sum of closed $4$-walks, then
+$|G,H|\ge1$ for every $H$ without $4$-cycles, and similarly for odd cycles.  That projective quadrangulations satisfy this
+hypothesis is formalized only for $K_4$.  In Section~\ref{sec:topology} only
 Theorem~\ref{thm:upcone}, the inequality $d(K,H)\ge1/|E(G)|$ of Theorem~\ref{thm:clopen}, and the
 inequality $d(G',H)\le\max(d(G',x),d(x,H))$ of Theorem~\ref{thm:gap} for finite $x$ are formalized; the computations
 quoted there are not proofs, except where they are stated as exact values.  The solver
@@ -3232,6 +3396,10 @@ $r=3$, $K_2\vee C_5$, has this shape.
 \item \textbf{Hybrid relaxations.}  Does adding the clique constraints of
 Remark~\ref{rem:clique_partition} to the semidefinite relaxation of Section~\ref{sec:sdp} close the
 gaps of Table~\ref{tab:sdp} for Kneser graphs, $\mathrm{Clebsch}\to K_3$ and $K_4\times K_4$?
+
+\item \textbf{Projective quadrangulations.}  Is there a min-max formula for $|G,C_5|$ in
+Section~\ref{sec:projective}?  It can exceed both $3$ and the least number of edges meeting all triangles while
+staying below $|G,K_2|$.  How large can $|G,C_5|-|G,P|$ be?
 
 \end{enumerate}
 
@@ -3480,6 +3648,28 @@ X.~Zhu, Circular chromatic number: a survey, \emph{Discrete Math.} 229 (2001) 37
 
 \bibitem{zhu2005}
 X.~Zhu, Circular perfect graphs, \emph{J. Graph Theory} 48 (2005) 186--209.
+
+\bibitem{youngs1996}
+D.~A.~Youngs, $4$-chromatic projective graphs, \emph{J. Graph Theory} 21 (1996) 219--227.
+
+\bibitem{gimbelthomassen1997}
+J.~Gimbel and C.~Thomassen, Coloring graphs with fixed genus and girth, \emph{Trans. Amer. Math. Soc.}
+349 (1997) 4555--4564.
+
+\bibitem{esperetstehlik2018}
+L.~Esperet and M.~Stehl\'ik, The width of quadrangulations of the projective plane, \emph{J. Graph Theory}
+89 (2018) 76--88.
+
+\bibitem{kralthomas2008}
+D.~Kr\'al' and R.~Thomas, Coloring even-faced graphs in the torus and the Klein bottle, \emph{Combinatorica}
+28 (2008) 325--341.
+
+\bibitem{wrochna2017}
+M.~Wrochna, Square-free graphs are multiplicative, \emph{J. Combin. Theory Ser. B} 122 (2017) 479--507.
+
+\bibitem{devosetal2005}
+M.~DeVos, L.~Goddyn, B.~Mohar, D.~Vertigan and X.~Zhu, Coloring-flow duality of embedded graphs,
+\emph{Trans. Amer. Math. Soc.} 357 (2005) 3993--4016.
 
 \end{thebibliography}
 
