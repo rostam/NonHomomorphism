@@ -505,6 +505,6 @@ fn main() {
             all &= ex;
             vals.push(if ex { format!("{v}") } else { format!("<={v}") });
         }
-        println!("{hn},{},{},{},{}", h.n, h.m(), vals.join(","), all);
+        println!("{},{},{},{},{}", hn.replace(',', " "), h.n, h.m(), vals.join(","), all);
     }
 }

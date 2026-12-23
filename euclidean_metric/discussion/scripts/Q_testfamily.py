@@ -2,9 +2,9 @@
 import csv, pathlib, sys
 import numpy as np
 from scipy.stats import spearmanr, rankdata
+from Q_dist import matrices, merged_pairs
 
 REPO = pathlib.Path(__file__).resolve().parents[2] / "data"
-DISC = pathlib.Path(__file__).parent.parent / "discussion"
 rng = np.random.default_rng(0)
 
 
@@ -18,10 +18,7 @@ def load(suf):
     meta = {r["label"]: r for r in csv.DictReader(open(REPO / f"cores_meta{suf}.csv"))}
     m = np.array([int(meta[l]["m"]) for l in lab]); n = np.array([int(meta[l]["n"]) for l in lab])
     chi = np.array([int(meta[l]["chi"]) for l in lab])
-    s = "" if suf == "" else suf
-    l2, dist = mat(DISC / f"dist{s}.csv"); assert l2 == lab
-    l3, dstar = mat(DISC / f"dist_closure{s}.csv"); assert l3 == lab
-    l4, dn = mat(DISC / f"dnorm{s}.csv"); assert l4 == lab
+    dist, dstar, dn = matrices(a, m)
     return lab, a, m, n, chi, dist, dstar, dn
 
 
@@ -46,11 +43,10 @@ def dims(X, w=None):
     return rank, pr, lam[0] / lam.sum(), int(np.searchsorted(cum, 0.9) + 1), int(np.searchsorted(cum, 0.99) + 1)
 
 
-def report(name, X, w, iu, refs, out):
+def report(name, X, w, iu, refs, out, zero):
     E = Emat(X, w)
     e = E[iu]
     rank, pr, pc1, k90, k99 = dims(X, w)
-    zero = int((e < 1e-12).sum())
     nclass = len({tuple(np.round(r, 9)) for r in X})
     row = [name, X.shape[1], rank, f"{pr:.2f}", f"{pc1:.0%}", k90, k99]
     for rn, R in refs:
@@ -66,17 +62,18 @@ def greedy_sep(A, cand, names):
     N = A.shape[0]
     lab = np.zeros(N, dtype=np.int64)
     chosen = []
+    A = A.astype(np.int64); base = int(A.max()) + 1
     def pairs_same(l):
-        _, c = np.unique(l, return_counts=True)
+        c = np.bincount(l)
         return int((c * (c - 1) // 2).sum())
     while pairs_same(lab) > 0:
         best = None
         for t in cand:
             if t in chosen: continue
-            _, nl = np.unique(np.stack([lab, A[:, t].astype(np.int64)], 1), axis=0, return_inverse=True)
-            p = pairs_same(nl.ravel())
+            key = lab * base + A[:, t]      # refines lab by the value of test t
+            p = pairs_same(key)
             if best is None or p < best[0]:
-                best = (p, t, nl.ravel())
+                best = (p, t, np.unique(key, return_inverse=True)[1].ravel())
         if best is None or best[0] == pairs_same(lab):
             return chosen, pairs_same(lab), False
         chosen.append(best[1]); lab = best[2]
@@ -111,7 +108,7 @@ def main():
         }
         Es = {}
         for name, (cols, w) in fams.items():
-            Es[name] = report(name, X[:, cols], w, iu, refs, rows)
+            Es[name] = report(name, X[:, cols], w, iu, refs, rows, merged_pairs(a, cols))
         P(f"\n### {tag}: profile-matrix dimension and correlation of E with dist / d* / d_n (Pearson/Spearman)\n")
         P("| family | #tests | rank | eff.dim (PR) | PC1 | #PC 90% | #PC 99% | E~dist | E~d* | E~d_n | #pairs E=0 | #distinct profiles |")
         P("|---|---|---|---|---|---|---|---|---|---|---|---|")

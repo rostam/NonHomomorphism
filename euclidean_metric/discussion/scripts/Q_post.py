@@ -1,6 +1,6 @@
 import csv, numpy as np, pathlib
 R=pathlib.Path(__file__).resolve().parents[2] / "data"
-rows=list(csv.reader(open("Q_profiles_raw.csv"))); hdr=rows[0]; tests=hdr[3:-1]
+rows=list(csv.reader(open(R/"Q_profiles_raw.csv"))); hdr=rows[0]; tests=hdr[3:-1]
 m={"K2":1,"K3":3,"K4":6,"K5":10,"K6":15,"C5":5,"C7":7,"C9":9,"Petersen":15,"Grotzsch":20,"W5":10,"Icosahedron":30}
 out=[]; P={}
 for r in rows[1:]:
@@ -17,8 +17,8 @@ rr=list(csv.reader(open(R/"alpha_n9.csv"))); lab=rr[0][1:]; a=np.array([[float(x
 meta={q["label"]:q for q in csv.DictReader(open(R/"cores_meta_n9.csv"))}
 idx=[lab.index(t) for t in tests]; mm=np.array([m[t] for t in tests])
 X=a[idx,:].T/mm  # rows cores
-with open("Q_profiles.csv","w") as f:
-    w=csv.writer(f); w.writerow(["target","n","m"]+[f"alpha({t},G)" for t in tests]+[f"phi_{t}" for t in tests]+["n9_cores_same_profile","nearest_chi","note"])
+with open(R/"Q_profiles.csv","w") as f:
+    w=csv.writer(f,lineterminator="\n"); w.writerow(["target","n","m"]+[f"alpha({t},G)" for t in tests]+[f"phi_{t}" for t in tests]+["n9_cores_same_profile","nearest_chi","note"])
     for o in out:
         p=P[o[0]]; d=np.sqrt(((X-p)**2).sum(1)); same=(d<1e-9).sum(); j=d.argmin()
         w.writerow(o[:3]+o[3:-1]+[f"{x:.4f}" for x in p]+[same, meta[lab[j]]["chi"], o[-1]])

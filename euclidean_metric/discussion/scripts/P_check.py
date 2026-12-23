@@ -1,4 +1,5 @@
 import csv,pathlib,itertools
+import numpy as np
 def g6(x):
     d=[ord(c)-63 for c in x]; n=d[0]; bits=[(v>>(5-i))&1 for v in d[1:] for i in range(6)]
     E=set();k=0
@@ -20,11 +21,10 @@ for suf in ['','_n9']:
     meta={r['label']:r for r in csv.DictReader(open(D+f'cores_meta{suf}.csv'))}
     m={l:int(meta[l]['m']) for l in lab}
     om={l:omega(*g6(meta[l]['graph6'])) for l in lab}
+    M=np.array([[A[t][g] for g in lab] for t in lab])   # M[t,g]=alpha(t,g)
     bad=0
-    for g in lab:
-        for h in lab:
-            dom=all(A[t][g]>=A[t][h] for t in lab)
-            if dom!=(A[g][h]==0): bad+=1
+    for i in range(len(lab)):                            # phi(g)>=phi(h) for all tests  <=>  g->h
+        bad+=int(((M[:,[i]]>=M).all(0)!=(M[i]==0)).sum())
     # Motzkin-Straus bound phi_T(G)<=1/omega(G); clique formula
     def tur(k,r):
         r=min(r,k); q,s=divmod(k,r); return (k*k-(s*(q+1)**2+(r-s)*q*q))//2

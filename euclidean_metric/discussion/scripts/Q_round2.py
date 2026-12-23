@@ -1,8 +1,8 @@
 import csv, numpy as np, pathlib, itertools
 from math import comb
 from scipy.stats import spearmanr, rankdata
+from Q_dist import matrices, merged_pairs
 R=pathlib.Path(__file__).resolve().parents[2] / "data"
-D=pathlib.Path(__file__).parent.parent/"discussion"
 def mat(p):
     r=list(csv.reader(open(p))); return r[0][1:], np.array([[float(x) for x in q[1:]] for q in r[1:]])
 lab,a=mat(R/"alpha_n9.csv"); N=len(lab); ix={l:i for i,l in enumerate(lab)}
@@ -82,7 +82,7 @@ for name,pool in pools:
     P(f"| {name} | {len(pool)} | {ok.sum()}/{N} | {errs} |")
 # ---- (2) recommendation numbers: extra variants
 P("\n## (2) extra variants (targets = 1276 cores)")
-dist=mat(D/"dist_n9.csv")[1]; dstar=mat(D/"dist_closure_n9.csv")[1]; dn=mat(D/"dnorm_n9.csv")[1]
+dist,dstar,dn=matrices(a,m)
 iu=np.triu_indices(N,1); X=(a/m[:,None]).T
 def E(cols,w):
     Y=X[:,cols]*w; sq=(Y**2).sum(1); return np.sqrt(np.maximum(sq[:,None]+sq[None,:]-2*Y@Y.T,0))
@@ -104,7 +104,7 @@ for name,cols,w in fams:
     e=res[name]; r=[]
     for M in (dist,dstar,dn):
         x=M[iu]; r.append(f"{np.corrcoef(e,x)[0,1]:.3f}/{spearmanr(e,x)[0]:.3f}")
-    P(f"| {name} | {' | '.join(r)} | {(e<1e-12).sum()} | {spearmanr(e,res['all 1276, chi-balanced'])[0]:.3f} |")
+    P(f"| {name} | {' | '.join(r)} | {merged_pairs(a,cols)} | {spearmanr(e,res['all 1276, chi-balanced'])[0]:.3f} |")
 # stability of chi-balanced 85-test family on 1276 targets: leave-one-out
 w85=chiw(c85); base=rankdata(res["85 tests, chi-balanced"]); rh=[]
 for k in range(len(c85)):

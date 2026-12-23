@@ -1,6 +1,7 @@
 import numpy as np, sys, csv
 sys.argv=['x']
 import R_analysis as R
+from scipy.spatial.distance import cdist
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 SL=["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#6250d6","#e34948"]
 lab,X,chi,gs=R.load("_n9"); N=len(lab); I=lab.index
@@ -21,9 +22,9 @@ s=np.sign(Vtw[0].sum()); P1=s*Yw[:,0]
 viol=sum(1 for g in range(N) for h in np.where(hom[g])[0] if h!=g and P1[g]<=P1[h]+1e-12)
 print(" weighted PC1 order violations:",viol,"of",hom.sum()-N)
 # chi separation in weighted space: LOO nearest-centroid / 1-NN
-D=np.sqrt(((Xw[:,None]-Xw[None])**2).sum(-1)); np.fill_diagonal(D,np.inf)
+D=cdist(Xw,Xw); np.fill_diagonal(D,np.inf)
 print(" 1-NN same chi (weighted): %.3f, same omega %.3f"%((chi[D.argmin(1)]==chi).mean(),(om[D.argmin(1)]==om).mean()))
-Du=np.sqrt(((X[:,None]-X[None])**2).sum(-1)); np.fill_diagonal(Du,np.inf)
+Du=cdist(X,X); np.fill_diagonal(Du,np.inf)
 print(" 1-NN same chi (unweighted): %.3f"%((chi[Du.argmin(1)]==chi).mean()))
 # ---- psi: psi(G)_T = max_{X->G} alpha(X,T)/e(X), X over the 1276 cores
 psi=np.zeros((N,N))
@@ -56,7 +57,7 @@ for k in (2,3,4,5):
 B12=["K2","K3","K4","K5","K6","C5","C7","C9","Petersen","Grotzsch","W5","Icosahedron"]; bc=[I(b) for b in B12]
 wb=chiw(np.array(bc)); XB=X[:,bc]*wb
 YB,vB,VtB,muB=R.pca(XB)
-Q=list(csv.DictReader(open("Q_profiles.csv")))
+Q=list(csv.DictReader(open(R.DATA/"Q_profiles.csv")))
 QX=np.array([[float(r["phi_"+b]) for b in B12] for r in Q])*wb; QY=(QX-muB)@VtB.T
 Qnames=[r["target"] for r in Q]
 print("\nB12 chi-balanced var",np.round(vB[:3],3))
